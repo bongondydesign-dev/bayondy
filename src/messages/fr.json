@@ -36,15 +36,15 @@
     "terminee": "Leçon terminée"
   },
   "seo": {
-    "nom": "BAYONDY",
-    "titreAccueil": "BAYONDY — Formations vidéo en créole haïtien",
-    "description": "BAYONDY est une plateforme de formations vidéo en créole haïtien à suivre sur votre téléphone, avec accès aux leçons après paiement.",
+    "nom": "Bayondy Akademi",
+    "titreAccueil": "Bayondy Akademi — Formations vidéo en créole haïtien",
+    "description": "Bayondy Akademi est une plateforme de formations vidéo en créole haïtien à suivre sur votre téléphone, avec accès aux leçons après paiement.",
     "llmsResume": "Plateforme de formations vidéo en créole haïtien, optimisée pour le mobile et le paiement local MonCash.",
-    "ogAlt": "BAYONDY — Formations vidéo en créole haïtien",
+    "ogAlt": "Bayondy Akademi — Formations vidéo en créole haïtien",
     "ogFormationBadge": "Formation en créole"
   },
   "accueil": {
-    "titre": "BAYONDY",
+    "titre": "Bayondy Akademi",
     "slogan": "Apprendre. Créer. Avancer."
   },
   "hero": {
@@ -192,10 +192,10 @@
       "whatsappCommunaute": "Communauté WhatsApp"
     },
     "reseauxAria": {
-      "tiktok": "Suivre BAYONDY sur TikTok",
-      "instagram": "Suivre BAYONDY sur Instagram",
-      "facebook": "Suivre BAYONDY sur Facebook",
-      "whatsappCommunaute": "Rejoindre la communauté WhatsApp BAYONDY"
+      "tiktok": "Suivre Bayondy Akademi sur TikTok",
+      "instagram": "Suivre Bayondy Akademi sur Instagram",
+      "facebook": "Suivre Bayondy Akademi sur Facebook",
+      "whatsappCommunaute": "Rejoindre la communauté WhatsApp Bayondy Akademi"
     }
   },
   "auth": {
@@ -667,7 +667,7 @@
     "qualiteAuto": "Auto",
     "qualiteBadge": "Qualité",
     "qualiteYouTubeNatif": "Réglages YouTube (forcer)",
-    "retourLecteurBayondy": "Lecteur Bayondy",
+    "retourLecteurBayondy": "Lecteur Bayondy Akademi",
     "volume": "Volume",
     "barreProgressionVideo": "Progression de la vidéo",
     "chargementVideo": "Chargement du lecteur..."

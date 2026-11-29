@@ -21,7 +21,7 @@ test("isAllowedOgCoverUrl accepts trusted HTTPS hosts and rejects video/untruste
 });
 
 test("truncateOgTitle truncates cleanly at word boundary without breaking short titles", () => {
-  assert.equal(truncateOgTitle("   "), "BAYONDY");
+  assert.equal(truncateOgTitle("   "), "Bayondy Akademi");
   assert.equal(truncateOgTitle("Kòman pou w kreye sit entènèt"), "Kòman pou w kreye sit entènèt");
   const longTitle =
     "Fòmasyon konplè sou devlopman entènèt modèn ak React epi TypeScript pou debutan an kreyòl ayisyen";

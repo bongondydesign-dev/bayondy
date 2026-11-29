@@ -36,15 +36,15 @@
     "terminee": "Leson fini"
   },
   "seo": {
-    "nom": "BAYONDY",
-    "titreAccueil": "BAYONDY — Fòmasyon videyo an kreyòl ayisyen",
-    "description": "BAYONDY se yon platfòm fòmasyon videyo an kreyòl ayisyen pou w swiv sou telefòn ou, ak aksè nan leson yo tousuit apre peman an.",
+    "nom": "Bayondy Akademi",
+    "titreAccueil": "Bayondy Akademi — Fòmasyon videyo an kreyòl ayisyen",
+    "description": "Bayondy Akademi se yon platfòm fòmasyon videyo an kreyòl ayisyen pou w swiv sou telefòn ou, ak aksè nan leson yo tousuit apre peman an.",
     "llmsResume": "Platfòm fòmasyon videyo an kreyòl ayisyen, optimize pou telefòn mobil ak peman lokal MonCash.",
-    "ogAlt": "BAYONDY — Fòmasyon videyo an kreyòl ayisyen",
+    "ogAlt": "Bayondy Akademi — Fòmasyon videyo an kreyòl ayisyen",
     "ogFormationBadge": "Fòmasyon an kreyòl"
   },
   "accueil": {
-    "titre": "BAYONDY",
+    "titre": "Bayondy Akademi",
     "slogan": "Aprann. Kreye. Avanse."
   },
   "hero": {
@@ -192,10 +192,10 @@
       "whatsappCommunaute": "Kominote WhatsApp"
     },
     "reseauxAria": {
-      "tiktok": "Swiv BAYONDY sou TikTok",
-      "instagram": "Swiv BAYONDY sou Instagram",
-      "facebook": "Swiv BAYONDY sou Facebook",
-      "whatsappCommunaute": "Antre nan kominote WhatsApp BAYONDY"
+      "tiktok": "Swiv Bayondy Akademi sou TikTok",
+      "instagram": "Swiv Bayondy Akademi sou Instagram",
+      "facebook": "Swiv Bayondy Akademi sou Facebook",
+      "whatsappCommunaute": "Antre nan kominote WhatsApp Bayondy Akademi"
     }
   },
   "auth": {
@@ -667,7 +667,7 @@
     "qualiteAuto": "Otomatik",
     "qualiteBadge": "Kalite",
     "qualiteYouTubeNatif": "Paramèt YouTube (fòse)",
-    "retourLecteurBayondy": "Lektè Bayondy",
+    "retourLecteurBayondy": "Lektè Bayondy Akademi",
     "volume": "Volim",
     "barreProgressionVideo": "Pwogrè videyo a",
     "chargementVideo": "N ap chaje lektè a..."

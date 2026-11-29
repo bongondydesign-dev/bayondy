@@ -149,12 +149,12 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Mot BAYONDY GÉANT coupé proprement en bas de page */}
+      {/* Mot Bayondy Akademi GÉANT coupé proprement en bas de page */}
       <div
-        className="w-full overflow-hidden select-none pointer-events-none flex justify-center items-end leading-none -mb-3 sm:-mb-6 md:-mb-10"
+        className="w-full overflow-hidden select-none pointer-events-none flex justify-center items-end leading-none -mb-2 sm:-mb-3 md:-mb-5"
         aria-hidden="true"
       >
-        <span className="font-display font-black text-6xl sm:text-9xl md:text-[13rem] lg:text-[16rem] tracking-tight text-slate-900/[0.06] dark:text-white/[0.04] uppercase whitespace-nowrap block select-none">
+        <span className="font-display font-black text-[clamp(2.2rem,8.4vw,8.5rem)] tracking-tight text-slate-900/[0.06] dark:text-white/[0.04] uppercase whitespace-nowrap block select-none">
           {t("accueil.titre")}
         </span>
       </div>

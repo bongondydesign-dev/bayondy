@@ -228,7 +228,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         <Link
           href="/admin"
           onClick={onNavigate}
-          className="inline-flex items-center gap-2.5 font-display font-bold text-lg tracking-tight text-ice-white hover:text-brand-light transition-colors rounded-lg py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+          className="inline-flex items-center gap-2 font-display font-bold text-base tracking-tight text-ice-white hover:text-brand-light transition-colors rounded-lg py-1 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
         >
           <span
             className="w-7 h-7 rounded-lg bg-gradient-to-b from-[#FF652E] to-brand text-[var(--brand-fg)] inline-flex items-center justify-center font-display font-bold text-sm shadow-sm shadow-[var(--brand-glow)] shrink-0"
@@ -236,8 +236,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           >
             B
           </span>
-          <span>{t("accueil.titre")}</span>
-          <span className="font-mono text-[10px] uppercase tracking-widest text-brand-light ml-0.5">
+          <span className="truncate">{t("accueil.titre")}</span>
+          <span className="font-mono text-[10px] uppercase tracking-widest text-brand-light shrink-0">
             Admin
           </span>
         </Link>

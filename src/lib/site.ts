@@ -1,6 +1,6 @@
-export const SITE_NAME = "BAYONDY";
-export const SITE_SHORT_NAME = "BAYONDY";
-export const SITE_WORDMARK = "BAYONDY";
+export const SITE_NAME = "Bayondy Akademi";
+export const SITE_SHORT_NAME = "Bayondy Akademi";
+export const SITE_WORDMARK = "Bayondy Akademi";
 export const SITE_ALTERNATE_NAMES: readonly string[] = [];
 export const SITE_LOCALE = "ht_HT";
 export const SITE_ICON_PATH = "/icons/icon-192.png";

@@ -37,7 +37,7 @@ export function UserAvatar({
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
 
   const initials = getUserInitials(name, email);
-  const resolvedAlt = (name || email || "Bayondy").trim();
+  const resolvedAlt = (name || email || "Bayondy Akademi").trim();
   const { box, text, sizesAttr } = SIZE_CLASSES[size];
   const radiusClass = shape === "circle" ? "rounded-full" : "rounded-2xl";
   const canRenderImage =

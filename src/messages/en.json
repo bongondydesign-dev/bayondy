@@ -36,15 +36,15 @@
     "terminee": "Lesson completed"
   },
   "seo": {
-    "nom": "BAYONDY",
-    "titreAccueil": "BAYONDY — Video courses in Haitian Creole",
-    "description": "BAYONDY is a video course platform in Haitian Creole designed to watch on your phone, with access to lessons after payment.",
+    "nom": "Bayondy Akademi",
+    "titreAccueil": "Bayondy Akademi — Video courses in Haitian Creole",
+    "description": "Bayondy Akademi is a video course platform in Haitian Creole designed to watch on your phone, with access to lessons after payment.",
     "llmsResume": "Online video training platform in Haitian Creole, built for mobile access and local MonCash payments.",
-    "ogAlt": "BAYONDY — Video courses in Haitian Creole",
+    "ogAlt": "Bayondy Akademi — Video courses in Haitian Creole",
     "ogFormationBadge": "Course in Creole"
   },
   "accueil": {
-    "titre": "BAYONDY",
+    "titre": "Bayondy Akademi",
     "slogan": "Learn. Create. Advance."
   },
   "hero": {
@@ -192,10 +192,10 @@
       "whatsappCommunaute": "WhatsApp Community"
     },
     "reseauxAria": {
-      "tiktok": "Follow BAYONDY on TikTok",
-      "instagram": "Follow BAYONDY on Instagram",
-      "facebook": "Follow BAYONDY on Facebook",
-      "whatsappCommunaute": "Join the BAYONDY WhatsApp Community"
+      "tiktok": "Follow Bayondy Akademi on TikTok",
+      "instagram": "Follow Bayondy Akademi on Instagram",
+      "facebook": "Follow Bayondy Akademi on Facebook",
+      "whatsappCommunaute": "Join the Bayondy Akademi WhatsApp Community"
     }
   },
   "auth": {
@@ -667,7 +667,7 @@
     "qualiteAuto": "Auto",
     "qualiteBadge": "Quality",
     "qualiteYouTubeNatif": "YouTube settings (force)",
-    "retourLecteurBayondy": "Bayondy player",
+    "retourLecteurBayondy": "Bayondy Akademi player",
     "volume": "Volume",
     "barreProgressionVideo": "Video progress",
     "chargementVideo": "Loading player..."

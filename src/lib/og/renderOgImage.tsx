@@ -299,9 +299,9 @@ export function renderDefaultOgImage(lang: AppLang = "kr"): ImageResponse {
             <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
               <span
                 style={{
-                  fontSize: "24px",
+                  fontSize: "20px",
                   fontWeight: 700,
-                  letterSpacing: "0.14em",
+                  letterSpacing: "0.06em",
                   color: "#E8EDF5",
                 }}
               >
@@ -704,9 +704,9 @@ export async function renderCourseOgImage(options: {
             <BrandTile size={54} idSuffix={`course-tile-${lang}`} />
             <span
               style={{
-                fontSize: "24px",
+                fontSize: "22px",
                 fontWeight: 700,
-                letterSpacing: "0.14em",
+                letterSpacing: "0.06em",
                 color: "#E8EDF5",
               }}
             >
