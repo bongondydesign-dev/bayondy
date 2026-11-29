@@ -37,10 +37,10 @@
   },
   "seo": {
     "nom": "Bayondy Akademi",
-    "titreAccueil": "Bayondy Akademi — Video courses in Haitian Creole",
-    "description": "Bayondy Akademi is a video course platform in Haitian Creole designed to watch on your phone, with access to lessons after payment.",
+    "titreAccueil": "Bayondy Akademi | Video courses in Haitian Creole",
+    "description": "Learn modern digital and practical skills in Haitian Creole on Bayondy Akademi: mobile-friendly video courses with progress tracking and MonCash access.",
     "llmsResume": "Online video training platform in Haitian Creole, built for mobile access and local MonCash payments.",
-    "ogAlt": "Bayondy Akademi — Video courses in Haitian Creole",
+    "ogAlt": "Bayondy Akademi | Video courses in Haitian Creole",
     "ogFormationBadge": "Course in Creole"
   },
   "accueil": {
@@ -173,7 +173,7 @@
     "cta": "Sign up"
   },
   "footer": {
-    "description": "Video training platform in Haitian Creole.",
+    "description": "Practical video courses in Haitian Creole, built for mobile and accessible anywhere.",
     "droits": "All rights reserved.",
     "navigationTitre": "Navigation",
     "legalTitre": "Legal",

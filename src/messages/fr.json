@@ -37,10 +37,10 @@
   },
   "seo": {
     "nom": "Bayondy Akademi",
-    "titreAccueil": "Bayondy Akademi — Formations vidéo en créole haïtien",
-    "description": "Bayondy Akademi est une plateforme de formations vidéo en créole haïtien à suivre sur votre téléphone, avec accès aux leçons après paiement.",
+    "titreAccueil": "Bayondy Akademi | Formations vidéo en créole haïtien",
+    "description": "Apprenez des compétences numériques et pratiques en créole haïtien sur Bayondy Akademi : cours vidéo sur mobile, suivi et accès rapide via MonCash.",
     "llmsResume": "Plateforme de formations vidéo en créole haïtien, optimisée pour le mobile et le paiement local MonCash.",
-    "ogAlt": "Bayondy Akademi — Formations vidéo en créole haïtien",
+    "ogAlt": "Bayondy Akademi | Formations vidéo en créole haïtien",
     "ogFormationBadge": "Formation en créole"
   },
   "accueil": {
@@ -173,7 +173,7 @@
     "cta": "Créer un compte"
   },
   "footer": {
-    "description": "Plateforme de formations vidéo en créole haïtien.",
+    "description": "Formations vidéo pratiques en créole haïtien, pensées pour le mobile et accessibles partout.",
     "droits": "Tous droits réservés.",
     "navigationTitre": "Navigation",
     "legalTitre": "Légal",

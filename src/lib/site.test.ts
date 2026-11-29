@@ -93,6 +93,6 @@ test("SEO metadata strings meet length and naming requirements in all locales", 
   const kr = readLocale("kr") as { seo: { titreAccueil: string } };
   assert.equal(
     kr.seo.titreAccueil,
-    "Bayondy Akademi — Fòmasyon videyo an kreyòl ayisyen"
+    "Bayondy Akademi | Fòmasyon videyo an kreyòl ayisyen"
   );
 });
