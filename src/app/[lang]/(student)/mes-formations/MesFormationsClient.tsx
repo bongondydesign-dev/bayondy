@@ -82,7 +82,7 @@ function PaymentStatusIndicator({ status }: { status: string }) {
       );
     default:
       return (
-        <span className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-slate-700 dark:text-ice-white/70 whitespace-nowrap">
+        <span className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-slate-700 dark:text-zinc-200 whitespace-nowrap">
           <Receipt className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           <span>{label}</span>
         </span>
@@ -299,7 +299,7 @@ export function MesFormationsClient() {
           <div className="w-12 h-12 rounded-2xl bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 flex items-center justify-center text-red-600 dark:text-red-400 mb-4">
             <AlertTriangle className="w-6 h-6" aria-hidden="true" />
           </div>
-          <p className="font-sans text-sm text-slate-700 dark:text-ice-white/80 mb-6">
+          <p className="font-sans text-sm text-slate-700 dark:text-zinc-200 mb-6">
             {error}
           </p>
           {user?.uid && (
@@ -324,18 +324,18 @@ export function MesFormationsClient() {
               <h1 className="font-display font-bold text-2xl sm:text-3xl lg:text-[2rem] tracking-tight text-ice-white truncate">
                 {displayName}
               </h1>
-              <p className="font-sans text-sm sm:text-base text-slate-600 dark:text-ice-white/70 max-w-xl leading-relaxed">
+              <p className="font-sans text-sm sm:text-base text-slate-600 dark:text-zinc-200 max-w-xl leading-relaxed">
                 {stats.resumeItem
                   ? `${t("mesFormations.continuerCardTitre")} · ${stats.resumeItem.course.title}`
                   : t("mesFormations.sousTitre")}
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <div className="flex flex-wrap items-center gap-3 w-full md:w-auto shrink-0">
               {stats.resumeItem ? (
                 <Link
                   href={localize(`/mes-formations/${stats.resumeItem.course.slug}`)}
-                  className="min-h-[44px] px-5 py-2.5 rounded-full bg-[#111318] hover:bg-[#1E222B] dark:bg-brand dark:hover:bg-brand-light text-white dark:text-[var(--brand-fg)] font-sans font-semibold text-sm inline-flex items-center justify-center gap-2 shadow-xs transition-all active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light whitespace-nowrap shrink-0"
+                  className="w-full sm:w-auto min-h-[46px] px-5 py-2.5 rounded-full bg-[#111318] hover:bg-[#1E222B] dark:bg-brand dark:hover:bg-brand-light text-white dark:text-[var(--brand-fg)] font-sans font-semibold text-sm inline-flex items-center justify-center gap-2 shadow-xs transition-all active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light whitespace-nowrap shrink-0"
                 >
                   <PlayCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>{t("mesFormations.continuer")}</span>
@@ -344,7 +344,7 @@ export function MesFormationsClient() {
               ) : (
                 <Link
                   href={localize("/catalogue")}
-                  className="min-h-[44px] px-5 py-2.5 rounded-full bg-[#111318] hover:bg-[#1E222B] dark:bg-brand dark:hover:bg-brand-light text-white dark:text-[var(--brand-fg)] font-sans font-semibold text-sm inline-flex items-center justify-center gap-2 shadow-xs transition-all active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light whitespace-nowrap shrink-0"
+                  className="w-full sm:w-auto min-h-[46px] px-5 py-2.5 rounded-full bg-[#111318] hover:bg-[#1E222B] dark:bg-brand dark:hover:bg-brand-light text-white dark:text-[var(--brand-fg)] font-sans font-semibold text-sm inline-flex items-center justify-center gap-2 shadow-xs transition-all active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light whitespace-nowrap shrink-0"
                 >
                   <span>{t("mesFormations.boutonDecouvrir")}</span>
                   <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -356,29 +356,29 @@ export function MesFormationsClient() {
           {/* Bento KPI Row: Coral Anchor Card + 3 Crisp Metric Cards */}
           <section className="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
             {/* Hero KPI Tile: Global Progress */}
-            <div className="md:col-span-5 rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4 text-white bg-gradient-to-br from-[#D93805] via-[#B52800] to-[#941F00] dark:from-[#FF6A36] dark:via-[#F04E18] dark:to-[#D63E0C] shadow-[0_12px_28px_-10px_rgba(201,48,4,0.45)]">
+            <div className="md:col-span-5 rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4 text-white dark:text-[#07080A] bg-gradient-to-br from-[#D93805] via-[#B52800] to-[#941F00] dark:from-[#FF6A36] dark:via-[#F04E18] dark:to-[#D63E0C] shadow-[0_12px_28px_-10px_rgba(201,48,4,0.45)]">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/85 block">
+                  <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-white/90 dark:text-[#07080A]/85 block">
                     {t("mesFormations.kpiProgression")}
                   </span>
-                  <span className="font-display font-bold text-3xl sm:text-4xl text-white tabular-nums mt-1.5 block leading-none">
+                  <span className="font-display font-bold text-3xl sm:text-4xl text-white dark:text-[#07080A] tabular-nums mt-1.5 block leading-none">
                     {stats.globalPercent}%
                   </span>
                 </div>
-                <span className="w-10 h-10 rounded-full bg-white/18 flex items-center justify-center shrink-0">
-                  <TrendingUp className="w-5 h-5 text-white" aria-hidden="true" />
+                <span className="w-10 h-10 rounded-full bg-white/18 dark:bg-black/15 flex items-center justify-center shrink-0">
+                  <TrendingUp className="w-5 h-5 text-white dark:text-[#07080A]" aria-hidden="true" />
                 </span>
               </div>
 
               <div className="space-y-2">
-                <div className="w-full h-2 rounded-full bg-white/25 overflow-hidden">
+                <div className="w-full h-2 rounded-full bg-white/25 dark:bg-black/20 overflow-hidden">
                   <div
-                    className="h-full bg-white rounded-full transition-all duration-300"
+                    className="h-full bg-white dark:bg-[#07080A] rounded-full transition-all duration-300"
                     style={{ width: `${stats.globalPercent}%` }}
                   />
                 </div>
-                <p className="font-mono text-xs text-white/90 tabular-nums">
+                <p className="font-mono text-xs font-medium text-white/95 dark:text-[#07080A] tabular-nums">
                   {stats.totalCompletedLessons} / {stats.totalCourseLessons}{" "}
                   {t("mesFormations.leconsCompletees")}
                 </p>
@@ -389,7 +389,7 @@ export function MesFormationsClient() {
             <div className="md:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] p-5 flex flex-col justify-between gap-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-sans font-medium text-xs sm:text-sm text-slate-600 dark:text-ice-white/75">
+                  <span className="font-sans font-medium text-xs sm:text-sm text-slate-600 dark:text-zinc-200">
                     {t("mesFormations.kpiCours")}
                   </span>
                   <span className="w-9 h-9 rounded-full bg-[var(--surface-well)] border border-[var(--border-faint)] text-brand flex items-center justify-center shrink-0">
@@ -400,7 +400,7 @@ export function MesFormationsClient() {
                   <span className="font-display font-bold text-3xl text-ice-white tabular-nums block leading-none">
                     {stats.totalCourses}
                   </span>
-                  <span className="mt-2 font-mono text-xs text-slate-700 dark:text-ice-white/55 tabular-nums block">
+                  <span className="mt-2 font-mono text-xs text-slate-700 dark:text-zinc-300 tabular-nums block">
                     {stats.completedCoursesCount}{" "}
                     {t("mesFormations.filtreTerminees").toLowerCase()}
                   </span>
@@ -409,10 +409,10 @@ export function MesFormationsClient() {
 
               <div className="rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] p-5 flex flex-col justify-between gap-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-sans font-medium text-xs sm:text-sm text-slate-700 dark:text-ice-white/75">
+                  <span className="font-sans font-medium text-xs sm:text-sm text-slate-700 dark:text-zinc-200">
                     {t("mesFormations.kpiLecons")}
                   </span>
-                  <span className="w-9 h-9 rounded-full bg-[var(--surface-well)] border border-[var(--border-subtle)] text-slate-700 dark:text-ice-white/75 flex items-center justify-center shrink-0">
+                  <span className="w-9 h-9 rounded-full bg-[var(--surface-well)] border border-[var(--border-subtle)] text-slate-700 dark:text-zinc-200 flex items-center justify-center shrink-0">
                     <PlayCircle className="w-4 h-4" aria-hidden="true" />
                   </span>
                 </div>
@@ -421,11 +421,11 @@ export function MesFormationsClient() {
                     <span className="font-display font-bold text-3xl text-ice-white tabular-nums leading-none">
                       {stats.totalCompletedLessons}
                     </span>
-                    <span className="font-mono text-sm text-slate-700 dark:text-ice-white/55 tabular-nums">
+                    <span className="font-mono text-sm text-slate-700 dark:text-zinc-300 tabular-nums">
                       / {stats.totalCourseLessons}
                     </span>
                   </div>
-                  <span className="mt-2 font-mono text-xs text-slate-700 dark:text-ice-white/55 block truncate">
+                  <span className="mt-2 font-mono text-xs text-slate-700 dark:text-zinc-300 block truncate">
                     {t("mesFormations.leconsCompletees")}
                   </span>
                 </div>
@@ -433,7 +433,7 @@ export function MesFormationsClient() {
 
               <div className="rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] p-5 flex flex-col justify-between gap-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-sans font-medium text-xs sm:text-sm text-slate-700 dark:text-ice-white/75">
+                  <span className="font-sans font-medium text-xs sm:text-sm text-slate-700 dark:text-zinc-200">
                     {t("mesFormations.filtreTerminees")}
                   </span>
                   <span className="w-9 h-9 rounded-full bg-[var(--surface-well)] border border-[var(--border-faint)] text-emerald-700 dark:text-emerald-400 flex items-center justify-center shrink-0">
@@ -444,7 +444,7 @@ export function MesFormationsClient() {
                   <span className="font-display font-bold text-3xl text-ice-white tabular-nums block leading-none">
                     {stats.completedCoursesCount}
                   </span>
-                  <span className="mt-2 font-mono text-xs text-slate-700 dark:text-ice-white/55 tabular-nums block">
+                  <span className="mt-2 font-mono text-xs text-slate-700 dark:text-zinc-300 tabular-nums block">
                     {stats.totalCourses - stats.completedCoursesCount}{" "}
                     {t("mesFormations.filtreEnCours").toLowerCase()}
                   </span>
@@ -464,7 +464,7 @@ export function MesFormationsClient() {
                       01
                     </span>
                     <span className="w-6 h-px bg-brand/50" aria-hidden="true" />
-                    <span className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-slate-600 dark:text-ice-white/55">
+                    <span className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-slate-600 dark:text-zinc-300">
                       {t("mesFormations.sectionParcours")}
                     </span>
                   </div>
@@ -476,7 +476,7 @@ export function MesFormationsClient() {
                 {items.length > 0 && (
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div
-                      className="inline-flex items-center gap-1 p-1 rounded-full bg-white dark:bg-deep-navy border border-[var(--border-strong)] dark:border-[var(--border-subtle)] shadow-2xs dark:shadow-none self-start"
+                      className="inline-flex flex-wrap items-center gap-1 p-1 rounded-2xl sm:rounded-full bg-white dark:bg-deep-navy border border-[var(--border-strong)] dark:border-[var(--border-subtle)] shadow-2xs dark:shadow-none self-start max-w-full"
                       role="group"
                       aria-label={t("mesFormations.sectionParcoursTitre")}
                     >
@@ -513,7 +513,7 @@ export function MesFormationsClient() {
                             className={`min-h-[44px] px-3.5 py-1.5 rounded-full font-sans text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
                               active
                                 ? "bg-[#111318] text-white dark:bg-brand dark:text-[var(--brand-fg)]"
-                                : "text-slate-600 dark:text-ice-white/70 hover:text-ice-white"
+                                : "text-slate-600 dark:text-zinc-200 hover:text-ice-white"
                             }`}
                           >
                             <span>{tab.label}</span>
@@ -527,7 +527,7 @@ export function MesFormationsClient() {
 
                     <div className="relative w-full sm:w-64">
                       <Search
-                        className="w-4 h-4 text-slate-600 dark:text-ice-white/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                        className="w-4 h-4 text-slate-600 dark:text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                         aria-hidden="true"
                       />
                       <input
@@ -536,7 +536,7 @@ export function MesFormationsClient() {
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder={t("mesFormations.rechercher")}
                         aria-label={t("mesFormations.rechercher")}
-                        className="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-full bg-white dark:bg-deep-navy border border-[var(--border-strong)] dark:border-[var(--border-subtle)] shadow-2xs dark:shadow-none text-ice-white placeholder:text-slate-600 dark:placeholder:text-ice-white/45 font-sans text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-light"
+                        className="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-full bg-white dark:bg-deep-navy border border-[var(--border-strong)] dark:border-[var(--border-subtle)] shadow-2xs dark:shadow-none text-ice-white placeholder:text-slate-600 dark:placeholder:text-zinc-400 font-sans text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-light"
                       />
                     </div>
                   </div>
@@ -544,14 +544,14 @@ export function MesFormationsClient() {
               </div>
 
               {items.length === 0 ? (
-                <div className="flex flex-col items-center justify-center text-center p-8 sm:p-12 rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)]">
+                <div className="flex flex-col items-center justify-center text-center p-6 sm:p-12 rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)]">
                   <div className="w-14 h-14 rounded-2xl bg-[var(--surface-well)] border border-[var(--border-subtle)] flex items-center justify-center mb-5 text-brand-light">
                     <PortalSymbol size={32} className="opacity-85" />
                   </div>
                   <h3 className="font-display font-semibold text-lg sm:text-xl text-ice-white mb-2">
                     {t("mesFormations.vide")}
                   </h3>
-                  <p className="font-sans text-sm text-slate-700 dark:text-ice-white/65 mb-6 max-w-md leading-relaxed">
+                  <p className="font-sans text-sm text-slate-700 dark:text-zinc-200 mb-6 max-w-md leading-relaxed">
                     {t("mesFormations.videDescription")}
                   </p>
                   <Link
@@ -563,8 +563,8 @@ export function MesFormationsClient() {
                   </Link>
                 </div>
               ) : filteredItems.length === 0 ? (
-                <div className="p-8 text-center rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] space-y-4">
-                  <p className="font-sans text-sm text-slate-700 dark:text-ice-white/65">
+                <div className="p-6 sm:p-8 text-center rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] space-y-4">
+                  <p className="font-sans text-sm text-slate-700 dark:text-zinc-200">
                     {t("mesFormations.aucunePourFiltre")}
                   </p>
                   <button
@@ -625,7 +625,7 @@ export function MesFormationsClient() {
 
                         <div className="flex-1 p-5 flex flex-col justify-between space-y-5">
                           <div className="space-y-2">
-                            <div className="flex items-center gap-2 font-mono text-xs text-slate-600 dark:text-ice-white/60 flex-wrap">
+                            <div className="flex items-center gap-2 font-mono text-xs text-slate-600 dark:text-zinc-300 flex-wrap">
                               <span className="uppercase tracking-wider text-brand-light font-semibold">
                                 {t(levelKey)}
                               </span>
@@ -654,7 +654,7 @@ export function MesFormationsClient() {
                             </h3>
 
                             {course.shortDescription && (
-                              <p className="font-sans text-xs sm:text-sm text-slate-700 dark:text-ice-white/65 line-clamp-2 leading-relaxed">
+                              <p className="font-sans text-xs sm:text-sm text-slate-700 dark:text-zinc-200 line-clamp-2 leading-relaxed">
                                 {course.shortDescription}
                               </p>
                             )}
@@ -695,7 +695,7 @@ export function MesFormationsClient() {
                     02
                   </span>
                   <span className="w-6 h-px bg-brand/50" aria-hidden="true" />
-                  <span className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-slate-600 dark:text-ice-white/55">
+                  <span className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-slate-600 dark:text-zinc-300">
                     {t("mesFormations.sectionProgression")}
                   </span>
                 </div>
@@ -707,13 +707,13 @@ export function MesFormationsClient() {
               <div className="rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] p-5 sm:p-6 space-y-5">
                 <div className="flex items-center justify-between gap-4">
                   <div>
-                    <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-slate-600 dark:text-ice-white/55">
+                    <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-slate-600 dark:text-zinc-300">
                       {t("mesFormations.progressionGlobale")}
                     </p>
                     <p className="font-display font-bold text-3xl text-ice-white tabular-nums mt-1">
                       {stats.globalPercent}%
                     </p>
-                    <p className="font-mono text-xs text-slate-600 dark:text-ice-white/60 tabular-nums mt-1">
+                    <p className="font-mono text-xs text-slate-600 dark:text-zinc-300 tabular-nums mt-1">
                       {stats.totalCompletedLessons} / {stats.totalCourseLessons}{" "}
                       {t("mesFormations.leconsCompletees")}
                     </p>
@@ -753,7 +753,7 @@ export function MesFormationsClient() {
 
                 <div className="pt-4 border-t border-[var(--border-subtle)]">
                   {items.length === 0 ? (
-                    <p className="font-sans text-sm text-slate-700 dark:text-ice-white/60 leading-relaxed">
+                    <p className="font-sans text-sm text-slate-700 dark:text-zinc-200 leading-relaxed">
                       {t("mesFormations.aucunCoursProgression")}
                     </p>
                   ) : (
@@ -784,7 +784,7 @@ export function MesFormationsClient() {
                               <span className="font-semibold text-ice-white block">
                                 {pct}%
                               </span>
-                              <span className="text-slate-600 dark:text-ice-white/55">
+                              <span className="text-slate-600 dark:text-zinc-300">
                                 {completed}/{total}
                               </span>
                             </div>
@@ -810,7 +810,7 @@ export function MesFormationsClient() {
                     <span className="truncate">{t("mesFormations.navProfil")}</span>
                   </span>
                   <ArrowRight
-                    className="w-4 h-4 text-slate-700 dark:text-ice-white/45 shrink-0"
+                    className="w-4 h-4 text-slate-700 dark:text-zinc-300 shrink-0"
                     aria-hidden="true"
                   />
                 </Link>
@@ -828,7 +828,7 @@ export function MesFormationsClient() {
                     </span>
                   </span>
                   <ArrowRight
-                    className="w-4 h-4 text-slate-700 dark:text-ice-white/45 shrink-0"
+                    className="w-4 h-4 text-slate-700 dark:text-zinc-300 shrink-0"
                     aria-hidden="true"
                   />
                 </Link>
@@ -844,7 +844,7 @@ export function MesFormationsClient() {
                   03
                 </span>
                 <span className="w-6 h-px bg-brand/50" aria-hidden="true" />
-                <span className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-slate-600 dark:text-ice-white/55">
+                <span className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-slate-600 dark:text-zinc-300">
                   {t("mesFormations.sectionPaiements")}
                 </span>
               </div>
@@ -855,7 +855,7 @@ export function MesFormationsClient() {
 
             {payments.length === 0 ? (
               <div className="p-8 text-center rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)]">
-                <p className="font-sans text-sm text-slate-700 dark:text-ice-white/60">
+                <p className="font-sans text-sm text-slate-700 dark:text-zinc-200">
                   {t("mesFormations.aucunPaiement")}
                 </p>
               </div>
@@ -865,19 +865,19 @@ export function MesFormationsClient() {
                   <table className="w-full text-sm font-sans min-w-[560px]">
                     <thead>
                       <tr className="border-b border-[var(--border-subtle)] bg-[var(--surface-well)]">
-                        <th className="text-left px-5 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-ice-white/55">
+                        <th className="text-left px-5 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-300">
                           {t("admin.paiements.colStatut")}
                         </th>
-                        <th className="text-left px-5 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-ice-white/55">
+                        <th className="text-left px-5 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-300">
                           {t("admin.paiements.colCours")}
                         </th>
-                        <th className="text-left px-5 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-ice-white/55">
+                        <th className="text-left px-5 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-300">
                           {t("admin.paiements.colMontant")}
                         </th>
-                        <th className="text-left px-5 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-ice-white/55">
+                        <th className="text-left px-5 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-300">
                           {t("admin.paiements.colMethode")}
                         </th>
-                        <th className="text-left px-5 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-ice-white/55">
+                        <th className="text-left px-5 py-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-300">
                           {t("admin.paiements.colDate")}
                         </th>
                       </tr>
@@ -902,10 +902,10 @@ export function MesFormationsClient() {
                             <td className="px-5 py-3 font-mono font-semibold text-ice-white tabular-nums whitespace-nowrap">
                               {formatLocaleNumber(p.amount, lang)} {p.currency}
                             </td>
-                            <td className="px-5 py-3 font-mono text-xs text-slate-700 dark:text-ice-white/70 uppercase">
+                            <td className="px-5 py-3 font-mono text-xs text-slate-700 dark:text-zinc-200 uppercase">
                               {p.method}
                             </td>
-                            <td className="px-5 py-3 font-mono text-xs text-slate-600 dark:text-ice-white/60 whitespace-nowrap tabular-nums">
+                            <td className="px-5 py-3 font-mono text-xs text-slate-600 dark:text-zinc-300 whitespace-nowrap tabular-nums">
                               {formattedDate}
                             </td>
                           </tr>

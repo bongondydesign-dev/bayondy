@@ -33,12 +33,12 @@ export function MotDePasseOublieClient() {
     <div className="min-h-screen flex flex-col bg-transparent text-ice-white overflow-x-clip">
       <Navbar />
       <main className="flex-1 flex items-center justify-center px-4 pt-10 pb-24 sm:py-20">
-        <div className="animate-hero-1 w-full max-w-md mx-auto rounded-2xl surface-glass border border-[var(--border-subtle)] p-6 sm:p-8">
+        <div className="animate-hero-1 w-full max-w-md mx-auto rounded-2xl surface-glass border border-[var(--border-subtle)] p-5 sm:p-8">
           <div className="text-center mb-8">
             <h1 className="font-display font-bold text-2xl sm:text-3xl text-ice-white tracking-tight">
               {t("auth.titreMotDePasseOublie")}
             </h1>
-            <p className="mt-2 text-sm text-slate-700 dark:text-ice-white/70 font-sans">
+            <p className="mt-2 text-sm text-slate-700 dark:text-zinc-200 font-sans">
               {t("auth.sousTitreMotDePasseOublie")}
             </p>
           </div>
@@ -71,7 +71,7 @@ export function MotDePasseOublieClient() {
               <div>
                 <label
                   htmlFor="reset-email"
-                  className="block text-xs font-mono font-medium uppercase tracking-wider text-slate-700 dark:text-ice-white/70 mb-2"
+                  className="block text-xs font-mono font-medium uppercase tracking-wider text-slate-700 dark:text-zinc-200 mb-2"
                 >
                   {t("auth.email")}
                 </label>
@@ -84,7 +84,7 @@ export function MotDePasseOublieClient() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={t("auth.emailPlaceholder")}
-                  className="w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-white dark:bg-[#090B10] border border-[var(--border-strong)] shadow-2xs dark:shadow-none text-ice-white text-base sm:text-sm placeholder:text-slate-600 dark:placeholder:text-zinc-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light focus-visible:border-transparent transition-all"
+                  className="w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-white dark:bg-[#090B10] border border-[var(--border-strong)] shadow-2xs dark:shadow-none text-ice-white text-base sm:text-sm placeholder:text-slate-600 dark:placeholder:text-zinc-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light focus-visible:border-transparent transition-all"
                 />
               </div>
 
@@ -101,7 +101,7 @@ export function MotDePasseOublieClient() {
               <div className="pt-4 text-center">
                 <Link
                   href={localize("/connexion")}
-                  className="text-xs font-medium text-slate-700 dark:text-ice-white/60 hover:text-brand-light transition-colors min-h-[44px] inline-flex items-center"
+                  className="text-xs font-medium text-slate-700 dark:text-zinc-300 hover:text-brand-light transition-colors min-h-[44px] inline-flex items-center"
                 >
                   {t("auth.retourConnexion")}
                 </Link>

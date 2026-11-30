@@ -67,7 +67,7 @@ export function LessonList({
           <h3 className="font-sans font-semibold text-base sm:text-lg text-ice-white">
             {t("lecteur.listeLecons")}
           </h3>
-          <span className="font-mono text-xs font-medium tabular-nums text-slate-600 dark:text-ice-white/60">
+          <span className="font-mono text-xs font-medium tabular-nums text-slate-600 dark:text-zinc-300">
             {lessons.length}{" "}
             {lessons.length > 1
               ? t("catalogue.lecons")
@@ -78,7 +78,7 @@ export function LessonList({
         {lessons.length > 4 && (
           <div className="relative">
             <Search
-              className="w-4 h-4 text-slate-600 dark:text-ice-white/40 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+              className="w-4 h-4 text-slate-600 dark:text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden="true"
             />
             <input
@@ -87,14 +87,14 @@ export function LessonList({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t("lecteur.rechercherLecon")}
               aria-label={t("lecteur.rechercherLecon")}
-              className="w-full min-h-[40px] pl-9 pr-8 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-[var(--surface-well)] text-slate-900 dark:text-ice-white placeholder:text-slate-600 dark:placeholder:text-ice-white/40 border border-[var(--border-strong)] dark:border-[var(--border-subtle)] focus:outline-none focus:ring-2 focus:ring-brand-light"
+              className="w-full min-h-[44px] pl-9 pr-10 py-2 rounded-xl text-base sm:text-sm bg-white dark:bg-[var(--surface-well)] text-slate-900 dark:text-ice-white placeholder:text-slate-600 dark:placeholder:text-zinc-400 border border-[var(--border-strong)] dark:border-[var(--border-subtle)] focus:outline-none focus:ring-2 focus:ring-brand-light"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
                 aria-label={t("lecteur.commentaireAnnuler")}
-                className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-md text-slate-600 hover:text-ice-white cursor-pointer"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-md text-slate-600 dark:text-zinc-300 hover:text-ice-white cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
@@ -104,7 +104,7 @@ export function LessonList({
       </div>
 
       {modules.length === 0 ? (
-        <p className="font-sans text-xs sm:text-sm text-slate-700 dark:text-ice-white/55 text-center py-6">
+        <p className="font-sans text-xs sm:text-sm text-slate-700 dark:text-zinc-300 text-center py-6">
           {t("lecteur.aucuneLeconTrouvee")}
         </p>
       ) : (
@@ -117,14 +117,14 @@ export function LessonList({
                   <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-brand-light shrink-0">
                     {t("catalogue.moduleLabel")} {modIdx + 1}
                   </span>
-                  <span className="text-slate-600 dark:text-ice-white/30" aria-hidden="true">
+                  <span className="text-slate-600 dark:text-zinc-400" aria-hidden="true">
                     ·
                   </span>
-                  <h4 className="font-sans font-medium text-xs sm:text-sm text-slate-800 dark:text-ice-white/80 truncate">
+                  <h4 className="font-sans font-medium text-xs sm:text-sm text-slate-800 dark:text-zinc-100 truncate">
                     {mod.title}
                   </h4>
                 </div>
-                <span className="font-mono text-[11px] tabular-nums text-slate-700 dark:text-ice-white/50 shrink-0">
+                <span className="font-mono text-[11px] tabular-nums text-slate-700 dark:text-zinc-300 shrink-0">
                   {mod.completedCount}/{mod.lessons.length}
                 </span>
               </div>
@@ -145,7 +145,7 @@ export function LessonList({
                         className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-3 text-left transition-all duration-200 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light cursor-pointer ${
                           isCurrent
                             ? "bg-[var(--surface-active)] border border-[var(--home-orange-vivid)]/55 text-ice-white shadow-sm shadow-[var(--brand-glow-soft)]"
-                            : "bg-white dark:bg-[var(--surface-well)] hover:bg-[var(--surface-well)] dark:hover:bg-[var(--surface-subtle)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] shadow-2xs dark:shadow-none text-slate-800 dark:text-ice-white/80"
+                            : "bg-white dark:bg-[var(--surface-well)] hover:bg-[var(--surface-well)] dark:hover:bg-[var(--surface-subtle)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] shadow-2xs dark:shadow-none text-slate-800 dark:text-zinc-100"
                         }`}
                       >
                         <div className="flex items-center gap-3 min-w-0">
@@ -155,7 +155,7 @@ export function LessonList({
                                 ? "bg-[var(--surface-active)] text-brand-light border border-[var(--home-orange-vivid)]/45"
                                 : isCurrent
                                 ? "bg-brand text-[var(--brand-fg)] font-bold"
-                                : "bg-[var(--surface-well)] dark:bg-deep-navy border border-[var(--border-subtle)] text-slate-700 dark:text-ice-white/60"
+                                : "bg-[var(--surface-well)] dark:bg-deep-navy border border-[var(--border-subtle)] text-slate-700 dark:text-zinc-300"
                             }`}
                           >
                             {isCompleted ? (
@@ -172,8 +172,8 @@ export function LessonList({
                               isCurrent
                                 ? "font-semibold text-ice-white"
                                 : isCompleted
-                                ? "text-slate-900 dark:text-ice-white/90 font-medium"
-                                : "text-slate-700 dark:text-ice-white/75"
+                                ? "text-slate-900 dark:text-zinc-100 font-medium"
+                                : "text-slate-700 dark:text-zinc-200"
                             }`}
                           >
                             {lesson.title}
@@ -181,7 +181,7 @@ export function LessonList({
                         </div>
 
                         {duration && (
-                          <span className="font-mono text-[11px] tabular-nums text-slate-600 dark:text-ice-white/55 flex-shrink-0">
+                          <span className="font-mono text-[11px] tabular-nums text-slate-600 dark:text-zinc-300 flex-shrink-0">
                             {duration}
                           </span>
                         )}

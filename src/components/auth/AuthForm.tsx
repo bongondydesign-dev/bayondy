@@ -75,10 +75,10 @@ export function AuthForm({ mode, redirectTo }: AuthFormProps) {
   };
 
   const inputClasses =
-    "w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-white dark:bg-[#090B10] border border-[var(--border-strong)] shadow-2xs dark:shadow-none text-ice-white text-base sm:text-sm placeholder:text-slate-600 dark:placeholder:text-zinc-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light focus-visible:border-transparent transition-all";
+    "w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-white dark:bg-[#090B10] border border-[var(--border-strong)] shadow-2xs dark:shadow-none text-ice-white text-base sm:text-sm placeholder:text-slate-600 dark:placeholder:text-zinc-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light focus-visible:border-transparent transition-all";
 
   return (
-    <div className="animate-hero-1 w-full max-w-md mx-auto rounded-2xl surface-glass border border-[var(--border-subtle)] p-6 sm:p-8">
+    <div className="animate-hero-1 w-full max-w-md mx-auto rounded-2xl surface-glass border border-[var(--border-subtle)] p-5 sm:p-8">
       {/* En-tête du formulaire */}
       <div className="text-center mb-8">
         <h1 className="font-display font-bold text-2xl sm:text-3xl text-ice-white tracking-tight">
@@ -86,7 +86,7 @@ export function AuthForm({ mode, redirectTo }: AuthFormProps) {
             ? t("auth.titreInscription")
             : t("auth.titreConnexion")}
         </h1>
-        <p className="mt-2 text-sm text-slate-700 dark:text-ice-white/70 font-sans">
+        <p className="mt-2 text-sm text-slate-700 dark:text-zinc-200 font-sans">
           {mode === "inscription"
             ? t("auth.sousTitreInscription")
             : t("auth.sousTitreConnexion")}
@@ -126,7 +126,7 @@ export function AuthForm({ mode, redirectTo }: AuthFormProps) {
       {/* Séparateur */}
       <div className="my-6 flex items-center gap-3">
         <div className="h-px bg-[var(--border-subtle)] flex-1" />
-        <span className="font-mono text-xs font-medium uppercase tracking-wider text-slate-700 dark:text-ice-white/55">
+        <span className="font-mono text-xs font-medium uppercase tracking-wider text-slate-700 dark:text-zinc-300">
           {t("auth.ou")}
         </span>
         <div className="h-px bg-[var(--border-subtle)] flex-1" />
@@ -138,7 +138,7 @@ export function AuthForm({ mode, redirectTo }: AuthFormProps) {
           <div>
             <label
               htmlFor="auth-nom"
-              className="block text-xs font-mono font-medium uppercase tracking-wider text-slate-700 dark:text-ice-white/70 mb-2"
+              className="block text-xs font-mono font-medium uppercase tracking-wider text-slate-700 dark:text-zinc-200 mb-2"
             >
               {t("auth.nom")}
             </label>
@@ -159,7 +159,7 @@ export function AuthForm({ mode, redirectTo }: AuthFormProps) {
         <div>
           <label
             htmlFor="auth-email"
-            className="block text-xs font-mono font-medium uppercase tracking-wider text-slate-700 dark:text-ice-white/70 mb-2"
+            className="block text-xs font-mono font-medium uppercase tracking-wider text-slate-700 dark:text-zinc-200 mb-2"
           >
             {t("auth.email")}
           </label>
@@ -180,7 +180,7 @@ export function AuthForm({ mode, redirectTo }: AuthFormProps) {
           <div className="flex items-center justify-between mb-2">
             <label
               htmlFor="auth-password"
-              className="block text-xs font-mono font-medium uppercase tracking-wider text-slate-700 dark:text-ice-white/70"
+              className="block text-xs font-mono font-medium uppercase tracking-wider text-slate-700 dark:text-zinc-200"
             >
               {t("auth.motDePasse")}
             </label>
@@ -216,7 +216,7 @@ export function AuthForm({ mode, redirectTo }: AuthFormProps) {
                   ? t("auth.cacherMotDePasse")
                   : t("auth.afficherMotDePasse")
               }
-              className="absolute right-0.5 top-0.5 bottom-0.5 min-w-[44px] px-3 flex items-center justify-center text-slate-600 dark:text-ice-white/50 hover:text-ice-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light rounded-lg cursor-pointer"
+              className="absolute right-0.5 top-0.5 bottom-0.5 min-w-[44px] px-3 flex items-center justify-center text-slate-600 dark:text-zinc-300 hover:text-ice-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light rounded-lg cursor-pointer"
             >
               {showPassword ? (
                 <EyeOff className="w-4 h-4" aria-hidden="true" />
@@ -240,7 +240,7 @@ export function AuthForm({ mode, redirectTo }: AuthFormProps) {
         </button>
 
         {mode === "inscription" && (
-          <p className="pt-2 text-xs text-center text-slate-700 dark:text-ice-white/65 font-sans leading-relaxed">
+          <p className="pt-2 text-xs text-center text-slate-700 dark:text-zinc-300 font-sans leading-relaxed">
             {t("auth.acceptationTexte")}{" "}
             <Link
               href={localize("/conditions")}
@@ -260,7 +260,7 @@ export function AuthForm({ mode, redirectTo }: AuthFormProps) {
         )}
       </form>
 
-      <div className="mt-8 pt-6 border-t border-[var(--border-subtle)] text-center text-sm text-slate-700 dark:text-ice-white/70">
+      <div className="mt-8 pt-6 border-t border-[var(--border-subtle)] text-center text-sm text-slate-700 dark:text-zinc-200">
         {mode === "inscription" ? (
           <p>
             {t("auth.dejaCompte")}{" "}

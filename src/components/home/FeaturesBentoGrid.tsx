@@ -105,7 +105,7 @@ export function FeaturesBentoGrid() {
             <div className="relative z-10 pb-5 mb-5 border-b border-[var(--border-subtle)]">
               <div className="flex flex-wrap items-baseline justify-between gap-3 mb-4">
                 <div>
-                  <span className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-slate-600 dark:text-ice-white/60 block mb-1">
+                  <span className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-slate-600 dark:text-zinc-300 block mb-1">
                     {t("fonctionnalites.creole.titre")}
                   </span>
                   <span className="font-display font-bold text-3xl sm:text-4xl text-ice-white tracking-tight tabular-nums">
@@ -113,7 +113,7 @@ export function FeaturesBentoGrid() {
                   </span>
                 </div>
 
-                <div className="flex items-center gap-2 font-mono text-xs text-slate-700 dark:text-ice-white/70">
+                <div className="flex items-center gap-2 font-mono text-xs text-slate-700 dark:text-zinc-200">
                   <span className="text-[var(--home-orange-light)] font-semibold">
                     {t("catalogue.langues.ht")}
                   </span>
@@ -261,7 +261,7 @@ export function FeaturesBentoGrid() {
                           </span>
                           <span className="truncate font-medium">{m.label}</span>
                         </span>
-                        <span className="font-mono text-[10px] text-slate-700 dark:text-zinc-400 tabular-nums shrink-0">
+                        <span className="font-mono text-[10px] text-slate-700 dark:text-zinc-300 tabular-nums shrink-0">
                           {m.duration}
                         </span>
                       </button>
@@ -283,7 +283,7 @@ export function FeaturesBentoGrid() {
                       <p className="font-sans text-xs font-semibold text-ice-white truncate">
                         {activeMilestone.num}. {activeMilestone.lessonTitle}
                       </p>
-                      <p className="font-sans text-[11px] text-slate-700 dark:text-zinc-400 mt-0.5 leading-snug">
+                      <p className="font-sans text-[11px] text-slate-700 dark:text-zinc-300 mt-0.5 leading-snug">
                         {activeMilestone.desc}
                       </p>
                     </div>
@@ -299,7 +299,7 @@ export function FeaturesBentoGrid() {
               <h3 className="font-display font-semibold text-lg sm:text-xl text-ice-white mb-1.5">
                 {t("fonctionnalites.creole.titre")}
               </h3>
-              <p className="text-sm text-slate-700 dark:text-ice-white/70 font-sans leading-relaxed max-w-xl">
+              <p className="text-sm text-slate-700 dark:text-zinc-200 font-sans leading-relaxed max-w-xl">
                 {t("fonctionnalites.creole.description")}
               </p>
             </div>
@@ -349,14 +349,14 @@ export function FeaturesBentoGrid() {
                   <p className="font-sans text-sm font-semibold text-white leading-snug">
                     {t("paiement.reussi")}
                   </p>
-                  <p className="font-mono text-[11px] text-zinc-400 mt-0.5">
+                  <p className="font-mono text-[11px] text-zinc-300 mt-0.5">
                     MonCash · {t("tarifs.statutDisponible")}
                   </p>
                 </div>
 
                 <div className="relative">
                   <span
-                    className="absolute -left-8 top-0.5 w-6 h-6 rounded-full bg-[#FF5B22] text-white flex items-center justify-center shadow-[0_0_18px_rgba(255,91,34,0.55)]"
+                    className="absolute -left-8 top-0.5 w-6 h-6 rounded-full bg-[#FF5B22] text-[#07080A] flex items-center justify-center shadow-[0_0_18px_rgba(255,91,34,0.55)]"
                     aria-hidden="true"
                   >
                     <LockOpen className="w-3 h-3" strokeWidth={2.4} />
@@ -376,7 +376,7 @@ export function FeaturesBentoGrid() {
                   >
                     <Play className="w-2.5 h-2.5 translate-x-[1px] fill-current" />
                   </span>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-400 leading-6">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-300 leading-6">
                     {t("hero.apercu.listeTitre")}
                   </p>
                 </div>
@@ -402,7 +402,7 @@ export function FeaturesBentoGrid() {
                         <span
                           className={`w-6 h-6 rounded-lg font-mono text-[11px] font-semibold flex items-center justify-center shrink-0 tabular-nums ${
                             isActive
-                              ? "bg-[#FF5B22] text-white"
+                              ? "bg-[#FF5B22] text-[#07080A]"
                               : "bg-white/[0.07] text-[#FF885C]"
                           }`}
                         >
@@ -412,7 +412,7 @@ export function FeaturesBentoGrid() {
                           {lesson.lessonTitle}
                         </span>
                       </div>
-                      <span className="font-mono text-[10px] text-zinc-400 tabular-nums shrink-0">
+                      <span className="font-mono text-[10px] text-zinc-300 tabular-nums shrink-0">
                         {lesson.duration}
                       </span>
                     </button>
@@ -444,7 +444,7 @@ export function FeaturesBentoGrid() {
                     transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                   />
                 </div>
-                <div className="pt-2 border-t border-white/[0.07] flex items-center justify-between gap-2 font-mono text-[10px] text-zinc-400 tabular-nums">
+                <div className="pt-2 border-t border-white/[0.07] flex items-center justify-between gap-2 font-mono text-[10px] text-zinc-300 tabular-nums">
                   <span>
                     {milestones.length} {t("catalogue.lecons")} · {t("bento.badgeCreole")}
                   </span>
@@ -459,7 +459,7 @@ export function FeaturesBentoGrid() {
                     <Check className="w-3.5 h-3.5 text-[#FF885C] shrink-0" strokeWidth={2.4} aria-hidden="true" />
                     <span>{t("bento.badgeMobile")}</span>
                   </span>
-                  <span className="font-mono text-[10px] text-zinc-400 tabular-nums">1080p HD</span>
+                  <span className="font-mono text-[10px] text-zinc-300 tabular-nums">1080p HD</span>
                 </div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-2 text-zinc-300">
@@ -582,10 +582,10 @@ export function FeaturesBentoGrid() {
                         onClick={() => setProgressCheckpointIdx(idx)}
                         aria-pressed={isSelected}
                         aria-label={`${t("hero.apercu.progression")} ${m.num}`}
-                        className={`min-h-[40px] py-1 rounded-lg font-mono text-[11px] tabular-nums transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] ${
+                        className={`min-h-[44px] py-1 rounded-lg font-mono text-[11px] tabular-nums transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] ${
                           isSelected
                             ? "bg-[var(--surface-active)] border border-[var(--home-orange-vivid)]/50 text-[var(--home-orange-light)] font-semibold"
-                            : "bg-[var(--surface-well)]/80 border border-transparent text-slate-700 dark:text-zinc-400 hover:text-ice-white"
+                            : "bg-[var(--surface-well)]/80 border border-transparent text-slate-700 dark:text-zinc-300 hover:text-ice-white"
                         }`}
                       >
                         {m.num}
@@ -600,7 +600,7 @@ export function FeaturesBentoGrid() {
               <h3 className="font-display font-semibold text-lg text-ice-white mb-1.5">
                 {t("fonctionnalites.progression.titre")}
               </h3>
-              <p className="text-sm text-slate-700 dark:text-ice-white/70 font-sans leading-relaxed">
+              <p className="text-sm text-slate-700 dark:text-zinc-200 font-sans leading-relaxed">
                 {t("fonctionnalites.progression.description")}
               </p>
             </div>
@@ -640,7 +640,7 @@ export function FeaturesBentoGrid() {
                       setMobileQuality((q) => (q === "1080p" ? "480p" : "1080p"))
                     }
                     aria-label={mobileQuality}
-                    className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-white/[0.09] hover:bg-white/[0.16] border border-white/10 text-[10px] font-mono text-zinc-100 cursor-pointer tabular-nums whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C]"
+                    className="inline-flex items-center gap-1.5 min-h-[32px] px-2.5 py-1 rounded bg-white/[0.09] hover:bg-white/[0.16] border border-white/10 text-[10px] font-mono text-zinc-100 cursor-pointer tabular-nums whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C]"
                   >
                     <span>{mobileQuality}</span>
                     <span className="inline-flex items-end gap-0.5 h-2.5" aria-hidden="true">
@@ -674,7 +674,7 @@ export function FeaturesBentoGrid() {
                           ? t("hero.apercu.lecon1")
                           : t("lecteur.lancerVideo")
                       }
-                      className="relative w-11 h-11 rounded-full bg-gradient-to-b from-[#FF7847] to-[#FF5B22] text-white flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_8px_20px_rgba(255,91,34,0.48)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C]"
+                      className="relative w-11 h-11 rounded-full bg-gradient-to-b from-[#FF7847] to-[#FF5B22] text-[#07080A] flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_8px_20px_rgba(255,91,34,0.48)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C]"
                     >
                       {mobilePlaying ? (
                         <Pause className="w-4 h-4 fill-current" aria-hidden="true" />
@@ -733,9 +733,9 @@ export function FeaturesBentoGrid() {
                       }}
                     />
                   </div>
-                  <div className="flex items-center justify-between font-mono text-[10px] text-zinc-300 tabular-nums">
+                  <div className="flex items-center justify-between font-mono text-[10px] text-zinc-200 tabular-nums">
                     <span>{formatStreamClock(mobileElapsedSec)}</span>
-                    <span className="text-zinc-400">
+                    <span className="text-zinc-300">
                       {t("hero.apercu.lecon1Duree")}
                     </span>
                   </div>
@@ -747,7 +747,7 @@ export function FeaturesBentoGrid() {
               <h3 className="font-display font-semibold text-lg text-ice-white mb-1.5">
                 {t("fonctionnalites.mobile.titre")}
               </h3>
-              <p className="text-sm text-slate-700 dark:text-ice-white/70 font-sans leading-relaxed">
+              <p className="text-sm text-slate-700 dark:text-zinc-200 font-sans leading-relaxed">
                 {t("fonctionnalites.mobile.description")}
               </p>
             </div>
@@ -847,10 +847,10 @@ export function FeaturesBentoGrid() {
                         type="button"
                         onClick={() => setReplayIdx(idx)}
                         aria-pressed={isSelected}
-                        className={`min-h-[38px] px-2.5 rounded-lg font-mono text-[11px] tabular-nums transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] ${
+                        className={`min-h-[44px] px-3 rounded-lg font-mono text-[11px] tabular-nums transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] ${
                           isSelected
                             ? "bg-[var(--surface-active)] border border-[var(--home-orange-vivid)]/50 text-[var(--home-orange-light)] font-semibold"
-                            : "text-slate-700 dark:text-zinc-400 hover:text-ice-white"
+                            : "text-slate-700 dark:text-zinc-300 hover:text-ice-white"
                         }`}
                       >
                         {m.num}
@@ -868,7 +868,7 @@ export function FeaturesBentoGrid() {
               <h3 className="font-display font-semibold text-lg text-ice-white mb-1.5">
                 {t("fonctionnalites.revoir.titre")}
               </h3>
-              <p className="text-sm text-slate-700 dark:text-ice-white/70 font-sans leading-relaxed">
+              <p className="text-sm text-slate-700 dark:text-zinc-200 font-sans leading-relaxed">
                 {t("fonctionnalites.revoir.description")}
               </p>
             </div>
@@ -882,7 +882,7 @@ export function FeaturesBentoGrid() {
           <div className="w-full rounded-[18px] surface-glass border border-[var(--border-subtle)] p-5 sm:p-7 flex flex-col justify-between min-w-0">
             <div className="space-y-4 pb-5 mb-5 border-b border-[var(--border-subtle)]">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2 font-mono text-xs text-slate-600 dark:text-ice-white/65">
+                <div className="flex items-center gap-2 font-mono text-xs text-slate-700 dark:text-zinc-300">
                   <span className="uppercase tracking-[0.14em] font-medium">
                     {t("tarifs.moyensTitre").replace(/\s*:\s*$/, "")}
                   </span>
@@ -906,10 +906,10 @@ export function FeaturesBentoGrid() {
                         type="button"
                         onClick={() => setCurrency(unit)}
                         aria-pressed={isSelected}
-                        className={`px-3 py-1.5 rounded-lg font-mono text-[11px] font-semibold transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] ${
+                        className={`min-h-[40px] sm:min-h-[36px] px-3 py-1.5 rounded-lg font-mono text-[11px] font-semibold transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] ${
                           isSelected
                             ? "bg-white dark:bg-[#1A1F2B] text-ice-white shadow-xs border border-[var(--border-subtle)]"
-                            : "text-slate-600 dark:text-zinc-400 hover:text-ice-white"
+                            : "text-slate-700 dark:text-zinc-300 hover:text-ice-white"
                         }`}
                       >
                         {unit}
@@ -949,25 +949,25 @@ export function FeaturesBentoGrid() {
                 {/* NatCash — À venir */}
                 <div className="p-4 sm:p-5 rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3.5 min-w-0">
-                    <span className="w-10 h-10 rounded-xl bg-white dark:bg-deep-navy border border-[var(--border-subtle)] text-slate-700 dark:text-zinc-400 shadow-2xs dark:shadow-none inline-flex items-center justify-center shrink-0">
+                    <span className="w-10 h-10 rounded-xl bg-white dark:bg-deep-navy border border-[var(--border-subtle)] text-slate-700 dark:text-zinc-300 shadow-2xs dark:shadow-none inline-flex items-center justify-center shrink-0">
                       <Clock className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
                     </span>
                     <div className="min-w-0">
                       <p className="font-display font-medium text-base text-ice-white truncate">
                         NatCash
                       </p>
-                      <p className="font-mono text-[11px] text-slate-700 dark:text-zinc-400 truncate mt-0.5">
+                      <p className="font-mono text-[11px] text-slate-700 dark:text-zinc-300 truncate mt-0.5">
                         {t("tarifs.statutAvenir")}
                       </p>
                     </div>
                   </div>
-                  <span className="font-mono text-[11px] font-medium text-slate-700 dark:text-zinc-400 tabular-nums shrink-0">
+                  <span className="font-mono text-[11px] font-medium text-slate-700 dark:text-zinc-300 tabular-nums shrink-0">
                     {currency}
                   </span>
                 </div>
               </div>
 
-              <div className="pt-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-slate-700 dark:text-ice-white/65">
+              <div className="pt-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-slate-700 dark:text-zinc-300">
                 <span>
                   {t("paiement.reussi")} → {t("fonctionnalites.acces.titre")}
                 </span>
@@ -981,7 +981,7 @@ export function FeaturesBentoGrid() {
               <h3 className="font-display font-semibold text-lg sm:text-xl text-ice-white mb-1.5">
                 {t("fonctionnalites.paiement.titre")}
               </h3>
-              <p className="text-sm text-slate-700 dark:text-ice-white/70 font-sans leading-relaxed max-w-xl">
+              <p className="text-sm text-slate-700 dark:text-zinc-200 font-sans leading-relaxed max-w-xl">
                 {t("fonctionnalites.paiement.description")}
               </p>
             </div>

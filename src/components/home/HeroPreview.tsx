@@ -65,12 +65,12 @@ function LessonStageVisual({
           className="sm:col-span-5 text-center sm:text-left space-y-1.5 sm:space-y-2.5 pointer-events-none select-none order-2 sm:order-1"
           aria-hidden="true"
         >
-          <div className="hidden sm:flex items-center gap-2.5">
-            <span className="font-mono text-2xl lg:text-3xl font-semibold tracking-tight text-[#FF7A47] tabular-nums leading-none">
+          <div className="flex items-center justify-center sm:justify-start gap-2.5">
+            <span className="font-mono text-xl sm:text-2xl lg:text-3xl font-semibold tracking-tight text-[#FF7A47] tabular-nums leading-none">
               {lesson.num}
             </span>
             <span className="h-px flex-1 max-w-[36px] bg-gradient-to-r from-[#FF5B22]/75 to-transparent" />
-            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-300/80">
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-200">
               {lesson.tag}
             </span>
           </div>
@@ -151,7 +151,7 @@ function LessonStageVisual({
                   <span>01 · {t("etapes.aprann.titre")}</span>
                   <span className="text-[#FF885C]">●</span>
                 </div>
-                <div className="flex items-center justify-between px-2 py-1 rounded-md bg-white/[0.025] text-zinc-400">
+                <div className="flex items-center justify-between px-2 py-1 rounded-md bg-white/[0.025] text-zinc-300">
                   <span>02 · {t("etapes.kreye.titre")}</span>
                   <span>{t("hero.apercu.lecon2Duree")}</span>
                 </div>
@@ -161,11 +161,11 @@ function LessonStageVisual({
                   <span className="w-4 h-4 rounded bg-[#FF5B22]/25 border border-[#FF5B22]/50 inline-flex items-center justify-center">
                     <Check className="w-2.5 h-2.5 text-[#FF885C]" strokeWidth={2.6} />
                   </span>
-                  <span className="font-mono text-[10px] text-zinc-300">
+                  <span className="font-mono text-[10px] text-zinc-200">
                     {t("bento.badgeCreole")}
                   </span>
                 </div>
-                <span className="font-mono text-[10px] text-zinc-400 tabular-nums">
+                <span className="font-mono text-[10px] text-zinc-300 tabular-nums">
                   {lesson.duration}
                 </span>
               </div>
@@ -185,7 +185,7 @@ function LessonStageVisual({
                 <div className="h-11 rounded-lg bg-white/[0.07] border border-white/15 flex items-center justify-center font-mono text-[10px] text-zinc-200">
                   02
                 </div>
-                <div className="h-11 rounded-lg bg-white/[0.04] border border-white/10 flex items-center justify-center font-mono text-[10px] text-zinc-400">
+                <div className="h-11 rounded-lg bg-white/[0.04] border border-white/10 flex items-center justify-center font-mono text-[10px] text-zinc-300">
                   03
                 </div>
               </div>
@@ -378,7 +378,7 @@ export function HeroPreview() {
               </span>
             </div>
 
-            <div className="hidden sm:inline-flex items-center gap-2 font-mono text-[11px] text-slate-600 dark:text-zinc-400 shrink-0 tabular-nums">
+            <div className="hidden sm:inline-flex items-center gap-2 font-mono text-[11px] text-slate-600 dark:text-zinc-300 shrink-0 tabular-nums">
               <MonitorPlay className="w-3.5 h-3.5 text-[var(--home-orange-vivid)]" aria-hidden="true" />
               <span className="font-semibold text-slate-800 dark:text-zinc-200">1080p HD</span>
               <span aria-hidden="true">·</span>
@@ -402,7 +402,7 @@ export function HeroPreview() {
                         <p className="font-display font-semibold text-sm text-ice-white leading-tight truncate">
                           {t("accueil.titre")}
                         </p>
-                        <p className="font-mono text-[10px] text-slate-600 dark:text-zinc-400 truncate mt-0.5">
+                        <p className="font-mono text-[10px] text-slate-600 dark:text-zinc-300 truncate mt-0.5">
                           {t("bento.badgeCreole")}
                         </p>
                       </div>
@@ -413,7 +413,7 @@ export function HeroPreview() {
                   </div>
 
                   {/* Titre de liste + durée totale */}
-                  <div className="flex items-center justify-between px-1 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-600 dark:text-zinc-400 font-medium">
+                  <div className="flex items-center justify-between px-1 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-600 dark:text-zinc-300 font-medium">
                     <span>{t("hero.apercu.listeTitre")}</span>
                     <span className="tabular-nums normal-case tracking-normal">
                       {lessons.length} · {totalCourseMinutes}m
@@ -452,7 +452,7 @@ export function HeroPreview() {
                                 ? "bg-[var(--home-orange)] text-[var(--home-orange-fg)] shadow-xs"
                                 : isCompleted
                                   ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30"
-                                  : "bg-[var(--surface-well)] text-slate-600 dark:text-zinc-400 border border-[var(--border-subtle)]"
+                                  : "bg-[var(--surface-well)] text-slate-600 dark:text-zinc-300 border border-[var(--border-subtle)]"
                             }`}
                             aria-hidden="true"
                           >
@@ -471,7 +471,7 @@ export function HeroPreview() {
                             >
                               {lesson.cleanTitle}
                             </p>
-                            <p className="font-mono text-[10px] text-slate-600 dark:text-zinc-400 mt-0.5 flex items-center gap-1.5">
+                            <p className="font-mono text-[10px] text-slate-600 dark:text-zinc-300 mt-0.5 flex items-center gap-1.5">
                               <span>{lesson.tag}</span>
                               <span aria-hidden="true">·</span>
                               <span className="tabular-nums">{lesson.duration}</span>
@@ -539,7 +539,7 @@ export function HeroPreview() {
                     })}
                   </div>
 
-                  <div className="flex items-center justify-between text-[11px] font-mono text-slate-600 dark:text-zinc-400 tabular-nums">
+                  <div className="flex items-center justify-between text-[11px] font-mono text-slate-600 dark:text-zinc-300 tabular-nums">
                     <span>
                       {activeIdx + 1}/{lessons.length} {t("catalogue.lecons")}
                     </span>
@@ -653,7 +653,7 @@ export function HeroPreview() {
                           whileTap={{ scale: 0.94 }}
                           onClick={() => setIsPlaying((prev) => !prev)}
                           aria-label={isPlaying ? current.title : t("lecteur.lancerVideo")}
-                          className="relative w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-gradient-to-b from-[#FF7847] to-[#FF5B22] text-white flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.42),0_12px_30px_rgba(255,91,34,0.52)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C] cursor-pointer"
+                          className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-b from-[#FF7847] to-[#FF5B22] text-[#07080A] flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.42),0_12px_30px_rgba(255,91,34,0.52)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C] cursor-pointer"
                         >
                           {isPlaying ? (
                             <Pause
@@ -748,7 +748,7 @@ export function HeroPreview() {
 
                       <span className="font-mono text-[11px] text-zinc-200 tabular-nums truncate">
                         {formatSecondsToTime(currentElapsedSec)}{" "}
-                        <span className="text-zinc-400">/ {current.duration}</span>
+                        <span className="text-zinc-300">/ {current.duration}</span>
                       </span>
                     </div>
 
@@ -759,7 +759,7 @@ export function HeroPreview() {
                           setSpeedIdx((prev) => (prev + 1) % SPEEDS.length)
                         }
                         aria-label={`${t("hero.apercu.vitesseLecture")} ${SPEEDS[speedIdx]}`}
-                        className="min-h-[34px] sm:min-h-0 px-2.5 sm:px-2 py-1 rounded-md bg-white/10 hover:bg-white/18 border border-white/12 font-mono text-[10px] font-medium text-zinc-100 transition-colors cursor-pointer tabular-nums whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C]"
+                        className="min-h-[36px] sm:min-h-[30px] px-2.5 sm:px-2 py-1 rounded-md bg-white/10 hover:bg-white/18 border border-white/12 font-mono text-[10px] font-medium text-zinc-100 transition-colors cursor-pointer tabular-nums whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C]"
                       >
                         {SPEEDS[speedIdx]}
                       </button>
@@ -826,7 +826,7 @@ export function HeroPreview() {
 
               {/* Pied du lecteur */}
               <div className="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-[var(--border-subtle)] text-xs">
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-slate-700 dark:text-zinc-400 font-medium">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-slate-700 dark:text-zinc-300 font-medium">
                   <span className="inline-flex items-center gap-1.5">
                     <Check
                       className="w-3.5 h-3.5 text-[var(--home-orange-light)] dark:text-[var(--home-orange-vivid)]"
@@ -858,7 +858,7 @@ export function HeroPreview() {
                   onClick={() =>
                     handleSelectLesson((activeIdx + 1) % lessons.length)
                   }
-                  className="inline-flex items-center gap-1.5 max-w-full font-mono text-[11px] font-semibold text-[var(--home-orange-light)] hover:underline cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[36px] px-1 max-w-full font-mono text-[11px] font-semibold text-[var(--home-orange-light)] hover:underline cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded"
                 >
                   <span className="truncate">
                     {nextLesson.num}. {nextLesson.cleanTitle}

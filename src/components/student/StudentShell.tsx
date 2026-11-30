@@ -86,7 +86,7 @@ function StudentSidebarLinks({
       aria-label={t("nav.menu")}
     >
       <div className="space-y-1.5">
-        <p className="px-3 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-slate-600 dark:text-ice-white/45">
+        <p className="px-3 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-slate-600 dark:text-zinc-300">
           {t("mesFormations.navApprendre")}
         </p>
         <div className="space-y-1">
@@ -99,12 +99,12 @@ function StudentSidebarLinks({
               className={`min-h-[44px] px-3.5 py-2.5 rounded-xl flex items-center gap-3 font-sans text-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
                 active
                   ? "bg-[#0F1219] text-white dark:bg-brand dark:text-[var(--brand-fg)] shadow-xs"
-                  : "text-slate-700 dark:text-ice-white/75 hover:text-ice-white hover:bg-[var(--surface-subtle)]"
+                  : "text-slate-700 dark:text-zinc-200 hover:text-ice-white hover:bg-[var(--surface-subtle)]"
               }`}
             >
               <Icon
                 className={`w-4 h-4 shrink-0 ${
-                  active ? "text-[#FF6A36] dark:text-[#07080A]" : "text-slate-600 dark:text-ice-white/55"
+                  active ? "text-[#FF6A36] dark:text-[#07080A]" : "text-slate-600 dark:text-zinc-300"
                 }`}
                 aria-hidden="true"
               />
@@ -115,7 +115,7 @@ function StudentSidebarLinks({
       </div>
 
       <div className="space-y-1.5">
-        <p className="px-3 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-slate-600 dark:text-ice-white/45">
+        <p className="px-3 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-slate-600 dark:text-zinc-300">
           {t("mesFormations.navCompte")}
         </p>
         <div className="space-y-1">
@@ -128,12 +128,12 @@ function StudentSidebarLinks({
               className={`min-h-[44px] px-3.5 py-2.5 rounded-xl flex items-center gap-3 font-sans text-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
                 active
                   ? "bg-[#0F1219] text-white dark:bg-brand dark:text-[var(--brand-fg)] shadow-xs"
-                  : "text-slate-700 dark:text-ice-white/75 hover:text-ice-white hover:bg-[var(--surface-subtle)]"
+                  : "text-slate-700 dark:text-zinc-200 hover:text-ice-white hover:bg-[var(--surface-subtle)]"
               }`}
             >
               <Icon
                 className={`w-4 h-4 shrink-0 ${
-                  active ? "text-[#FF6A36] dark:text-[#07080A]" : "text-slate-600 dark:text-ice-white/55"
+                  active ? "text-[#FF6A36] dark:text-[#07080A]" : "text-slate-600 dark:text-zinc-300"
                 }`}
                 aria-hidden="true"
               />
@@ -223,7 +223,7 @@ export function StudentShell({
                   className="transition-transform duration-200 group-hover/profile:scale-[1.03]"
                 />
                 <span
-                  className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-white dark:bg-deep-navy border border-[var(--border-strong)] text-slate-600 dark:text-ice-white/75 group-hover/profile:text-brand-light group-hover/profile:border-brand/50 flex items-center justify-center shadow-2xs transition-colors"
+                  className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-white dark:bg-deep-navy border border-[var(--border-strong)] text-slate-600 dark:text-zinc-200 group-hover/profile:text-brand-light group-hover/profile:border-brand/50 flex items-center justify-center shadow-2xs transition-colors"
                   aria-hidden="true"
                 >
                   <Camera className="w-2.5 h-2.5" />
@@ -234,7 +234,7 @@ export function StudentShell({
                   {displayName}
                 </p>
                 {user.email && (
-                  <p className="font-mono text-[11px] text-slate-600 dark:text-ice-white/55 truncate mt-0.5">
+                  <p className="font-mono text-[11px] text-slate-600 dark:text-zinc-300 truncate mt-0.5">
                     {user.email}
                   </p>
                 )}
@@ -246,7 +246,7 @@ export function StudentShell({
               disabled={signingOut}
               aria-label={t("profil.boutonDeconnexion")}
               title={t("profil.boutonDeconnexion")}
-              className="w-10 h-10 min-w-[40px] min-h-[40px] rounded-xl border border-[var(--border-strong)] dark:border-[var(--border-subtle)] bg-white dark:bg-deep-navy shadow-2xs dark:shadow-none hover:border-red-400/60 hover:bg-red-50 dark:hover:bg-red-500/10 text-slate-600 dark:text-ice-white/70 hover:text-red-600 dark:hover:text-red-400 flex items-center justify-center transition-colors cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light shrink-0"
+              className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl border border-[var(--border-strong)] dark:border-[var(--border-subtle)] bg-white dark:bg-deep-navy shadow-2xs dark:shadow-none hover:border-red-400/60 hover:bg-red-50 dark:hover:bg-red-500/10 text-slate-600 dark:text-zinc-200 hover:text-red-600 dark:hover:text-red-400 flex items-center justify-center transition-colors cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light shrink-0"
             >
               <LogOut className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -319,7 +319,7 @@ export function StudentShell({
             </button>
             <div className="min-w-0 flex-1">
               {pageSubtitle && (
-                <p className="hidden sm:block font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-slate-600 dark:text-ice-white/50 truncate">
+                <p className="hidden sm:block font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-slate-600 dark:text-zinc-300 truncate">
                   {pageSubtitle}
                 </p>
               )}

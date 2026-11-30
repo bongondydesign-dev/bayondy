@@ -304,7 +304,7 @@ export function LessonComments({
   return (
     <section
       aria-labelledby="lesson-comments-heading"
-      className="p-6 sm:p-7 rounded-2xl surface-glass border border-[var(--border-subtle)] space-y-6"
+      className="p-4 sm:p-7 rounded-2xl surface-glass border border-[var(--border-subtle)] space-y-6"
     >
       <div className="flex items-center justify-between gap-3 pb-3 border-b border-[var(--border-subtle)]">
         <div className="flex items-center gap-2.5 min-w-0">
@@ -316,7 +316,7 @@ export function LessonComments({
             {t("lecteur.commentairesTitre")}
           </h2>
         </div>
-        <span className="font-mono text-xs tabular-nums text-slate-600 dark:text-ice-white/60 shrink-0">
+        <span className="font-mono text-xs tabular-nums text-slate-600 dark:text-zinc-300 shrink-0">
           {comments.length}
         </span>
       </div>
@@ -337,7 +337,7 @@ export function LessonComments({
           }}
           placeholder={t("lecteur.commentairePlaceholder")}
           disabled={submitting}
-          className="w-full rounded-xl px-4 py-3 text-base sm:text-[15px] leading-relaxed bg-white dark:bg-[var(--surface-well)] text-slate-900 dark:text-ice-white placeholder:text-slate-600 dark:placeholder:text-ice-white/40 border border-[var(--border-strong)] dark:border-[var(--border-subtle)] focus:outline-none focus:ring-2 focus:ring-brand-light transition-shadow resize-y min-h-[92px] disabled:opacity-60"
+          className="w-full rounded-xl px-4 py-3 text-base sm:text-[15px] leading-relaxed bg-white dark:bg-[var(--surface-well)] text-slate-900 dark:text-ice-white placeholder:text-slate-600 dark:placeholder:text-zinc-400 border border-[var(--border-strong)] dark:border-[var(--border-subtle)] focus:outline-none focus:ring-2 focus:ring-brand-light transition-shadow resize-y min-h-[92px] disabled:opacity-60"
         />
 
         {submitError && (
@@ -354,7 +354,7 @@ export function LessonComments({
             className={`font-mono text-xs tabular-nums ${
               remainingChars < 100
                 ? "text-amber-800 dark:text-amber-400 font-semibold"
-                : "text-slate-700 dark:text-ice-white/50"
+                : "text-slate-700 dark:text-zinc-300"
             }`}
           >
             {draft.length} / {MAX_COMMENT_LENGTH}
@@ -406,7 +406,7 @@ export function LessonComments({
         </div>
       ) : comments.length === 0 ? (
         <div className="py-6 text-center rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] px-4">
-          <p className="font-sans text-sm text-slate-600 dark:text-ice-white/65">
+          <p className="font-sans text-sm text-slate-600 dark:text-zinc-200">
             {t("lecteur.commentairesVide")}
           </p>
         </div>
@@ -448,7 +448,7 @@ export function LessonComments({
                         )}
                       </div>
                       {dateLabel && (
-                        <span className="font-mono text-[11px] text-slate-700 dark:text-ice-white/50 block">
+                        <span className="font-mono text-[11px] text-slate-700 dark:text-zinc-300 block">
                           {dateLabel}
                         </span>
                       )}
@@ -464,7 +464,7 @@ export function LessonComments({
                             type="button"
                             onClick={() => handleConfirmDelete(comment.id)}
                             disabled={isDeleting}
-                            className="min-h-[36px] px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white font-sans font-semibold text-xs inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                            className="min-h-[40px] px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white font-sans font-semibold text-xs inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
                           >
                             {isDeleting ? (
                               <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
@@ -475,7 +475,7 @@ export function LessonComments({
                             type="button"
                             onClick={() => setConfirmDeleteId(null)}
                             disabled={isDeleting}
-                            className="min-h-[36px] px-2.5 py-1.5 rounded-lg bg-[var(--surface-well)] hover:bg-[var(--surface-subtle)] border border-[var(--border-subtle)] text-slate-700 dark:text-ice-white/75 font-sans text-xs whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+                            className="min-h-[40px] px-2.5 py-1.5 rounded-lg bg-[var(--surface-well)] hover:bg-[var(--surface-subtle)] border border-[var(--border-subtle)] text-slate-700 dark:text-zinc-200 font-sans text-xs whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
                           >
                             {t("lecteur.commentaireAnnuler")}
                           </button>
@@ -488,7 +488,7 @@ export function LessonComments({
                             setConfirmDeleteId(comment.id);
                           }}
                           aria-label={`${t("lecteur.commentaireSupprimer")} — ${comment.authorName}`}
-                          className="min-h-[36px] px-2.5 py-1.5 rounded-lg text-slate-700 dark:text-ice-white/55 hover:text-red-700 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors inline-flex items-center gap-1.5 text-xs font-sans font-medium whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                          className="min-h-[40px] px-2.5 py-1.5 rounded-lg text-slate-700 dark:text-zinc-300 hover:text-red-700 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors inline-flex items-center gap-1.5 text-xs font-sans font-medium whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
                         >
                           <Trash2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                           <span className="hidden sm:inline">
@@ -500,7 +500,7 @@ export function LessonComments({
                   )}
                 </div>
 
-                <p className="font-sans text-sm sm:text-[15px] text-slate-800 dark:text-ice-white/85 whitespace-pre-wrap break-words leading-relaxed sm:pl-12">
+                <p className="font-sans text-sm sm:text-[15px] text-slate-800 dark:text-zinc-100 whitespace-pre-wrap break-words leading-relaxed sm:pl-12">
                   {comment.content}
                 </p>
               </li>

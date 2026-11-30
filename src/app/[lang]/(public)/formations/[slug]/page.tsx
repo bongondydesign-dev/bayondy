@@ -2,7 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, BookOpen, Check, Clock, Globe, Layers, PlayCircle, ShieldCheck } from "lucide-react";
+import { ArrowDown, ArrowLeft, BookOpen, Check, Clock, Globe, Layers, PlayCircle, RefreshCw, ShieldCheck, Smartphone, Video } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CourseDescription } from "@/components/course/CourseDescription";
@@ -164,10 +164,10 @@ export default async function CourseDetailPage({ params }: PageProps) {
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-6 pb-24 sm:py-12 lg:pb-16">
         {/* Fil d'Ariane / Retour au catalogue */}
-        <div className="mb-5 sm:mb-6">
+        <div className="mb-4 sm:mb-6">
           <Link
             href={localizePath("/formations", lang)}
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono text-slate-700 dark:text-ice-white/75 hover:text-brand-light transition-colors min-h-[44px] py-1 px-2 -ml-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono text-slate-700 dark:text-zinc-300 hover:text-brand-light transition-colors min-h-[44px] py-1 px-2 -ml-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
           >
             <ArrowLeft className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
             <span>{t("catalogue.retourCatalogue", lang)}</span>
@@ -177,12 +177,12 @@ export default async function CourseDetailPage({ params }: PageProps) {
         {/* Layout CSS Grid : sur mobile Prix+MonCash juste après le visuel ; sur desktop sidebar sticky à droite */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-start">
           {/* Bloc 1 (haut gauche) : Métadonnées + Titre + Couverture */}
-          <div className="lg:col-span-8 lg:col-start-1 space-y-6 sm:space-y-7">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs uppercase tracking-wider text-slate-700 dark:text-ice-white/75 tabular-nums">
+          <div className="lg:col-span-8 lg:col-start-1 space-y-5 sm:space-y-7">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs uppercase tracking-wider text-slate-700 dark:text-zinc-300 tabular-nums">
               <span className="text-brand-light font-semibold">
                 {t(levelKey, lang)}
               </span>
-              <span className="text-slate-500 dark:text-ice-white/35" aria-hidden="true">
+              <span className="text-slate-500 dark:text-zinc-400" aria-hidden="true">
                 ·
               </span>
               <span className="text-ice-white font-semibold normal-case tracking-normal">
@@ -191,7 +191,7 @@ export default async function CourseDetailPage({ params }: PageProps) {
               {durationText && (
                 <>
                   <span
-                    className="text-slate-500 dark:text-ice-white/35"
+                    className="text-slate-500 dark:text-zinc-400"
                     aria-hidden="true"
                   >
                     ·
@@ -208,7 +208,7 @@ export default async function CourseDetailPage({ params }: PageProps) {
               {Array.isArray(course.syllabus) && course.syllabus.length > 0 && (
                 <>
                   <span
-                    className="text-slate-500 dark:text-ice-white/35"
+                    className="text-slate-500 dark:text-zinc-400"
                     aria-hidden="true"
                   >
                     ·
@@ -230,7 +230,7 @@ export default async function CourseDetailPage({ params }: PageProps) {
               {course.lessonsCount > 0 && (
                 <>
                   <span
-                    className="text-slate-500 dark:text-ice-white/35"
+                    className="text-slate-500 dark:text-zinc-400"
                     aria-hidden="true"
                   >
                     ·
@@ -258,12 +258,12 @@ export default async function CourseDetailPage({ params }: PageProps) {
 
             {/* Description courte introductive */}
             {course.shortDescription && (
-              <p className="font-sans text-base sm:text-xl text-slate-700 dark:text-ice-white/80 leading-relaxed">
+              <p className="font-sans text-base sm:text-xl text-slate-700 dark:text-zinc-200 leading-relaxed">
                 {course.shortDescription}
               </p>
             )}
 
-            {/* Visuel de couverture (aucun aperçu vidéo avant l'achat) */}
+            {/* Visuel de couverture */}
             <CoursePreviewPlayer
               courseTitle={course.title}
               coverUrl={course.coverUrl}
@@ -272,7 +272,7 @@ export default async function CourseDetailPage({ params }: PageProps) {
 
           {/* Bloc 2 (sur mobile juste sous la couverture, sur desktop sidebar sticky droite) */}
           <aside className="lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:row-span-3 lg:sticky lg:top-24">
-            <div className="relative rounded-2xl surface-glass border border-[var(--border-subtle)] p-5 sm:p-7 overflow-hidden">
+            <div className="relative rounded-2xl surface-glass border border-[var(--border-subtle)] p-4 sm:p-7 overflow-hidden">
               <div
                 className="pointer-events-none absolute -top-20 -right-16 w-60 h-60 rounded-full opacity-35 dark:opacity-45"
                 style={{
@@ -315,7 +315,7 @@ export default async function CourseDetailPage({ params }: PageProps) {
 
                 {/* Récapitulatif des atouts de la formation */}
                 <ul className="pt-4 border-t border-[var(--border-subtle)] space-y-2.5">
-                  <li className="flex items-center gap-3 text-sm text-slate-800 dark:text-ice-white/85">
+                  <li className="flex items-center gap-3 text-sm text-slate-800 dark:text-zinc-200">
                     <span className="w-5 h-5 rounded-full bg-brand/12 border border-brand/25 text-brand-light flex items-center justify-center shrink-0">
                       <Check
                         className="w-3 h-3"
@@ -327,7 +327,7 @@ export default async function CourseDetailPage({ params }: PageProps) {
                       {t("catalogue.langueDuCours", lang)} : {t(languageKey, lang)}
                     </span>
                   </li>
-                  <li className="flex items-center gap-3 text-sm text-slate-800 dark:text-ice-white/85">
+                  <li className="flex items-center gap-3 text-sm text-slate-800 dark:text-zinc-200">
                     <span className="w-5 h-5 rounded-full bg-brand/12 border border-brand/25 text-brand-light flex items-center justify-center shrink-0">
                       <Check
                         className="w-3 h-3"
@@ -337,7 +337,7 @@ export default async function CourseDetailPage({ params }: PageProps) {
                     </span>
                     <span>{t("catalogue.atoutMobile", lang)}</span>
                   </li>
-                  <li className="flex items-center gap-3 text-sm text-slate-800 dark:text-ice-white/85">
+                  <li className="flex items-center gap-3 text-sm text-slate-800 dark:text-zinc-200">
                     <span className="w-5 h-5 rounded-full bg-brand/12 border border-brand/25 text-brand-light flex items-center justify-center shrink-0">
                       <Check
                         className="w-3 h-3"
@@ -360,19 +360,31 @@ export default async function CourseDetailPage({ params }: PageProps) {
             </div>
           </aside>
 
-          {/* Bloc 3 (bas gauche) : Grille specs 4 cases + Description + Syllabus */}
+          {/* Bloc 3 (bas gauche) : Ruban specs + Ce que vous obtenez + Description + Syllabus */}
           <div className="lg:col-span-8 lg:col-start-1 space-y-8">
-            {/* Grille de caractéristiques de la formation */}
+            {/* Ruban architectural 4 métriques (lignes hairline, zéro boîtes imbriquées) */}
             <section
               aria-label={t("catalogue.specsBadge", lang)}
-              className="rounded-2xl surface-glass border border-[var(--border-subtle)] p-4 sm:p-5"
+              className="rounded-2xl surface-glass border border-[var(--border-subtle)] overflow-hidden"
             >
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-light mb-3.5">
-                {t("catalogue.specsBadge", lang)}
-              </p>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-                <div className="rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] p-3 space-y-1">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-700 dark:text-ice-white/60">
+              <div className="px-4 sm:px-5 py-3 border-b border-[var(--border-subtle)] flex items-center justify-between gap-3">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-light">
+                  {t("catalogue.specsBadge", lang)}
+                </p>
+                {Array.isArray(course.syllabus) && course.syllabus.length > 0 && (
+                  <a
+                    href="#programme"
+                    className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-slate-700 dark:text-zinc-200 hover:text-brand-light whitespace-nowrap shrink-0 transition-colors"
+                  >
+                    <span>{t("catalogue.decouvrirProgramme", lang)}</span>
+                    <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-[var(--border-subtle)]">
+                <div className="bg-[var(--surface-glass)] p-3.5 sm:p-4 space-y-1">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-700 dark:text-zinc-300">
                     <Layers className="w-3.5 h-3.5 text-brand-light shrink-0" aria-hidden="true" />
                     <span>{t("catalogue.niveau", lang)}</span>
                   </span>
@@ -381,8 +393,8 @@ export default async function CourseDetailPage({ params }: PageProps) {
                   </p>
                 </div>
 
-                <div className="rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] p-3 space-y-1">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-700 dark:text-ice-white/60">
+                <div className="bg-[var(--surface-glass)] p-3.5 sm:p-4 space-y-1">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-700 dark:text-zinc-300">
                     <Globe className="w-3.5 h-3.5 text-brand-light shrink-0" aria-hidden="true" />
                     <span>{t("catalogue.langue", lang)}</span>
                   </span>
@@ -391,8 +403,8 @@ export default async function CourseDetailPage({ params }: PageProps) {
                   </p>
                 </div>
 
-                <div className="rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] p-3 space-y-1">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-700 dark:text-ice-white/60">
+                <div className="bg-[var(--surface-glass)] p-3.5 sm:p-4 space-y-1">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-700 dark:text-zinc-300">
                     <Clock className="w-3.5 h-3.5 text-brand-light shrink-0" aria-hidden="true" />
                     <span>{t("catalogue.dureeLabel", lang)}</span>
                   </span>
@@ -401,8 +413,8 @@ export default async function CourseDetailPage({ params }: PageProps) {
                   </p>
                 </div>
 
-                <div className="rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] p-3 space-y-1">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-700 dark:text-ice-white/60">
+                <div className="bg-[var(--surface-glass)] p-3.5 sm:p-4 space-y-1">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-700 dark:text-zinc-300">
                     <BookOpen className="w-3.5 h-3.5 text-brand-light shrink-0" aria-hidden="true" />
                     <span>{t("catalogue.structureLabel", lang)}</span>
                   </span>
@@ -423,6 +435,39 @@ export default async function CourseDetailPage({ params }: PageProps) {
                   </p>
                 </div>
               </div>
+            </section>
+
+            {/* Inclus avec cette formation — nouveau bloc d'engagement professionnel */}
+            <section
+              aria-label={t("catalogue.ceQueVousObtenez", lang)}
+              className="rounded-2xl surface-glass border border-[var(--border-subtle)] p-4 sm:p-6 space-y-4"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
+                <h2 className="font-display font-semibold text-base sm:text-lg text-ice-white">
+                  {t("catalogue.ceQueVousObtenez", lang)}
+                </h2>
+                <span className="font-mono text-[11px] text-brand-light font-semibold">
+                  {t("catalogue.parcoursFormat", lang)}
+                </span>
+              </div>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                {[
+                  { Icon: Video, label: t("catalogue.inclus1", lang) },
+                  { Icon: Smartphone, label: t("catalogue.inclus2", lang) },
+                  { Icon: RefreshCw, label: t("catalogue.inclus3", lang) },
+                  { Icon: ShieldCheck, label: t("catalogue.inclus4", lang) },
+                ].map(({ Icon, label }) => (
+                  <li
+                    key={label}
+                    className="flex items-center gap-3 text-sm font-medium text-slate-800 dark:text-zinc-200"
+                  >
+                    <span className="w-8 h-8 rounded-lg bg-[var(--surface-well)] border border-[var(--border-subtle)] text-brand-light flex items-center justify-center shrink-0">
+                      <Icon className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0 leading-snug">{label}</span>
+                  </li>
+                ))}
+              </ul>
             </section>
 
             {/* Description détaillée */}

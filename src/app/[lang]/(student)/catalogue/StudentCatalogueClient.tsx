@@ -245,13 +245,13 @@ export function StudentCatalogueClient({
               <h1 className="font-display font-bold text-2xl sm:text-3xl tracking-tight text-ice-white text-balance">
                 {t("catalogueClient.titre")}
               </h1>
-              <p className="font-sans text-sm sm:text-base text-slate-600 dark:text-ice-white/70 max-w-2xl leading-relaxed">
+              <p className="font-sans text-sm sm:text-base text-slate-700 dark:text-zinc-200 max-w-2xl leading-relaxed">
                 {t("catalogueClient.sousTitre")}
               </p>
             </div>
 
             {courses.length > 0 && (
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-slate-600 dark:text-ice-white/65 tabular-nums shrink-0">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-slate-700 dark:text-zinc-300 tabular-nums shrink-0">
                 <span>
                   <strong className="text-ice-white font-semibold">
                     {summary.availableCount}
@@ -310,14 +310,14 @@ export function StudentCatalogueClient({
                       type="button"
                       onClick={() => setAvailability(tab.key)}
                       aria-pressed={active}
-                      className={`min-h-[40px] px-2 sm:px-3.5 py-1.5 rounded-xl sm:rounded-full font-sans text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 sm:gap-2 transition-colors cursor-pointer min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
+                      className={`min-h-[42px] px-2 sm:px-3.5 py-1.5 rounded-xl sm:rounded-full font-sans text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1.5 sm:gap-2 transition-colors cursor-pointer min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
                         active
-                          ? "bg-[#111318] text-white dark:bg-brand dark:text-[var(--brand-fg)]"
-                          : "text-slate-600 dark:text-ice-white/70 hover:text-ice-white"
+                          ? "bg-[#111318] text-white dark:bg-brand dark:text-[var(--brand-fg)] font-semibold"
+                          : "text-slate-700 dark:text-zinc-200 hover:text-ice-white"
                       }`}
                     >
                       <span className="truncate">{tab.label}</span>
-                      <span className="font-mono text-[11px] opacity-80 tabular-nums shrink-0">
+                      <span className="font-mono text-[11px] opacity-85 tabular-nums shrink-0">
                         {tab.count}
                       </span>
                     </button>
@@ -328,7 +328,7 @@ export function StudentCatalogueClient({
               <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 flex-1 xl:justify-end min-w-0">
                 <div className="relative w-full sm:flex-1 sm:min-w-[180px] sm:max-w-xs">
                   <Search
-                    className="w-4 h-4 text-slate-600 dark:text-ice-white/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                    className="w-4 h-4 text-slate-600 dark:text-zinc-300 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                     aria-hidden="true"
                   />
                   <input
@@ -337,7 +337,7 @@ export function StudentCatalogueClient({
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder={t("mesFormations.rechercher")}
                     aria-label={t("mesFormations.rechercher")}
-                    className="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-xl bg-white dark:bg-[var(--surface-well)] border border-[var(--border-strong)] dark:border-[var(--border-subtle)] text-ice-white placeholder:text-slate-600 dark:placeholder:text-ice-white/45 font-sans text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-light"
+                    className="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-xl bg-white dark:bg-[var(--surface-well)] border border-[var(--border-strong)] dark:border-[var(--border-subtle)] text-ice-white placeholder:text-slate-600 dark:placeholder:text-zinc-400 font-sans text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-light"
                   />
                 </div>
 
@@ -440,7 +440,7 @@ export function StudentCatalogueClient({
               <h2 className="font-display font-semibold text-lg sm:text-xl text-ice-white mb-2">
                 {t("catalogue.vide")}
               </h2>
-              <p className="font-sans text-sm text-slate-700 dark:text-ice-white/65 max-w-md leading-relaxed">
+              <p className="font-sans text-sm text-slate-700 dark:text-zinc-300 max-w-md leading-relaxed">
                 {t("catalogue.videDescription")}
               </p>
             </div>
@@ -449,7 +449,7 @@ export function StudentCatalogueClient({
               <p className="font-display font-semibold text-lg text-ice-white">
                 {t("catalogue.aucunResultat")}
               </p>
-              <p className="font-sans text-sm text-slate-700 dark:text-ice-white/65 max-w-md mx-auto">
+              <p className="font-sans text-sm text-slate-700 dark:text-zinc-300 max-w-md mx-auto">
                 {t("catalogue.aucunResultatDescription")}
               </p>
               {hasActiveFilter && (
@@ -551,7 +551,7 @@ export function StudentCatalogueClient({
                       }`}
                     >
                       <div className="space-y-2.5 min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 font-mono text-[11px] text-slate-600 dark:text-ice-white/60 tabular-nums">
+                        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 font-mono text-[11px] text-slate-700 dark:text-zinc-300 tabular-nums">
                           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0 uppercase tracking-wider">
                             {levelLabel && (
                               <span className="text-brand-light font-semibold">
@@ -593,7 +593,7 @@ export function StudentCatalogueClient({
 
                         {excerpt && (
                           <p
-                            className={`font-sans text-xs sm:text-sm text-slate-700 dark:text-ice-white/65 leading-relaxed ${
+                            className={`font-sans text-xs sm:text-sm text-slate-700 dark:text-zinc-300 leading-relaxed ${
                               isList ? "line-clamp-3" : "line-clamp-2"
                             }`}
                           >
@@ -602,7 +602,7 @@ export function StudentCatalogueClient({
                         )}
 
                         {(modulesCount > 0 || course.lessonsCount > 0 || durationText) && (
-                          <div className="pt-0.5 flex flex-wrap items-center gap-x-3.5 gap-y-1 font-mono text-xs text-slate-600 dark:text-ice-white/65 tabular-nums">
+                          <div className="pt-0.5 flex flex-wrap items-center gap-x-3.5 gap-y-1 font-mono text-xs text-slate-700 dark:text-zinc-300 tabular-nums">
                             {modulesCount > 0 && (
                               <span className="inline-flex items-center gap-1.5">
                                 <BookOpen

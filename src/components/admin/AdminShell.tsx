@@ -57,7 +57,7 @@ function AccessDenied() {
             <h1 className="font-display font-bold text-2xl sm:text-3xl text-ice-white">
               {t("admin.akseRefize")}
             </h1>
-            <p className="font-sans text-slate-600 dark:text-ice-white/65 text-sm sm:text-base leading-relaxed">
+            <p className="font-sans text-slate-600 dark:text-zinc-200 text-sm sm:text-base leading-relaxed">
               {t("admin.akseRefizeDescription")}
             </p>
           </div>
@@ -125,7 +125,7 @@ function AdminSidebarLinks({ onNavigate }: { onNavigate?: () => void }) {
       aria-label={t("admin.navigation")}
     >
       <div className="space-y-1.5">
-        <p className="px-3 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-slate-600 dark:text-ice-white/45">
+        <p className="px-3 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-slate-600 dark:text-zinc-300">
           {t("admin.navSectionGestion")}
         </p>
         <div className="space-y-1">
@@ -138,13 +138,13 @@ function AdminSidebarLinks({ onNavigate }: { onNavigate?: () => void }) {
               className={`min-h-[44px] px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-3 font-sans text-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
                 active
                   ? "bg-[#0F1219] text-white dark:bg-brand dark:text-[var(--brand-fg)] shadow-xs"
-                  : "text-slate-700 dark:text-ice-white/75 hover:text-ice-white hover:bg-[var(--surface-subtle)]"
+                  : "text-slate-700 dark:text-zinc-200 hover:text-ice-white hover:bg-[var(--surface-subtle)]"
               }`}
             >
               <span className="flex items-center gap-3 min-w-0 truncate">
                 <Icon
                   className={`w-4 h-4 shrink-0 ${
-                    active ? "text-[#FF6A36] dark:text-[#07080A]" : "text-slate-600 dark:text-ice-white/55"
+                    active ? "text-[#FF6A36] dark:text-[#07080A]" : "text-slate-600 dark:text-zinc-300"
                   }`}
                   aria-hidden="true"
                 />
@@ -156,7 +156,7 @@ function AdminSidebarLinks({ onNavigate }: { onNavigate?: () => void }) {
       </div>
 
       <div className="space-y-1.5">
-        <p className="px-3 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-slate-600 dark:text-ice-white/45">
+        <p className="px-3 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-slate-600 dark:text-zinc-300">
           {t("admin.navSectionOperations")}
         </p>
         <div className="space-y-1">
@@ -169,13 +169,13 @@ function AdminSidebarLinks({ onNavigate }: { onNavigate?: () => void }) {
               className={`min-h-[44px] px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-3 font-sans text-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
                 active
                   ? "bg-[#0F1219] text-white dark:bg-brand dark:text-[var(--brand-fg)] shadow-xs"
-                  : "text-slate-700 dark:text-ice-white/75 hover:text-ice-white hover:bg-[var(--surface-subtle)]"
+                  : "text-slate-700 dark:text-zinc-200 hover:text-ice-white hover:bg-[var(--surface-subtle)]"
               }`}
             >
               <span className="flex items-center gap-3 min-w-0 truncate">
                 <Icon
                   className={`w-4 h-4 shrink-0 ${
-                    active ? "text-[#FF6A36] dark:text-[#07080A]" : "text-slate-600 dark:text-ice-white/55"
+                    active ? "text-[#FF6A36] dark:text-[#07080A]" : "text-slate-600 dark:text-zinc-300"
                   }`}
                   aria-hidden="true"
                 />
@@ -271,7 +271,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             disabled={signingOut}
             aria-label={t("profil.boutonDeconnexion")}
             title={t("profil.boutonDeconnexion")}
-            className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl border border-[var(--border-strong)] dark:border-[var(--border-subtle)] bg-white dark:bg-deep-navy shadow-2xs dark:shadow-none hover:border-red-400/60 text-slate-700 dark:text-ice-white/70 hover:text-red-600 dark:hover:text-red-500 flex items-center justify-center transition-colors cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+            className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl border border-[var(--border-strong)] dark:border-[var(--border-subtle)] bg-white dark:bg-deep-navy shadow-2xs dark:shadow-none hover:border-red-400/60 text-slate-700 dark:text-zinc-200 hover:text-red-600 dark:hover:text-red-500 flex items-center justify-center transition-colors cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
           >
             <LogOut className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -338,7 +338,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             >
               <Menu className="w-5 h-5" aria-hidden="true" />
             </button>
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-slate-600 dark:text-ice-white/60 truncate">
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-slate-600 dark:text-zinc-300 truncate">
               {t("accueil.titre")} · {t("admin.navigation")}
             </p>
           </div>

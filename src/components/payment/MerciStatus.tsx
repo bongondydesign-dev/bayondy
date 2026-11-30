@@ -491,8 +491,8 @@ export function MerciStatus() {
         />
 
         {/* En-tête statut & message */}
-        <div className="relative z-10 p-6 sm:p-8 lg:p-10 space-y-6 flex-1">
-          <div className="flex items-center gap-4">
+        <div className="relative z-10 p-5 sm:p-8 lg:p-10 space-y-5 sm:space-y-6 flex-1">
+          <div className="flex items-center gap-3.5 sm:gap-4">
             <div
               className={`w-12 h-12 rounded-xl border flex items-center justify-center shrink-0 ${statusConfig.iconBox}`}
             >
@@ -504,10 +504,10 @@ export function MerciStatus() {
                 <span className={`font-semibold whitespace-nowrap ${statusConfig.statusColor}`}>
                   {statusConfig.statusText}
                 </span>
-                <span className="text-slate-500 dark:text-ice-white/30" aria-hidden="true">
+                <span className="text-slate-500 dark:text-zinc-400" aria-hidden="true">
                   ·
                 </span>
-                <span className="font-mono text-slate-700 dark:text-ice-white/70 whitespace-nowrap">
+                <span className="font-mono text-slate-700 dark:text-zinc-300 whitespace-nowrap">
                   {resolvedMethod}
                 </span>
               </div>
@@ -518,7 +518,7 @@ export function MerciStatus() {
             <h1 className="font-display font-bold text-2xl sm:text-3xl lg:text-[34px] tracking-tight leading-[1.16] text-ice-white text-balance">
               {statusConfig.title}
             </h1>
-            <p className="font-sans text-sm sm:text-base text-slate-700 dark:text-ice-white/75 leading-relaxed max-w-xl">
+            <p className="font-sans text-sm sm:text-base text-slate-700 dark:text-zinc-200 leading-relaxed max-w-xl">
               {statusConfig.subtitle}
             </p>
           </div>
@@ -527,7 +527,7 @@ export function MerciStatus() {
             className={`pt-4 border-t border-[var(--border-subtle)] font-sans text-xs sm:text-sm leading-relaxed ${
               uiMode === "pending" && verificationError
                 ? "text-amber-800 dark:text-amber-300 font-medium"
-                : "text-slate-700 dark:text-ice-white/60"
+                : "text-slate-700 dark:text-zinc-300"
             }`}
           >
             {statusConfig.note}
@@ -535,7 +535,7 @@ export function MerciStatus() {
         </div>
 
         {/* Pipeline 3 étapes (sans cartes imbriquées) */}
-        <div className="relative z-10 px-6 sm:px-8 lg:px-10 py-5 border-t border-[var(--border-subtle)] bg-[var(--surface-well)]">
+        <div className="relative z-10 px-5 sm:px-8 lg:px-10 py-5 border-t border-[var(--border-subtle)] bg-[var(--surface-well)]">
           <ol className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
             {/* Étape 01 : Commande créée */}
             <li className="flex items-center gap-3 min-w-0">
@@ -546,7 +546,7 @@ export function MerciStatus() {
                 <Check className="w-3.5 h-3.5" strokeWidth={2.5} />
               </span>
               <div className="min-w-0">
-                <span className="block font-mono text-[10px] text-slate-700 dark:text-ice-white/50 tabular-nums font-medium">
+                <span className="block font-mono text-[10px] text-slate-700 dark:text-zinc-300 tabular-nums font-medium">
                   01
                 </span>
                 <span className="block font-sans text-xs font-medium text-ice-white leading-snug">
@@ -580,7 +580,7 @@ export function MerciStatus() {
                 )}
               </span>
               <div className="min-w-0">
-                <span className="block font-mono text-[10px] text-slate-700 dark:text-ice-white/50 tabular-nums font-medium">
+                <span className="block font-mono text-[10px] text-slate-700 dark:text-zinc-300 tabular-nums font-medium">
                   02
                 </span>
                 <span className="block font-sans text-xs font-medium text-ice-white leading-snug">
@@ -595,7 +595,7 @@ export function MerciStatus() {
                 className={`w-7 h-7 rounded-lg border flex items-center justify-center shrink-0 ${
                   uiMode === "paid"
                     ? "bg-emerald-500/15 border-emerald-600/30 text-emerald-700 dark:text-emerald-400"
-                    : "bg-white dark:bg-[var(--surface-elevated)] border-[var(--border-subtle)] text-slate-700 dark:text-ice-white/40"
+                    : "bg-white dark:bg-[var(--surface-elevated)] border-[var(--border-subtle)] text-slate-700 dark:text-zinc-300"
                 }`}
                 aria-hidden="true"
               >
@@ -606,12 +606,12 @@ export function MerciStatus() {
                 )}
               </span>
               <div className="min-w-0">
-                <span className="block font-mono text-[10px] text-slate-700 dark:text-ice-white/50 tabular-nums font-medium">
+                <span className="block font-mono text-[10px] text-slate-700 dark:text-zinc-300 tabular-nums font-medium">
                   03
                 </span>
                 <span
                   className={`block font-sans text-xs font-medium leading-snug ${
-                    uiMode === "paid" ? "text-ice-white" : "text-slate-700 dark:text-ice-white/55"
+                    uiMode === "paid" ? "text-ice-white" : "text-slate-700 dark:text-zinc-300"
                   }`}
                 >
                   {t("merci.etapeAcces")}
@@ -622,7 +622,7 @@ export function MerciStatus() {
         </div>
 
         {/* Barre d'actions contextuelle */}
-        <div className="relative z-10 px-6 sm:px-8 lg:px-10 py-5 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-3">
+        <div className="relative z-10 px-5 sm:px-8 lg:px-10 py-5 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
           {uiMode === "authRequired" ? (
             <>
               <Link
@@ -634,7 +634,7 @@ export function MerciStatus() {
               </Link>
               <Link
                 href={localize("/formations")}
-                className="min-h-[48px] px-5 py-3 rounded-full bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] shadow-2xs dark:shadow-none hover:border-brand/55 hover:bg-slate-50 dark:hover:bg-[var(--surface-elevated)] text-slate-800 dark:text-ice-white/85 font-sans font-medium text-sm inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+                className="min-h-[48px] px-5 py-3 rounded-full bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] shadow-2xs dark:shadow-none hover:border-brand/55 hover:bg-slate-50 dark:hover:bg-[var(--surface-elevated)] text-slate-800 dark:text-ice-white font-sans font-medium text-sm inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
               >
                 <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{t("merci.boutonCatalogue")}</span>
@@ -657,7 +657,7 @@ export function MerciStatus() {
                 href={localize(
                   resolvedCourseSlug ? "/mes-formations" : catalogRoot
                 )}
-                className="min-h-[48px] px-5 py-3 rounded-full bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] shadow-2xs dark:shadow-none hover:border-brand/55 hover:bg-slate-50 dark:hover:bg-[var(--surface-elevated)] text-slate-800 dark:text-ice-white/85 font-sans font-medium text-sm inline-flex items-center justify-center whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+                className="min-h-[48px] px-5 py-3 rounded-full bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] shadow-2xs dark:shadow-none hover:border-brand/55 hover:bg-slate-50 dark:hover:bg-[var(--surface-elevated)] text-slate-800 dark:text-ice-white font-sans font-medium text-sm inline-flex items-center justify-center whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
               >
                 {resolvedCourseSlug
                   ? t("merci.boutonMesFormations")
@@ -679,7 +679,7 @@ export function MerciStatus() {
               </Link>
               <Link
                 href={localize("/mes-formations")}
-                className="min-h-[48px] px-5 py-3 rounded-full bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] shadow-2xs dark:shadow-none hover:border-brand/55 hover:bg-slate-50 dark:hover:bg-[var(--surface-elevated)] text-slate-800 dark:text-ice-white/85 font-sans font-medium text-sm inline-flex items-center justify-center whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+                className="min-h-[48px] px-5 py-3 rounded-full bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] shadow-2xs dark:shadow-none hover:border-brand/55 hover:bg-slate-50 dark:hover:bg-[var(--surface-elevated)] text-slate-800 dark:text-ice-white font-sans font-medium text-sm inline-flex items-center justify-center whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
               >
                 {t("merci.boutonMesFormations")}
               </Link>
@@ -704,7 +704,7 @@ export function MerciStatus() {
               </button>
               <Link
                 href={localize("/mes-formations")}
-                className="min-h-[48px] px-5 py-3 rounded-full bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] shadow-2xs dark:shadow-none hover:border-brand/55 hover:bg-slate-50 dark:hover:bg-[var(--surface-elevated)] text-slate-800 dark:text-ice-white/85 font-sans font-medium text-sm inline-flex items-center justify-center whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+                className="min-h-[48px] px-5 py-3 rounded-full bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] shadow-2xs dark:shadow-none hover:border-brand/55 hover:bg-slate-50 dark:hover:bg-[var(--surface-elevated)] text-slate-800 dark:text-ice-white font-sans font-medium text-sm inline-flex items-center justify-center whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
               >
                 {t("merci.boutonMesFormations")}
               </Link>
@@ -720,7 +720,7 @@ export function MerciStatus() {
               </Link>
               <Link
                 href={localize(catalogRoot)}
-                className="min-h-[48px] px-5 py-3 rounded-full bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] shadow-2xs dark:shadow-none hover:border-brand/55 hover:bg-slate-50 dark:hover:bg-[var(--surface-elevated)] text-slate-800 dark:text-ice-white/85 font-sans font-medium text-sm inline-flex items-center justify-center whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+                className="min-h-[48px] px-5 py-3 rounded-full bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] shadow-2xs dark:shadow-none hover:border-brand/55 hover:bg-slate-50 dark:hover:bg-[var(--surface-elevated)] text-slate-800 dark:text-ice-white font-sans font-medium text-sm inline-flex items-center justify-center whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
               >
                 {t("merci.boutonCatalogue")}
               </Link>
@@ -732,21 +732,21 @@ export function MerciStatus() {
       {/* Colonne secondaire : Reçu numérique structuré */}
       <aside className="lg:col-span-5 rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] flex flex-col justify-between overflow-hidden">
         {/* En-tête du reçu */}
-        <div className="px-6 py-4 border-b border-[var(--border-subtle)] bg-[var(--surface-well)] flex items-center justify-between gap-3">
+        <div className="px-5 sm:px-6 py-4 border-b border-[var(--border-subtle)] bg-[var(--surface-well)] flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <Receipt className="w-4 h-4 text-brand-light shrink-0" aria-hidden="true" />
             <span className="font-sans font-semibold text-sm text-ice-white truncate">
               {t("merci.resiTitre")}
             </span>
           </div>
-          <span className="font-mono text-xs font-medium text-slate-700 dark:text-ice-white/60 shrink-0">
+          <span className="font-mono text-xs font-medium text-slate-700 dark:text-zinc-300 shrink-0">
             {SITE_NAME}
           </span>
         </div>
 
         {/* Résumé formation & montant */}
-        <div className="px-6 py-6 border-b border-[var(--border-subtle)] space-y-2">
-          <p className="font-sans text-xs font-medium text-slate-700 dark:text-ice-white/60">
+        <div className="px-5 sm:px-6 py-5 sm:py-6 border-b border-[var(--border-subtle)] space-y-2">
+          <p className="font-sans text-xs font-medium text-slate-700 dark:text-zinc-300">
             {t("admin.paiements.colCours")}
           </p>
           <p className="font-display font-semibold text-lg text-ice-white leading-snug line-clamp-2">
@@ -760,9 +760,9 @@ export function MerciStatus() {
         </div>
 
         {/* Tableau de détails (lignes hairline) */}
-        <dl className="px-6 py-2 divide-y divide-[var(--border-subtle)] flex-1 text-sm">
+        <dl className="px-5 sm:px-6 py-2 divide-y divide-[var(--border-subtle)] flex-1 text-sm">
           <div className="py-3.5 flex items-center justify-between gap-4">
-            <dt className="font-sans text-slate-700 dark:text-ice-white/60 shrink-0">
+            <dt className="font-sans text-slate-700 dark:text-zinc-300 shrink-0">
               {t("merci.estatiLabel")}
             </dt>
             <dd
@@ -774,7 +774,7 @@ export function MerciStatus() {
           </div>
 
           <div className="py-3.5 flex items-center justify-between gap-4">
-            <dt className="font-sans text-slate-700 dark:text-ice-white/60 shrink-0">
+            <dt className="font-sans text-slate-700 dark:text-zinc-300 shrink-0">
               {t("merci.metodLabel")}
             </dt>
             <dd className="font-mono text-xs sm:text-sm font-medium text-ice-white">
@@ -783,11 +783,11 @@ export function MerciStatus() {
           </div>
 
           <div className="py-3.5 flex items-center justify-between gap-3">
-            <dt className="font-sans text-slate-700 dark:text-ice-white/60 shrink-0">
+            <dt className="font-sans text-slate-700 dark:text-zinc-300 shrink-0">
               {t("merci.referenceLabel")}
             </dt>
             <dd className="flex items-center gap-2 min-w-0">
-              <span className="font-mono text-xs font-medium text-slate-800 dark:text-ice-white/85 truncate max-w-[140px] sm:max-w-[170px] tabular-nums">
+              <span className="font-mono text-xs font-medium text-slate-800 dark:text-zinc-200 truncate max-w-[120px] sm:max-w-[170px] tabular-nums">
                 {resolvedOrderId || "—"}
               </span>
               {resolvedOrderId && (
@@ -795,7 +795,7 @@ export function MerciStatus() {
                   type="button"
                   onClick={handleCopyOrderId}
                   aria-label={t("merci.kopyeReferans")}
-                  className="min-h-[44px] px-3 py-1.5 rounded-lg bg-white dark:bg-[var(--surface-well)] hover:bg-slate-50 dark:hover:bg-[var(--surface-subtle)] border border-[var(--border-strong)] dark:border-[var(--border-subtle)] text-slate-800 dark:text-ice-white/75 hover:text-ice-white font-sans text-xs font-medium inline-flex items-center gap-1 shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+                  className="min-h-[44px] px-3 py-1.5 rounded-lg bg-white dark:bg-[var(--surface-well)] hover:bg-slate-50 dark:hover:bg-[var(--surface-subtle)] border border-[var(--border-strong)] dark:border-[var(--border-subtle)] text-slate-800 dark:text-zinc-200 hover:text-ice-white font-sans text-xs font-medium inline-flex items-center gap-1 shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
                 >
                   {copiedRef ? (
                     <>
@@ -817,17 +817,17 @@ export function MerciStatus() {
           </div>
 
           <div className="py-3.5 flex items-center justify-between gap-4">
-            <dt className="font-sans text-slate-700 dark:text-ice-white/60 shrink-0">
+            <dt className="font-sans text-slate-700 dark:text-zinc-300 shrink-0">
               {t("merci.datLabel")}
             </dt>
-            <dd className="font-mono text-xs sm:text-sm text-slate-800 dark:text-ice-white/80 tabular-nums">
+            <dd className="font-mono text-xs sm:text-sm text-slate-800 dark:text-zinc-200 tabular-nums">
               {formattedDate}
             </dd>
           </div>
         </dl>
 
         {/* Pied sécurité & assistance */}
-        <div className="px-6 py-4 bg-[var(--surface-well)] border-t border-[var(--border-subtle)] flex items-center justify-between gap-3 text-xs text-slate-700 dark:text-ice-white/60">
+        <div className="px-5 sm:px-6 py-4 bg-[var(--surface-well)] border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3 text-xs text-slate-700 dark:text-zinc-300">
           <span className="inline-flex items-center gap-2 min-w-0">
             <ShieldCheck
               className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0"
@@ -837,7 +837,7 @@ export function MerciStatus() {
           </span>
           <Link
             href={localize("/faq")}
-            className="font-sans font-semibold text-slate-800 dark:text-ice-white/80 hover:text-brand-light whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light rounded"
+            className="font-sans font-semibold text-slate-800 dark:text-zinc-100 hover:text-brand-light whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light rounded"
           >
             {t("merci.besoinAide")}
           </Link>

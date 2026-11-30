@@ -114,11 +114,11 @@ export function FinalCta({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
                   href={localizePath("/inscription", lang)}
                   variant="principal"
                   accent="orange"
-                  className="w-full sm:w-auto pl-6 pr-2.5 py-2 justify-between sm:justify-center"
+                  className="w-full sm:w-auto min-h-[48px] pl-6 pr-2.5 py-2 justify-between sm:justify-center"
                 >
                   <span>{t("final.cta", lang)}</span>
                   <span
-                    className="w-7 h-7 rounded-full bg-white text-[var(--brand)] inline-flex items-center justify-center shrink-0 group-hover:translate-x-0.5 transition-transform duration-200"
+                    className="w-7 h-7 rounded-full bg-[var(--home-orange-fg)] text-[var(--home-orange)] inline-flex items-center justify-center shrink-0 group-hover:translate-x-0.5 transition-transform duration-200"
                     aria-hidden="true"
                   >
                     <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.4} />
@@ -127,7 +127,7 @@ export function FinalCta({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
 
                 <Link
                   href={localizePath("/formations", lang)}
-                  className="group w-full sm:w-auto inline-flex items-center justify-between sm:justify-center gap-2.5 pl-6 pr-3 py-2 rounded-full min-h-[44px] border border-white/20 bg-white/[0.08] backdrop-blur-md text-white hover:bg-white/[0.14] hover:border-[#FF885C]/55 hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200 font-medium text-sm whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C]"
+                  className="group w-full sm:w-auto inline-flex items-center justify-between sm:justify-center gap-2.5 pl-6 pr-3 py-2 rounded-full min-h-[48px] border border-white/20 bg-white/[0.08] backdrop-blur-md text-white hover:bg-white/[0.14] hover:border-[#FF885C]/55 hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200 font-medium text-sm whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C]"
                 >
                   <span>{t("hero.cta", lang)}</span>
                   <span

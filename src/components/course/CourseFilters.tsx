@@ -63,7 +63,7 @@ export function CourseFilters({ courses }: CourseFiltersProps) {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div className="relative flex-1 min-w-0">
             <Search
-              className="w-4 h-4 text-slate-600 dark:text-ice-white/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              className="w-4 h-4 text-slate-600 dark:text-zinc-300 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden="true"
             />
             <input
@@ -72,7 +72,7 @@ export function CourseFilters({ courses }: CourseFiltersProps) {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t("catalogue.rechercher")}
               aria-label={t("catalogue.rechercher")}
-              className="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-xl bg-white dark:bg-[var(--surface-well)] border border-[var(--border-strong)] dark:border-[var(--border-subtle)] text-ice-white placeholder:text-slate-600 dark:placeholder:text-ice-white/45 font-sans text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-light"
+              className="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-xl bg-white dark:bg-[var(--surface-well)] border border-[var(--border-strong)] dark:border-[var(--border-subtle)] text-ice-white placeholder:text-slate-600 dark:placeholder:text-zinc-400 font-sans text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-light"
             />
           </div>
 
@@ -133,7 +133,7 @@ export function CourseFilters({ courses }: CourseFiltersProps) {
             {/* Filtre par niveau */}
             {levels.length > 0 && (
               <div className="min-w-0 flex flex-col sm:flex-row sm:items-center gap-2.5">
-                <span className="font-mono text-xs font-medium uppercase tracking-wider text-slate-700 dark:text-ice-white/60 shrink-0">
+                <span className="font-mono text-xs font-medium uppercase tracking-wider text-slate-700 dark:text-zinc-300 shrink-0">
                   {t("catalogue.filtreNiveau")}
                 </span>
                 <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
@@ -149,10 +149,10 @@ export function CourseFilters({ courses }: CourseFiltersProps) {
                         type="button"
                         onClick={() => setSelectedLevel(level)}
                         aria-pressed={isActive}
-                        className={`relative min-h-[42px] px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
+                        className={`relative min-h-[44px] px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
                           isActive
                             ? "border-transparent text-white dark:text-[var(--brand-fg)] font-semibold"
-                            : "bg-[var(--surface-well)] dark:bg-[#141720] border-[var(--border-subtle)] dark:border-white/12 text-slate-700 dark:text-ice-white/75 hover:border-brand/55 hover:text-ice-white dark:hover:bg-[#1A1E29]"
+                            : "bg-[var(--surface-well)] dark:bg-[#141720] border-[var(--border-subtle)] dark:border-white/12 text-slate-800 dark:text-zinc-200 hover:border-brand/55 hover:text-ice-white dark:hover:bg-[#1A1E29]"
                         }`}
                       >
                         {isActive && (
@@ -174,7 +174,7 @@ export function CourseFilters({ courses }: CourseFiltersProps) {
             {/* Filtre par langue */}
             {languages.length > 0 && (
               <div className="min-w-0 flex flex-col sm:flex-row sm:items-center gap-2.5">
-                <span className="font-mono text-xs font-medium uppercase tracking-wider text-slate-700 dark:text-ice-white/60 shrink-0">
+                <span className="font-mono text-xs font-medium uppercase tracking-wider text-slate-700 dark:text-zinc-300 shrink-0">
                   {t("catalogue.filtreLangue")}
                 </span>
                 <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
@@ -190,10 +190,10 @@ export function CourseFilters({ courses }: CourseFiltersProps) {
                         type="button"
                         onClick={() => setSelectedLanguage(language)}
                         aria-pressed={isActive}
-                        className={`relative min-h-[42px] px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
+                        className={`relative min-h-[44px] px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
                           isActive
                             ? "border-transparent text-white dark:text-[var(--brand-fg)] font-semibold"
-                            : "bg-[var(--surface-well)] dark:bg-[#141720] border-[var(--border-subtle)] dark:border-white/12 text-slate-700 dark:text-ice-white/75 hover:border-brand/55 hover:text-ice-white dark:hover:bg-[#1A1E29]"
+                            : "bg-[var(--surface-well)] dark:bg-[#141720] border-[var(--border-subtle)] dark:border-white/12 text-slate-800 dark:text-zinc-200 hover:border-brand/55 hover:text-ice-white dark:hover:bg-[#1A1E29]"
                         }`}
                       >
                         {isActive && (
@@ -261,7 +261,7 @@ export function CourseFilters({ courses }: CourseFiltersProps) {
             <p className="font-display font-semibold text-lg sm:text-xl text-ice-white">
               {t("catalogue.aucunResultat")}
             </p>
-            <p className="font-sans text-sm sm:text-base text-slate-700 dark:text-ice-white/70 max-w-md mx-auto">
+            <p className="font-sans text-sm sm:text-base text-slate-700 dark:text-zinc-300 max-w-md mx-auto">
               {t("catalogue.aucunResultatDescription")}
             </p>
             {hasActiveFilter && (
@@ -269,7 +269,7 @@ export function CourseFilters({ courses }: CourseFiltersProps) {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF652E] dark:to-brand text-white text-sm font-semibold transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_6px_18px_-4px_var(--brand-glow)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+                  className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF7847] dark:to-brand text-[var(--brand-fg)] text-sm font-bold transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_6px_18px_-4px_var(--brand-glow)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
                 >
                   <RotateCcw className="w-4 h-4" aria-hidden="true" />
                   <span>{t("catalogue.reinitialiserFiltres")}</span>

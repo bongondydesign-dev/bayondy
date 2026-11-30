@@ -35,7 +35,7 @@ export function Pricing({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
             </h2>
           </div>
 
-          <div className="rounded-2xl surface-glass border border-[var(--border-subtle)] hover:border-[var(--home-orange)]/45 transition-all duration-300 p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+          <div className="rounded-2xl surface-glass border border-[var(--border-subtle)] hover:border-[var(--home-orange)]/45 transition-all duration-300 p-5 sm:p-10 lg:p-12 relative overflow-hidden">
             {/* Halo ambiant discret */}
             <div
               className="absolute -top-20 -right-20 w-80 h-80 rounded-full pointer-events-none opacity-35 dark:opacity-45"
@@ -46,7 +46,7 @@ export function Pricing({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
               aria-hidden="true"
             />
 
-            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
               {/* Colonne gauche */}
               <div className="lg:col-span-7 text-left space-y-6">
                 <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--home-orange-light)]">
@@ -61,7 +61,7 @@ export function Pricing({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
                     {t("tarifs.titre", lang)}
                   </h3>
 
-                  <p className="mt-4 text-sm sm:text-base text-slate-700 dark:text-ice-white/75 leading-relaxed font-sans max-w-xl">
+                  <p className="mt-4 text-sm sm:text-base text-slate-700 dark:text-zinc-200 leading-relaxed font-sans max-w-xl">
                     {t("tarifs.description", lang)}
                   </p>
                 </div>
@@ -81,12 +81,12 @@ export function Pricing({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
                   ))}
                 </ul>
 
-                <div className="pt-2 flex flex-wrap items-center gap-3">
+                <div className="pt-2 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
                   <Button
                     href={localizePath("/inscription", lang)}
                     variant="principal"
                     accent="orange"
-                    className="pl-6 pr-2.5 py-2"
+                    className="pl-6 pr-2.5 py-2 w-full sm:w-auto justify-between sm:justify-center"
                   >
                     <span>{t("final.cta", lang)}</span>
                     <span
@@ -100,7 +100,7 @@ export function Pricing({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
                   <Button
                     href={localizePath("/formations", lang)}
                     variant="carbon"
-                    className="px-6 py-2.5"
+                    className="px-6 py-2.5 w-full sm:w-auto"
                   >
                     <span>{t("hero.cta", lang)}</span>
                   </Button>
@@ -108,9 +108,9 @@ export function Pricing({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
               </div>
 
               {/* Colonne droite : Panneau structuré des moyens de paiement */}
-              <div className="lg:col-span-5 rounded-2xl bg-[var(--surface-well)] border border-[var(--border-subtle)] p-5 sm:p-6 space-y-4">
+              <div className="lg:col-span-5 rounded-2xl bg-[var(--surface-well)] border border-[var(--border-subtle)] p-4 sm:p-6 space-y-4">
                 <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
-                  <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-slate-700 dark:text-zinc-300">
+                  <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-slate-700 dark:text-zinc-200">
                     {t("tarifs.moyensTitre", lang)}
                   </p>
                   <ShieldCheck
@@ -139,7 +139,7 @@ export function Pricing({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
                       <span className="font-display font-semibold text-sm text-ice-white">
                         MonCash
                       </span>
-                      <span className="font-sans text-slate-700 dark:text-zinc-300 text-right">
+                      <span className="font-sans text-slate-700 dark:text-zinc-200 text-right">
                         {t("fonctionnalites.acces.titre", lang)}
                       </span>
                     </div>
@@ -148,27 +148,27 @@ export function Pricing({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
                   {/* NatCash — À venir */}
                   <div className="p-3.5 rounded-xl bg-white dark:bg-[#11141C] border border-[var(--border-strong)] dark:border-[var(--border-subtle)] shadow-[0_2px_8px_-2px_rgba(15,23,42,0.08)] dark:shadow-none flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className="w-9 h-9 rounded-lg bg-[var(--surface-well)] dark:bg-[#161A24] border border-[var(--border-subtle)] text-slate-700 dark:text-zinc-400 flex items-center justify-center shrink-0">
+                      <span className="w-9 h-9 rounded-lg bg-[var(--surface-well)] dark:bg-[#161A24] border border-[var(--border-subtle)] text-slate-700 dark:text-zinc-300 flex items-center justify-center shrink-0">
                         <Clock className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
                       </span>
                       <div className="min-w-0">
                         <p className="font-display font-semibold text-sm text-ice-white">
                           NatCash
                         </p>
-                        <p className="font-sans text-xs text-slate-700 dark:text-zinc-400 truncate">
+                        <p className="font-sans text-xs text-slate-700 dark:text-zinc-300 truncate">
                           {t("bento.badgePaiement", lang)}
                         </p>
                       </div>
                     </div>
 
-                    <span className="font-mono text-[11px] font-medium text-slate-700 dark:text-zinc-400 shrink-0">
+                    <span className="font-mono text-[11px] font-medium text-slate-700 dark:text-zinc-300 shrink-0">
                       {t("tarifs.statutAvenir", lang)}
                     </span>
                   </div>
                 </div>
 
                 <div className="pt-2 border-t border-[var(--border-subtle)] space-y-1.5">
-                  <p className="font-sans text-xs font-medium text-slate-800 dark:text-ice-white/85">
+                  <p className="font-sans text-xs font-medium text-slate-800 dark:text-zinc-100">
                     {t("paiement.uniquePaiement", lang)}
                   </p>
                   <p className="font-sans text-xs text-slate-700 dark:text-zinc-300 leading-relaxed">

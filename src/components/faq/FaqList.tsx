@@ -44,16 +44,16 @@ export function FaqList({ accent = "brand" }: FaqListProps = {}) {
               aria-expanded={isOpen}
               aria-controls={panelId}
               onClick={() => setOpenIndex(isOpen ? null : index)}
-              className="w-full px-5 py-3.5 flex items-center justify-between text-left cursor-pointer select-none font-display font-semibold text-sm sm:text-base text-ice-white min-h-[52px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light hover:text-brand-light rounded-xl transition-colors"
+              className="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between text-left cursor-pointer select-none font-display font-semibold text-sm sm:text-base text-ice-white min-h-[52px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light hover:text-brand-light rounded-xl transition-colors"
             >
-              <span className="pr-4">{item.q}</span>
+              <span className="pr-3 sm:pr-4">{item.q}</span>
               <motion.span
                 animate={{ rotate: isOpen ? 45 : 0 }}
                 transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
                 className={`shrink-0 w-7 h-7 rounded-full flex items-center justify-center transition-colors duration-200 border ${
                   isOpen
                     ? "bg-[var(--surface-active)] border-[var(--home-orange-vivid)]/50 text-brand-light"
-                    : "bg-[var(--surface-well)] border-[var(--border-strong)] dark:border-[var(--border-subtle)] text-slate-800 dark:text-ice-white/75"
+                    : "bg-[var(--surface-well)] border-[var(--border-strong)] dark:border-[var(--border-subtle)] text-slate-800 dark:text-zinc-200"
                 }`}
                 aria-hidden="true"
               >
@@ -73,7 +73,7 @@ export function FaqList({ accent = "brand" }: FaqListProps = {}) {
                   transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
                   className="overflow-hidden"
                 >
-                  <div className="px-5 pb-4 pt-0.5 text-sm sm:text-base text-slate-700 dark:text-ice-white/75 font-sans leading-relaxed pr-12">
+                  <div className="px-4 sm:px-5 pb-4 pt-0.5 text-sm sm:text-base text-slate-700 dark:text-zinc-200 font-sans leading-relaxed pr-8 sm:pr-12">
                     {item.a}
                   </div>
                 </motion.div>

@@ -148,7 +148,7 @@ export function LanguageSwitcher({
               className={`min-h-[44px] px-3.5 py-2 rounded-full font-sans text-xs sm:text-sm font-medium inline-flex items-center justify-center transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
                 isCurrent
                   ? "bg-brand text-[var(--brand-fg)] shadow-xs font-semibold"
-                  : "text-slate-700 dark:text-ice-white/75 hover:text-ice-white"
+                  : "text-slate-700 dark:text-zinc-200 hover:text-ice-white"
               }`}
             >
               {option.label}
@@ -183,7 +183,7 @@ export function LanguageSwitcher({
         <Globe className="w-3.5 h-3.5 text-brand-light shrink-0" strokeWidth={2} aria-hidden="true" />
         <span>{activeCode}</span>
         <ChevronDown
-          className={`w-3.5 h-3.5 text-slate-700 dark:text-ice-white/60 transition-transform duration-150 ${
+          className={`w-3.5 h-3.5 text-slate-700 dark:text-zinc-300 transition-transform duration-150 ${
             open ? "rotate-180" : ""
           }`}
           aria-hidden="true"

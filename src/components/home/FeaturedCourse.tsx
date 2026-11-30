@@ -40,7 +40,7 @@ export function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) 
                 <h3 className="font-display font-semibold text-2xl sm:text-3xl text-ice-white leading-snug mb-3 text-balance">
                   {t("hero.apercu.titre", lang)}
                 </h3>
-                <p className="text-sm sm:text-base text-slate-800 dark:text-ice-white/75 leading-relaxed font-sans">
+                <p className="text-sm sm:text-base text-slate-800 dark:text-zinc-200 leading-relaxed font-sans">
                   {t("une.description", lang)}
                 </p>
               </div>
@@ -50,7 +50,7 @@ export function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) 
                   {highlights.map((item) => (
                     <li
                       key={item}
-                      className="flex items-center gap-2.5 text-sm text-slate-800 dark:text-ice-white/85 font-sans font-medium"
+                      className="flex items-center gap-2.5 text-sm text-slate-800 dark:text-zinc-100 font-sans font-medium"
                     >
                       <Check
                         className="w-4 h-4 text-[var(--home-orange-light)] dark:text-[var(--home-orange-vivid)] shrink-0"
@@ -67,7 +67,7 @@ export function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) 
                     href={localizePath("/formations", lang)}
                     variant="principal"
                     accent="orange"
-                    className="pl-6 pr-2.5 py-2"
+                    className="w-full sm:w-auto min-h-[48px] pl-6 pr-2.5 py-2 justify-between sm:justify-center"
                   >
                     <span>{t("une.cta", lang)}</span>
                     <span

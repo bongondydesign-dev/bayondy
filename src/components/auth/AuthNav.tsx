@@ -58,7 +58,7 @@ export function AuthNav({ mobile = false, onNavigate }: AuthNavProps) {
             className="min-h-[44px] flex items-center justify-between px-3 rounded-xl text-ice-white hover:bg-slate-900/[0.04] dark:hover:bg-white/[0.04] transition-colors font-medium text-sm"
           >
             <span>{t("nav.profil")}</span>
-            <ArrowRight className="w-4 h-4 text-slate-400 dark:text-ice-white/45" aria-hidden="true" />
+            <ArrowRight className="w-4 h-4 text-slate-600 dark:text-zinc-300" aria-hidden="true" />
           </Link>
           <Link
             href={localize("/mes-formations")}
@@ -89,7 +89,7 @@ export function AuthNav({ mobile = false, onNavigate }: AuthNavProps) {
         )}
         <Link
           href={localize("/profil")}
-          className="text-sm font-medium text-slate-700 dark:text-ice-white/75 hover:text-ice-white py-2 px-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded-md whitespace-nowrap shrink-0"
+          className="text-sm font-medium text-slate-700 dark:text-zinc-200 hover:text-ice-white py-2 px-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded-md whitespace-nowrap shrink-0"
         >
           {t("nav.profil")}
         </Link>
@@ -135,7 +135,7 @@ export function AuthNav({ mobile = false, onNavigate }: AuthNavProps) {
     <div className="hidden lg:flex items-center gap-4 shrink-0">
       <Link
         href={localize("/connexion")}
-        className="text-sm font-medium text-slate-700 dark:text-ice-white/75 hover:text-ice-white py-2 px-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded-md whitespace-nowrap shrink-0"
+        className="text-sm font-medium text-slate-700 dark:text-zinc-200 hover:text-ice-white py-2 px-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded-md whitespace-nowrap shrink-0"
       >
         {t("nav.connexion")}
       </Link>

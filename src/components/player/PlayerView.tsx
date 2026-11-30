@@ -355,7 +355,7 @@ export function PlayerView({ slug }: PlayerViewProps) {
             <h1 className="font-display font-bold text-2xl sm:text-3xl text-ice-white mb-3">
               {t("lecteur.nonInscrit")}
             </h1>
-            <p className="font-sans text-sm sm:text-base text-slate-700 dark:text-ice-white/70 mb-8 max-w-md leading-relaxed">
+            <p className="font-sans text-sm sm:text-base text-slate-700 dark:text-zinc-200 mb-8 max-w-md leading-relaxed">
               {t("lecteur.nonInscritDescription")}
             </p>
             <Link
@@ -367,14 +367,14 @@ export function PlayerView({ slug }: PlayerViewProps) {
             </Link>
           </div>
         ) : !currentLesson || !course ? (
-          <div className="p-8 text-center text-slate-600 dark:text-ice-white/60">
+          <div className="p-8 text-center text-slate-600 dark:text-zinc-300">
             <p>{t("catalogue.vide")}</p>
           </div>
         ) : (
           <div className="space-y-6">
             {/* Fil d'Ariane + Mode Cinéma */}
             <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-mono text-slate-700 dark:text-ice-white/70 min-w-0 flex-1">
+              <div className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-mono text-slate-700 dark:text-zinc-200 min-w-0 flex-1">
                 <Link
                   href={localize("/mes-formations")}
                   className="hover:text-brand-light transition-colors inline-flex items-center gap-1.5 min-h-[44px] py-1 px-2 -ml-2 rounded-lg whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
@@ -382,7 +382,7 @@ export function PlayerView({ slug }: PlayerViewProps) {
                   <ChevronLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>{t("lecteur.retourMesFormations")}</span>
                 </Link>
-                <span className="text-slate-600 dark:text-ice-white/30 shrink-0" aria-hidden="true">
+                <span className="text-slate-600 dark:text-zinc-400 shrink-0" aria-hidden="true">
                   /
                 </span>
                 <span className="text-ice-white font-medium truncate">
@@ -394,7 +394,7 @@ export function PlayerView({ slug }: PlayerViewProps) {
                 type="button"
                 onClick={() => setTheaterMode((prev) => !prev)}
                 aria-pressed={theaterMode}
-                className="hidden lg:inline-flex items-center gap-2 min-h-[42px] px-4 py-2 rounded-xl bg-white dark:bg-[var(--surface-well)] hover:bg-[var(--surface-well)] dark:hover:bg-[var(--surface-subtle)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-xs font-sans font-medium text-slate-700 dark:text-ice-white/85 whitespace-nowrap shrink-0 transition-all active:scale-[0.98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+                className="hidden lg:inline-flex items-center gap-2 min-h-[42px] px-4 py-2 rounded-xl bg-white dark:bg-[var(--surface-well)] hover:bg-[var(--surface-well)] dark:hover:bg-[var(--surface-subtle)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-xs font-sans font-medium text-slate-700 dark:text-zinc-100 whitespace-nowrap shrink-0 transition-all active:scale-[0.98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
               >
                 {theaterMode ? (
                   <>
@@ -435,7 +435,7 @@ export function PlayerView({ slug }: PlayerViewProps) {
                 />
 
                 {/* Carte d'information et barre d'actions de la leçon */}
-                <div className="p-5 sm:p-7 rounded-2xl surface-glass border border-[var(--border-subtle)] space-y-5">
+                <div className="p-4 sm:p-7 rounded-2xl surface-glass border border-[var(--border-subtle)] space-y-5">
                   <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
                     <div className="space-y-1.5 min-w-0">
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs uppercase tracking-wider text-brand-light">
@@ -443,19 +443,19 @@ export function PlayerView({ slug }: PlayerViewProps) {
                           <span>{currentLesson.moduleTitle}</span>
                         )}
                         {currentLesson.moduleTitle && (
-                          <span className="text-slate-600 dark:text-ice-white/30" aria-hidden="true">
+                          <span className="text-slate-600 dark:text-zinc-400" aria-hidden="true">
                             ·
                           </span>
                         )}
-                        <span className="tabular-nums text-slate-700 dark:text-ice-white/65">
+                        <span className="tabular-nums text-slate-700 dark:text-zinc-200">
                           {currentLessonIndex + 1} / {lessons.length}
                         </span>
                         {currentLessonDuration && (
                           <>
-                            <span className="text-slate-600 dark:text-ice-white/30" aria-hidden="true">
+                            <span className="text-slate-600 dark:text-zinc-400" aria-hidden="true">
                               ·
                             </span>
-                            <span className="normal-case tabular-nums text-slate-700 dark:text-ice-white/65">
+                            <span className="normal-case tabular-nums text-slate-700 dark:text-zinc-200">
                               {currentLessonDuration}
                             </span>
                           </>
@@ -468,9 +468,9 @@ export function PlayerView({ slug }: PlayerViewProps) {
                     </div>
 
                     {/* Action principale : Terminer / Leçon suivante */}
-                    <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                    <div className="flex flex-wrap items-center gap-2.5 w-full md:w-auto shrink-0">
                       {isCurrentCompleted ? (
-                        <div className="min-h-[46px] inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[var(--surface-active)] border border-[var(--home-orange-vivid)]/45 text-brand-light font-sans font-semibold text-sm select-none whitespace-nowrap">
+                        <div className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[var(--surface-active)] border border-[var(--home-orange-vivid)]/45 text-brand-light font-sans font-semibold text-sm select-none whitespace-nowrap">
                           <Check className="w-4 h-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
                           <span>{t("lecon.terminee")}</span>
                         </div>
@@ -480,7 +480,7 @@ export function PlayerView({ slug }: PlayerViewProps) {
                           onClick={handleMarkCompleted}
                           disabled={savingProgress}
                           aria-disabled={savingProgress}
-                          className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-full bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF7847] dark:to-[#FF5B22] hover:brightness-105 disabled:opacity-50 text-white font-sans font-semibold text-sm sm:text-base flex items-center justify-center gap-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_24px_var(--brand-glow-soft)] transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light select-none cursor-pointer disabled:cursor-not-allowed whitespace-nowrap"
+                          className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-full bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF7847] dark:to-[#FF5B22] hover:brightness-105 disabled:opacity-50 text-[var(--brand-fg)] font-sans font-semibold text-sm sm:text-base flex items-center justify-center gap-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_24px_var(--brand-glow-soft)] transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light select-none cursor-pointer disabled:cursor-not-allowed whitespace-nowrap"
                         >
                           {savingProgress ? (
                             <>
@@ -505,7 +505,7 @@ export function PlayerView({ slug }: PlayerViewProps) {
                         <button
                           type="button"
                           onClick={() => handleSelectLesson(previousLesson.id)}
-                          className="min-h-[46px] px-3.5 sm:px-4 py-2.5 rounded-xl bg-white dark:bg-[var(--surface-well)] hover:bg-[var(--surface-well)] dark:hover:bg-[var(--surface-subtle)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-xs sm:text-sm font-sans font-medium text-slate-800 dark:text-ice-white/90 inline-flex items-center justify-center sm:justify-start gap-2 transition-all active:scale-[0.98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light min-w-0"
+                          className="min-h-[46px] px-3.5 sm:px-4 py-2.5 rounded-xl bg-white dark:bg-[var(--surface-well)] hover:bg-[var(--surface-well)] dark:hover:bg-[var(--surface-subtle)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-xs sm:text-sm font-sans font-medium text-slate-800 dark:text-zinc-100 inline-flex items-center justify-center sm:justify-start gap-2 transition-all active:scale-[0.98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light min-w-0"
                         >
                           <ChevronLeft className="w-4 h-4 text-brand-light shrink-0" aria-hidden="true" />
                           <span className="truncate">{t("lecteur.precedent")}</span>
@@ -521,7 +521,7 @@ export function PlayerView({ slug }: PlayerViewProps) {
                           className={`min-h-[46px] px-3.5 sm:px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-sans font-semibold inline-flex items-center justify-center sm:justify-end gap-2 transition-all active:scale-[0.98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light min-w-0 ${
                             isCurrentCompleted
                               ? "bg-brand hover:bg-brand-dark border-transparent text-[var(--brand-fg)] shadow-md shadow-[var(--brand-glow-soft)]"
-                              : "bg-white dark:bg-[var(--surface-well)] hover:bg-[var(--surface-well)] dark:hover:bg-[var(--surface-subtle)] border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-slate-800 dark:text-ice-white/90"
+                              : "bg-white dark:bg-[var(--surface-well)] hover:bg-[var(--surface-well)] dark:hover:bg-[var(--surface-subtle)] border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-slate-800 dark:text-zinc-100"
                           } ${!previousLesson ? "col-span-2 sm:col-span-1 sm:ml-auto" : "sm:ml-auto"}`}
                         >
                           <span className="truncate">{t("lecteur.suivant")}</span>
@@ -547,7 +547,7 @@ export function PlayerView({ slug }: PlayerViewProps) {
                       /^https?:\/\//i.test((res.url || "").trim())
                     ) && (
                       <div className="pt-4 border-t border-[var(--border-subtle)] space-y-2">
-                        <span className="font-mono text-xs font-medium text-slate-600 dark:text-ice-white/60 block">
+                        <span className="font-mono text-xs font-medium text-slate-600 dark:text-zinc-200 block">
                           {t("lecteur.ressources")} :
                         </span>
                         <div className="flex flex-wrap gap-2">
@@ -586,7 +586,7 @@ export function PlayerView({ slug }: PlayerViewProps) {
                     theaterMode ? "lg:col-span-4" : ""
                   }`}
                 >
-                  <span className="font-mono text-xs font-medium uppercase tracking-wider text-slate-600 dark:text-ice-white/60 block">
+                  <span className="font-mono text-xs font-medium uppercase tracking-wider text-slate-600 dark:text-zinc-300 block">
                     {t("lecteur.progressionGlobale")}
                   </span>
                   <ProgressBar

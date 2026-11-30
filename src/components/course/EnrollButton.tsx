@@ -102,12 +102,12 @@ export function EnrollButton({
     const formattedAmount = formatMonCashAmountHTG(amountHTG);
     return (
       <div
-        className={`rounded-2xl bg-[var(--surface-well)]/85 dark:bg-white/[0.03] border border-[var(--border-subtle)] p-4 space-y-3.5 ${className}`}
+        className={`rounded-2xl bg-[var(--surface-well)]/85 dark:bg-white/[0.03] border border-[var(--border-subtle)] p-4 sm:p-5 space-y-4 ${className}`}
       >
-        <div className="space-y-1">
+        <div className="space-y-1.5">
           <div className="flex items-center gap-2">
-            <Lock className="w-3.5 h-3.5 text-brand-light shrink-0" aria-hidden="true" />
-            <p className="font-display font-semibold text-sm text-ice-white">
+            <Lock className="w-4 h-4 text-brand-light shrink-0" aria-hidden="true" />
+            <p className="font-display font-semibold text-sm sm:text-base text-ice-white">
               {t("paiement.inviteConnexionTitre")}
             </p>
           </div>
@@ -120,28 +120,28 @@ export function EnrollButton({
           href={`${localize("/connexion")}?redirect=${encodeURIComponent(
             localize(`${redirectBasePath}/${courseSlug}`)
           )}`}
-          className="w-full min-h-[48px] px-5 py-3.5 rounded-full bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF703D] dark:to-brand hover:brightness-105 text-white font-sans font-semibold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg shadow-[var(--brand-glow)] transition-all duration-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
+          className="w-full min-h-[50px] px-5 py-3.5 rounded-full bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF7847] dark:to-brand hover:brightness-105 text-[var(--brand-fg)] font-sans font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg shadow-[var(--brand-glow)] transition-all duration-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
         >
           <LogIn className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>{t("catalogue.boutonInscrireConnexion")}</span>
         </Link>
 
         {amountHTG > 0 && (
-          <div className="pt-2.5 border-t border-[var(--border-faint)] space-y-2">
+          <div className="pt-3 border-t border-[var(--border-faint)] space-y-2.5">
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
-                <span className="block font-sans text-xs font-medium text-slate-800 dark:text-ice-white/85 truncate">
-                  {t("paiement.payerMonCash")}
+                <span className="block font-sans text-xs font-semibold text-ice-white truncate">
+                  {t("paiement.methodeLocaleBadge")}
                 </span>
                 {formattedAmount && (
-                  <span className="block font-mono text-[11px] font-semibold text-brand-light tabular-nums">
-                    {formattedAmount}
+                  <span className="block font-mono text-xs font-bold text-brand-light tabular-nums mt-0.5">
+                    {t("paiement.montantLabel")} : {formattedAmount}
                   </span>
                 )}
               </div>
               <MonCashMark size="sm" />
             </div>
-            <p className="inline-flex items-center gap-1.5 font-sans text-[11px] text-slate-700 dark:text-zinc-400">
+            <p className="inline-flex items-center gap-1.5 font-sans text-xs text-slate-700 dark:text-zinc-300">
               <ShieldCheck
                 className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 shrink-0"
                 aria-hidden="true"
@@ -165,9 +165,9 @@ export function EnrollButton({
       <div className={`space-y-2.5 ${className}`}>
         <Link
           href={localize(`/mes-formations/${courseSlug}`)}
-          className="w-full min-h-[48px] px-6 py-3.5 rounded-full bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF703D] dark:to-brand hover:brightness-105 text-white font-sans font-semibold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg shadow-[var(--brand-glow)] transition-all duration-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+          className="w-full min-h-[50px] px-6 py-3.5 rounded-full bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF7847] dark:to-brand hover:brightness-105 text-[var(--brand-fg)] font-sans font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg shadow-[var(--brand-glow)] transition-all duration-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
         >
-          <span className="w-5 h-5 rounded-full bg-white/15 flex items-center justify-center" aria-hidden="true">
+          <span className="w-5 h-5 rounded-full bg-white/20 dark:bg-black/15 flex items-center justify-center" aria-hidden="true">
             <Check className="w-3.5 h-3.5" strokeWidth={2.5} />
           </span>
           <span>{t("catalogue.boutonAcceder")}</span>

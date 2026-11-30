@@ -108,7 +108,7 @@ export function MobileMenu() {
                       className={`w-4 h-4 ${
                         item.isActive
                           ? "text-[var(--home-orange-light)]"
-                          : "text-slate-700 dark:text-ice-white/45"
+                          : "text-slate-700 dark:text-zinc-300"
                       }`}
                       aria-hidden="true"
                     />

@@ -84,11 +84,11 @@
   --surface-sidebar: rgba(10, 12, 17, 0.90);
   --surface-active: #1D1512;
   --surface-nav: rgba(7, 8, 11, 0.78);
-  --surface-grid-line: rgba(255, 255, 255, 0.065);
-  --border-subtle: rgba(255, 255, 255, 0.09);
-  --border-faint: rgba(255, 255, 255, 0.055);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --track-muted: rgba(255, 255, 255, 0.11);
+  --surface-grid-line: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.13);
+  --border-faint: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --track-muted: rgba(255, 255, 255, 0.15);
   --card-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.075),
     0 22px 48px -16px rgba(0, 0, 0, 0.85);

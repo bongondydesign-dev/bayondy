@@ -40,9 +40,9 @@ export function HowItWorks({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
             </div>
           </div>
 
-          <div className="px-3 py-2 rounded-lg bg-white dark:bg-[#11141C] border border-[var(--border-subtle)] shadow-[0_1px_4px_rgba(15,23,42,0.06)] dark:shadow-none flex items-center justify-between gap-2 text-xs text-slate-700 dark:text-zinc-400">
+          <div className="px-3 py-2 rounded-lg bg-white dark:bg-[#11141C] border border-[var(--border-subtle)] shadow-[0_1px_4px_rgba(15,23,42,0.06)] dark:shadow-none flex items-center justify-between gap-2 text-xs text-slate-700 dark:text-zinc-300">
             <span className="truncate font-medium">{t("hero.apercu.lecon2", lang)}</span>
-            <span className="font-mono text-[10px] text-slate-700 dark:text-zinc-400 tabular-nums shrink-0">
+            <span className="font-mono text-[10px] text-slate-700 dark:text-zinc-300 tabular-nums shrink-0">
               {t("hero.apercu.lecon2Duree", lang)}
             </span>
           </div>
@@ -61,7 +61,7 @@ export function HowItWorks({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
               <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--home-orange-light)]">
                 {t("etapes.kreye.numero", lang)} · {t("etapes.kreye.titre", lang)}
               </span>
-              <span className="inline-flex items-center gap-1 font-mono text-[10px] text-slate-700 dark:text-zinc-400">
+              <span className="inline-flex items-center gap-1 font-mono text-[10px] text-slate-700 dark:text-zinc-300">
                 <Smartphone className="w-3 h-3 text-[var(--home-orange-light)] dark:text-[var(--home-orange-vivid)]" aria-hidden="true" />
                 {t("bento.badgeMobile", lang)}
               </span>
@@ -100,7 +100,7 @@ export function HowItWorks({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
         <div className="w-full space-y-2.5">
           <div className="p-3 rounded-lg bg-deep-navy dark:bg-[#141720] border border-[var(--border-subtle)] dark:border-white/10 shadow-[0_2px_8px_-2px_rgba(15,23,42,0.10)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] flex items-center justify-between gap-3">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-wider text-slate-700 dark:text-zinc-400">
+              <p className="font-mono text-[10px] uppercase tracking-wider text-slate-700 dark:text-zinc-300">
                 {t("hero.apercu.progression", lang)}
               </p>
               <p className="font-display font-bold text-lg text-ice-white tabular-nums leading-tight mt-0.5">
@@ -145,7 +145,7 @@ export function HowItWorks({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
             <h2 className="font-display font-bold text-3xl sm:text-5xl text-ice-white tracking-tight text-balance">
               {t("etapes.titreSection", lang)}
             </h2>
-            <p className="mt-4 text-base sm:text-lg text-slate-800 dark:text-ice-white/75">
+            <p className="mt-4 text-base sm:text-lg text-slate-800 dark:text-zinc-200">
               {t("etapes.sousTitreSection", lang)}
             </p>
           </div>
@@ -156,10 +156,10 @@ export function HowItWorks({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
             const StepIcon = step.Icon;
             return (
               <RevealItem key={step.num} className="flex">
-                <div className="group relative w-full rounded-2xl surface-glass border border-[var(--border-subtle)] hover:border-[var(--home-orange-vivid)]/60 hover:-translate-y-1 p-6 flex flex-col justify-between transition-all duration-300 min-w-0">
+                <div className="group relative w-full rounded-2xl surface-glass border border-[var(--border-subtle)] hover:border-[var(--home-orange-vivid)]/60 hover:-translate-y-1 p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 min-w-0">
                   {idx < steps.length - 1 && (
                     <span
-                      className="hidden md:flex absolute -right-4 top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-full bg-white dark:bg-[#141720] border border-[var(--border-strong)] items-center justify-center text-slate-600 dark:text-zinc-400 shadow-xs pointer-events-none"
+                      className="hidden md:flex absolute -right-4 top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-full bg-white dark:bg-[#141720] border border-[var(--border-strong)] items-center justify-center text-slate-600 dark:text-zinc-300 shadow-xs pointer-events-none"
                       aria-hidden="true"
                     >
                       <ArrowRight className="w-3 h-3" strokeWidth={2.2} />
@@ -185,7 +185,7 @@ export function HowItWorks({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
                     <h3 className="font-display font-semibold text-lg sm:text-xl text-ice-white mb-2 group-hover:text-[var(--home-orange-light)] transition-colors">
                       {step.title}
                     </h3>
-                    <p className="text-sm text-slate-700 dark:text-ice-white/70 font-sans leading-relaxed">
+                    <p className="text-sm text-slate-700 dark:text-zinc-200 font-sans leading-relaxed">
                       {step.desc}
                     </p>
                   </div>
