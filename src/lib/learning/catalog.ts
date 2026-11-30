@@ -1,4 +1,9 @@
 import type { CourseLanguage, CourseLevel, PublicCourse } from "@/types/firestore";
+import {
+  matchesCourseQuery,
+  sortCatalogCourses,
+  type CatalogSortOption,
+} from "@/lib/courses/catalog";
 
 export type StudentMarketplaceAvailability = "all" | "available" | "owned";
 
@@ -9,6 +14,7 @@ export interface StudentMarketplaceFilterOptions {
   level: CourseLevel | "all";
   language: CourseLanguage | "all";
   query: string;
+  sort?: CatalogSortOption;
 }
 
 export interface StudentMarketplaceSummary {
@@ -49,9 +55,7 @@ export function filterStudentMarketplaceCourses(
   courses: PublicCourse[],
   options: StudentMarketplaceFilterOptions
 ): PublicCourse[] {
-  const normalizedQuery = options.query.trim().toLowerCase();
-
-  return courses.filter((course) => {
+  const filtered = courses.filter((course) => {
     const owned = isCourseOwnedByStudent(
       course.id,
       options.ownedCourseIds,
@@ -69,14 +73,12 @@ export function filterStudentMarketplaceCourses(
       return false;
     }
 
-    if (normalizedQuery) {
-      const title = (course.title || "").toLowerCase();
-      const shortDesc = (course.shortDescription || "").toLowerCase();
-      if (!title.includes(normalizedQuery) && !shortDesc.includes(normalizedQuery)) {
-        return false;
-      }
+    if (options.query && !matchesCourseQuery(course, options.query)) {
+      return false;
     }
 
     return true;
   });
+
+  return sortCatalogCourses(filtered, options.sort ?? "default");
 }

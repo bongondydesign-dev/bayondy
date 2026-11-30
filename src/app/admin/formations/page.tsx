@@ -10,16 +10,23 @@ import { removeCourseFromList } from "@/lib/admin/courseDeletion";
 import { filterAdminCourses } from "@/lib/admin/filters";
 import { DeleteCourseDialog } from "@/components/admin/DeleteCourseDialog";
 import { PortalSymbol } from "@/components/ui/PortalSymbol";
+import { formatDuration, formatPrice } from "@/lib/courses/format";
+import { extractCourseExcerpt } from "@/lib/courses/description";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 
 interface CourseRow {
   id: string;
   slug: string;
   title: string;
+  shortDescription?: string;
   status: "draft" | "published";
+  modulesCount?: number;
   lessonsCount: number;
+  durationMinutes?: number;
   level: string;
   coverUrl?: string | null;
+  priceUSD?: number | null;
+  priceHTG?: number | null;
 }
 
 export default function AdminFormationsPage() {
@@ -193,23 +200,33 @@ export default function AdminFormationsPage() {
         <div className="rounded-2xl surface-glass border border-[var(--border-subtle)] divide-y divide-[var(--border-subtle)] overflow-hidden">
           {filteredCourses.map((c) => {
             const hasCover = isValidCoverUrl(c.coverUrl);
+            const durationText = formatDuration(c.durationMinutes ?? 0);
+            const { hasPrice, formattedHTG, formattedUSD } = formatPrice(
+              c.priceUSD ?? null,
+              c.priceHTG ?? null,
+              "fr"
+            );
+            const priceSummary = hasPrice ? formattedHTG || formattedUSD : "";
+            const excerpt = extractCourseExcerpt(c.shortDescription, null, 110);
+            const modulesCount = typeof c.modulesCount === "number" ? c.modulesCount : 0;
+
             return (
               <div
                 key={c.id}
-                className="flex items-center justify-between gap-3 sm:gap-4 p-4 sm:p-5 hover:bg-[var(--surface-subtle)] transition-colors min-h-[72px]"
+                className="flex items-center justify-between gap-3 sm:gap-4 p-4 sm:p-5 hover:bg-[var(--surface-subtle)] transition-colors min-h-[76px]"
               >
                 <Link
                   href={`/admin/formations/${c.id}`}
                   className="flex-1 min-w-0 flex items-center gap-4 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light rounded-xl"
                 >
-                  <div className="relative w-20 sm:w-24 aspect-video rounded-xl overflow-hidden bg-[var(--surface-well)] border border-[var(--border-subtle)] shrink-0 flex items-center justify-center">
+                  <div className="relative w-20 sm:w-28 aspect-video rounded-xl overflow-hidden bg-[var(--surface-well)] border border-[var(--border-subtle)] shrink-0 flex items-center justify-center">
                     {hasCover && c.coverUrl ? (
                       <Image
                         src={c.coverUrl}
                         alt={c.title}
                         fill
                         referrerPolicy="no-referrer"
-                        sizes="96px"
+                        sizes="112px"
                         className="object-cover"
                       />
                     ) : (
@@ -231,12 +248,47 @@ export default function AdminFormationsPage() {
                         · {c.status === "published" ? t("admin.statut.publie") : t("admin.statut.brouillon")}
                       </span>
                     </div>
+                    {excerpt && (
+                      <p className="font-sans text-xs text-slate-600 dark:text-ice-white/60 truncate">
+                        {excerpt}
+                      </p>
+                    )}
                     <p className="font-mono text-xs text-slate-600 dark:text-ice-white/55 flex items-center gap-2 flex-wrap tabular-nums">
-                      <span>{c.lessonsCount} {t("catalogue.lecons")}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{c.level}</span>
-                      <span aria-hidden="true">·</span>
-                      <span className="truncate">{c.slug}</span>
+                      {modulesCount > 0 && (
+                        <>
+                          <span>
+                            {modulesCount}{" "}
+                            {modulesCount > 1
+                              ? t("catalogue.modules")
+                              : t("catalogue.moduleSingulier")}
+                          </span>
+                          <span aria-hidden="true">·</span>
+                        </>
+                      )}
+                      <span>
+                        {c.lessonsCount}{" "}
+                        {c.lessonsCount > 1
+                          ? t("catalogue.lecons")
+                          : t("catalogue.leconSingulier")}
+                      </span>
+                      {durationText && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span>{durationText}</span>
+                        </>
+                      )}
+                      {priceSummary && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span className="text-ice-white font-semibold">{priceSummary}</span>
+                        </>
+                      )}
+                      {c.level && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span>{t(`catalogue.niveaux.${c.level}`)}</span>
+                        </>
+                      )}
                     </p>
                   </div>
                 </Link>

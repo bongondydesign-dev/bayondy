@@ -2,9 +2,10 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Check, Clock, PlayCircle } from "lucide-react";
+import { ArrowLeft, BookOpen, Check, Clock, PlayCircle } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { CourseDescription } from "@/components/course/CourseDescription";
 import { Syllabus } from "@/components/course/Syllabus";
 import { CoursePreviewPlayer } from "@/components/course/CoursePreviewPlayer";
 import { PriceTag } from "@/components/course/PriceTag";
@@ -205,59 +206,79 @@ export default async function CourseDetailPage({ params }: PageProps) {
                   </span>
                 </>
               )}
-              {course.lessonsCount > 0 && (
-                <>
-                  <span
-                    className="text-[var(--border-strong)]"
-                    aria-hidden="true"
-                  >
-                    ·
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 normal-case tracking-normal">
-                    <PlayCircle
-                      className="w-3.5 h-3.5 text-brand-light"
-                      aria-hidden="true"
-                    />
-                    <span>
-                      {course.lessonsCount}{" "}
-                      {course.lessonsCount > 1
-                        ? t("catalogue.lecons", lang)
-                        : t("catalogue.leconSingulier", lang)}
-                    </span>
-                  </span>
-                </>
-              )}
-            </div>
-
-            {/* Titre unique H1 */}
-            <h1 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-ice-white leading-tight text-balance">
-              {course.title}
-            </h1>
-
-            {/* Description courte introductive */}
-            {course.shortDescription && (
-              <p className="font-sans text-lg sm:text-xl text-slate-600 dark:text-ice-white/80 leading-relaxed">
-                {course.shortDescription}
-              </p>
-            )}
-
-            {/* Visuel de couverture (aucun aperçu vidéo avant l'achat) */}
-            <CoursePreviewPlayer
-              courseTitle={course.title}
-              coverUrl={course.coverUrl}
-            />
-
-            {/* Description détaillée */}
-            {course.description && (
-              <div className="space-y-4 pt-4 border-t border-[var(--border-subtle)]">
-                <h2 className="font-display font-semibold text-xl sm:text-2xl text-ice-white">
-                  {t("catalogue.aPropos", lang)}
-                </h2>
-                <div className="font-sans text-base text-slate-600 dark:text-ice-white/75 leading-relaxed whitespace-pre-line">
-                  {course.description}
+                  {Array.isArray(course.syllabus) && course.syllabus.length > 0 && (
+                    <>
+                      <span
+                        className="text-[var(--border-strong)]"
+                        aria-hidden="true"
+                      >
+                        ·
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 normal-case tracking-normal">
+                        <BookOpen
+                          className="w-3.5 h-3.5 text-brand-light"
+                          aria-hidden="true"
+                        />
+                        <span>
+                          {course.syllabus.length}{" "}
+                          {course.syllabus.length > 1
+                            ? t("catalogue.modules", lang)
+                            : t("catalogue.moduleSingulier", lang)}
+                        </span>
+                      </span>
+                    </>
+                  )}
+                  {course.lessonsCount > 0 && (
+                    <>
+                      <span
+                        className="text-[var(--border-strong)]"
+                        aria-hidden="true"
+                      >
+                        ·
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 normal-case tracking-normal">
+                        <PlayCircle
+                          className="w-3.5 h-3.5 text-brand-light"
+                          aria-hidden="true"
+                        />
+                        <span>
+                          {course.lessonsCount}{" "}
+                          {course.lessonsCount > 1
+                            ? t("catalogue.lecons", lang)
+                            : t("catalogue.leconSingulier", lang)}
+                        </span>
+                      </span>
+                    </>
+                  )}
                 </div>
-              </div>
-            )}
+
+                {/* Titre unique H1 */}
+                <h1 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-ice-white leading-tight text-balance">
+                  {course.title}
+                </h1>
+
+                {/* Description courte introductive */}
+                {course.shortDescription && (
+                  <p className="font-sans text-lg sm:text-xl text-slate-600 dark:text-ice-white/80 leading-relaxed">
+                    {course.shortDescription}
+                  </p>
+                )}
+
+                {/* Visuel de couverture (aucun aperçu vidéo avant l'achat) */}
+                <CoursePreviewPlayer
+                  courseTitle={course.title}
+                  coverUrl={course.coverUrl}
+                />
+
+                {/* Description détaillée */}
+                {course.description && (
+                  <div className="space-y-4 pt-4 border-t border-[var(--border-subtle)]">
+                    <h2 className="font-display font-semibold text-xl sm:text-2xl text-ice-white">
+                      {t("catalogue.aPropos", lang)}
+                    </h2>
+                    <CourseDescription description={course.description} />
+                  </div>
+                )}
 
             {/* Programme / Syllabus */}
             <div

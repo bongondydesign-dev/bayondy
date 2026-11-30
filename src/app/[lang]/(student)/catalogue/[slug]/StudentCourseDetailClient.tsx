@@ -2,10 +2,11 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Check, Clock, PlayCircle, ShieldCheck } from "lucide-react";
+import { ArrowLeft, BookOpen, Check, Clock, PlayCircle, ShieldCheck } from "lucide-react";
 import type { PublicCourse } from "@/types/firestore";
 import { useRequireAuth } from "@/lib/auth/useRequireAuth";
 import { StudentShell } from "@/components/student/StudentShell";
+import { CourseDescription } from "@/components/course/CourseDescription";
 import { CoursePreviewPlayer } from "@/components/course/CoursePreviewPlayer";
 import { PriceTag } from "@/components/course/PriceTag";
 import { EnrollButton } from "@/components/course/EnrollButton";
@@ -139,6 +140,23 @@ export function StudentCourseDetailClient({
                       </span>
                     </>
                   )}
+                  {Array.isArray(course.syllabus) && course.syllabus.length > 0 && (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <span className="inline-flex items-center gap-1.5 normal-case tracking-normal">
+                        <BookOpen
+                          className="w-3.5 h-3.5 text-brand-light"
+                          aria-hidden="true"
+                        />
+                        <span>
+                          {course.syllabus.length}{" "}
+                          {course.syllabus.length > 1
+                            ? t("catalogue.modules")
+                            : t("catalogue.moduleSingulier")}
+                        </span>
+                      </span>
+                    </>
+                  )}
                   {course.lessonsCount > 0 && (
                     <>
                       <span aria-hidden="true">·</span>
@@ -175,13 +193,11 @@ export function StudentCourseDetailClient({
               />
 
               {course.description && (
-                <section className="p-5 sm:p-6 rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] space-y-3">
+                <section className="p-5 sm:p-6 rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] space-y-4">
                   <h2 className="font-display font-semibold text-xl text-ice-white">
                     {t("catalogue.aPropos")}
                   </h2>
-                  <div className="font-sans text-sm sm:text-base text-slate-700 dark:text-ice-white/75 leading-relaxed whitespace-pre-line">
-                    {course.description}
-                  </div>
+                  <CourseDescription description={course.description} />
                 </section>
               )}
 

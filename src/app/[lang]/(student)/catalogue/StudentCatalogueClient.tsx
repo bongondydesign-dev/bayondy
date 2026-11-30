@@ -6,7 +6,11 @@ import Image from "next/image";
 import {
   AlertTriangle,
   ArrowRight,
+  BookOpen,
   CheckCircle2,
+  Clock,
+  LayoutGrid,
+  List,
   PlayCircle,
   RotateCcw,
   Search,
@@ -17,7 +21,11 @@ import { useRequireAuth } from "@/lib/auth/useRequireAuth";
 import { StudentShell } from "@/components/student/StudentShell";
 import { PriceTag } from "@/components/course/PriceTag";
 import { PortalSymbol } from "@/components/ui/PortalSymbol";
-import { extractCatalogFilterOptions } from "@/lib/courses/catalog";
+import {
+  extractCatalogFilterOptions,
+  type CatalogSortOption,
+} from "@/lib/courses/catalog";
+import { extractCourseExcerpt } from "@/lib/courses/description";
 import { formatDuration } from "@/lib/courses/format";
 import {
   computeStudentMarketplaceSummary,
@@ -54,6 +62,8 @@ export function StudentCatalogueClient({
     "all"
   );
   const [searchQuery, setSearchQuery] = useState("");
+  const [sortOption, setSortOption] = useState<CatalogSortOption>("default");
+  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
 
   const loadCatalogData = useCallback(
     async (uid: string, admin: boolean) => {
@@ -161,6 +171,7 @@ export function StudentCatalogueClient({
         level: selectedLevel,
         language: selectedLanguage,
         query: searchQuery,
+        sort: sortOption,
       }),
     [
       courses,
@@ -170,6 +181,7 @@ export function StudentCatalogueClient({
       selectedLevel,
       selectedLanguage,
       searchQuery,
+      sortOption,
     ]
   );
 
@@ -184,6 +196,7 @@ export function StudentCatalogueClient({
     setSelectedLevel("all");
     setSelectedLanguage("all");
     setSearchQuery("");
+    setSortOption("default");
   };
 
   return (
@@ -363,6 +376,57 @@ export function StudentCatalogueClient({
                     ))}
                   </select>
                 )}
+
+                <select
+                  value={sortOption}
+                  onChange={(e) =>
+                    setSortOption(e.target.value as CatalogSortOption)
+                  }
+                  aria-label={t("catalogue.triLabel")}
+                  className="w-full sm:w-auto min-h-[44px] px-3.5 py-2 rounded-xl bg-white dark:bg-[var(--surface-well)] border border-[var(--border-strong)] dark:border-[var(--border-subtle)] text-ice-white font-sans text-sm focus:outline-none focus:ring-2 focus:ring-brand-light cursor-pointer"
+                >
+                  <option value="default">{t("catalogue.triDefaut")}</option>
+                  <option value="price-asc">{t("catalogue.triPrixCroissant")}</option>
+                  <option value="duration-desc">{t("catalogue.triDureeDesc")}</option>
+                  <option value="lessons-desc">{t("catalogue.triLeconsDesc")}</option>
+                </select>
+
+                <div
+                  className="inline-flex items-center p-1 rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] self-start sm:self-auto shrink-0"
+                  role="group"
+                  aria-label={`${t("catalogue.vueGrille")} / ${t("catalogue.vueListe")}`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setViewMode("grid")}
+                    aria-pressed={viewMode === "grid"}
+                    aria-label={t("catalogue.vueGrille")}
+                    title={t("catalogue.vueGrille")}
+                    className={`min-h-[36px] px-2.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 text-xs font-sans font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
+                      viewMode === "grid"
+                        ? "bg-[#111318] text-white dark:bg-brand dark:text-[var(--brand-fg)]"
+                        : "text-slate-600 dark:text-ice-white/70 hover:text-ice-white"
+                    }`}
+                  >
+                    <LayoutGrid className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span className="hidden 2xl:inline">{t("catalogue.vueGrille")}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setViewMode("list")}
+                    aria-pressed={viewMode === "list"}
+                    aria-label={t("catalogue.vueListe")}
+                    title={t("catalogue.vueListe")}
+                    className={`min-h-[36px] px-2.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 text-xs font-sans font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
+                      viewMode === "list"
+                        ? "bg-[#111318] text-white dark:bg-brand dark:text-[var(--brand-fg)]"
+                        : "text-slate-600 dark:text-ice-white/70 hover:text-ice-white"
+                    }`}
+                  >
+                    <List className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span className="hidden 2xl:inline">{t("catalogue.vueListe")}</span>
+                  </button>
+                </div>
               </div>
             </section>
           )}
@@ -400,7 +464,13 @@ export function StudentCatalogueClient({
               )}
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+            <div
+              className={
+                viewMode === "list"
+                  ? "flex flex-col gap-4"
+                  : "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"
+              }
+            >
               {filteredCourses.map((course) => {
                 const owned = isCourseOwnedByStudent(
                   course.id,
@@ -414,35 +484,46 @@ export function StudentCatalogueClient({
                 const levelLabel = course.level
                   ? t(`catalogue.niveaux.${course.level}`)
                   : "";
-                const lessonsText =
-                  course.lessonsCount > 0
-                    ? `${course.lessonsCount} ${
-                        course.lessonsCount > 1
-                          ? t("catalogue.lecons")
-                          : t("catalogue.leconSingulier")
-                      }`
-                    : "";
-                const metaParts = [levelLabel, durationText, lessonsText].filter(
-                  Boolean
+                const courseLanguageLabel = course.language
+                  ? t(`catalogue.coursEnLangue.${course.language}`)
+                  : "";
+                const modulesCount = Array.isArray(course.syllabus)
+                  ? course.syllabus.length
+                  : 0;
+                const excerpt = extractCourseExcerpt(
+                  course.shortDescription,
+                  course.description,
+                  viewMode === "list" ? 210 : 145
                 );
+                const isList = viewMode === "list";
 
                 return (
                   <article
                     key={course.id}
-                    className="group min-w-0 flex flex-col rounded-2xl bg-deep-navy border border-[var(--border-subtle)] hover:border-brand/45 shadow-[var(--card-shadow)] transition-all duration-200 overflow-hidden"
+                    className={`group min-w-0 flex flex-col ${
+                      isList ? "md:flex-row md:items-stretch" : ""
+                    } rounded-2xl bg-deep-navy border border-[var(--border-subtle)] hover:border-brand/45 shadow-[var(--card-shadow)] transition-all duration-200 overflow-hidden`}
                   >
                     <Link
                       href={detailHref}
                       tabIndex={-1}
                       aria-hidden="true"
-                      className="relative aspect-video w-full overflow-hidden bg-[var(--surface-well)] border-b border-[var(--border-subtle)] block"
+                      className={`relative aspect-video overflow-hidden bg-[var(--surface-well)] block shrink-0 ${
+                        isList
+                          ? "w-full md:w-64 lg:w-72 border-b md:border-b-0 md:border-r border-[var(--border-subtle)]"
+                          : "w-full border-b border-[var(--border-subtle)]"
+                      }`}
                     >
                       {course.coverUrl ? (
                         <Image
                           src={course.coverUrl}
                           alt={course.title}
                           fill
-                          sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                          sizes={
+                            isList
+                              ? "(max-width: 768px) 100vw, 288px"
+                              : "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                          }
                           referrerPolicy="no-referrer"
                           className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                         />
@@ -464,24 +545,27 @@ export function StudentCatalogueClient({
                       )}
                     </Link>
 
-                    <div className="flex-1 min-w-0 p-4 sm:p-5 flex flex-col justify-between space-y-4 sm:space-y-5">
-                      <div className="space-y-2 min-w-0">
-                        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 font-mono text-xs text-slate-600 dark:text-ice-white/60 tabular-nums">
-                          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0">
-                            {metaParts.map((part, idx) => (
-                              <React.Fragment key={`${course.id}-${part}-${idx}`}>
-                                {idx > 0 && <span aria-hidden="true">·</span>}
-                                <span
-                                  className={
-                                    idx === 0
-                                      ? "uppercase tracking-wider text-brand-light font-semibold"
-                                      : undefined
-                                  }
-                                >
-                                  {part}
-                                </span>
-                              </React.Fragment>
-                            ))}
+                    <div
+                      className={`flex-1 min-w-0 p-4 sm:p-5 flex flex-col justify-between gap-4 sm:gap-5 ${
+                        isList ? "lg:flex-row lg:items-center lg:gap-7" : ""
+                      }`}
+                    >
+                      <div className="space-y-2.5 min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 font-mono text-[11px] text-slate-600 dark:text-ice-white/60 tabular-nums">
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0 uppercase tracking-wider">
+                            {levelLabel && (
+                              <span className="text-brand-light font-semibold">
+                                {levelLabel}
+                              </span>
+                            )}
+                            {levelLabel && courseLanguageLabel && (
+                              <span aria-hidden="true">·</span>
+                            )}
+                            {courseLanguageLabel && (
+                              <span className="normal-case tracking-normal">
+                                {courseLanguageLabel}
+                              </span>
+                            )}
                           </div>
                           {owned && (
                             <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-300 font-semibold whitespace-nowrap shrink-0">
@@ -507,14 +591,66 @@ export function StudentCatalogueClient({
                           </Link>
                         </h2>
 
-                        {course.shortDescription && (
-                          <p className="font-sans text-xs sm:text-sm text-slate-700 dark:text-ice-white/65 line-clamp-2 leading-relaxed">
-                            {course.shortDescription}
+                        {excerpt && (
+                          <p
+                            className={`font-sans text-xs sm:text-sm text-slate-700 dark:text-ice-white/65 leading-relaxed ${
+                              isList ? "line-clamp-3" : "line-clamp-2"
+                            }`}
+                          >
+                            {excerpt}
                           </p>
+                        )}
+
+                        {(modulesCount > 0 || course.lessonsCount > 0 || durationText) && (
+                          <div className="pt-0.5 flex flex-wrap items-center gap-x-3.5 gap-y-1 font-mono text-xs text-slate-600 dark:text-ice-white/65 tabular-nums">
+                            {modulesCount > 0 && (
+                              <span className="inline-flex items-center gap-1.5">
+                                <BookOpen
+                                  className="w-3.5 h-3.5 text-brand-light shrink-0"
+                                  aria-hidden="true"
+                                />
+                                <span>
+                                  {modulesCount}{" "}
+                                  {modulesCount > 1
+                                    ? t("catalogue.modules")
+                                    : t("catalogue.moduleSingulier")}
+                                </span>
+                              </span>
+                            )}
+                            {course.lessonsCount > 0 && (
+                              <span className="inline-flex items-center gap-1.5">
+                                <PlayCircle
+                                  className="w-3.5 h-3.5 text-brand-light shrink-0"
+                                  aria-hidden="true"
+                                />
+                                <span>
+                                  {course.lessonsCount}{" "}
+                                  {course.lessonsCount > 1
+                                    ? t("catalogue.lecons")
+                                    : t("catalogue.leconSingulier")}
+                                </span>
+                              </span>
+                            )}
+                            {durationText && (
+                              <span className="inline-flex items-center gap-1.5">
+                                <Clock
+                                  className="w-3.5 h-3.5 text-brand-light shrink-0"
+                                  aria-hidden="true"
+                                />
+                                <span>{durationText}</span>
+                              </span>
+                            )}
+                          </div>
                         )}
                       </div>
 
-                      <div className="pt-4 border-t border-[var(--border-subtle)] space-y-3 min-w-0">
+                      <div
+                        className={`pt-4 border-t border-[var(--border-subtle)] space-y-3 min-w-0 ${
+                          isList
+                            ? "lg:pt-0 lg:border-t-0 lg:border-l lg:pl-6 lg:min-w-[230px] shrink-0"
+                            : ""
+                        }`}
+                      >
                         {!owned && (
                           <PriceTag
                             priceUSD={course.priceUSD}

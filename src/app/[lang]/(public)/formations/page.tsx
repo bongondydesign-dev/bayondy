@@ -51,7 +51,7 @@ function CatalogSkeleton() {
 
 async function CatalogContent({ lang }: { lang: AppLang }) {
   const courses = await getPublishedCourses();
-  const { totalCourses, totalLessons } = computeCatalogStats(courses);
+  const { totalCourses, totalModules, totalLessons } = computeCatalogStats(courses);
   const faqHref = localizePath("/faq", lang);
   const siteUrl = getSiteUrl();
   const catalogUrl = `${siteUrl}${localizePath("/formations", lang)}`;
@@ -169,7 +169,7 @@ async function CatalogContent({ lang }: { lang: AppLang }) {
               </Button>
             )}
 
-            {(totalCourses > 0 || totalLessons > 0) && (
+            {(totalCourses > 0 || totalModules > 0 || totalLessons > 0) && (
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-700 dark:text-ice-white/75 font-sans font-medium tabular-nums">
                 {totalCourses > 0 && (
                   <div className="inline-flex items-baseline gap-2">
@@ -184,7 +184,29 @@ async function CatalogContent({ lang }: { lang: AppLang }) {
                   </div>
                 )}
 
-                {totalCourses > 0 && totalLessons > 0 && (
+                {totalCourses > 0 && totalModules > 0 && (
+                  <span
+                    className="text-slate-500 dark:text-ice-white/30"
+                    aria-hidden="true"
+                  >
+                    ·
+                  </span>
+                )}
+
+                {totalModules > 0 && (
+                  <div className="inline-flex items-baseline gap-2">
+                    <span className="font-mono font-semibold text-brand-light">
+                      {totalModules}
+                    </span>
+                    <span>
+                      {totalModules > 1
+                        ? t("catalogue.statModules", lang)
+                        : t("catalogue.statModulesSingulier", lang)}
+                    </span>
+                  </div>
+                )}
+
+                {(totalCourses > 0 || totalModules > 0) && totalLessons > 0 && (
                   <span
                     className="text-slate-500 dark:text-ice-white/30"
                     aria-hidden="true"
