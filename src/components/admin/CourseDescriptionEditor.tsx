@@ -98,8 +98,8 @@ export function CourseDescriptionEditor({
               shortLen > 500
                 ? "text-red-600 dark:text-red-400 font-semibold"
                 : shortLen > 450
-                ? "text-amber-600 dark:text-amber-400"
-                : "text-slate-500 dark:text-ice-white/45"
+                ? "text-amber-800 dark:text-amber-400"
+                : "text-slate-600 dark:text-ice-white/45"
             }`}
           >
             {shortLen}/500
@@ -112,7 +112,7 @@ export function CourseDescriptionEditor({
           onChange={(e) => onShortDescriptionChange(e.target.value)}
           placeholder={t("admin.formations.champCourteDescriptionPlaceholder")}
           maxLength={520}
-          className="w-full px-4 py-3 rounded-xl bg-white dark:bg-[var(--surface-well)] shadow-2xs dark:shadow-none border border-[var(--border-strong)] text-ice-white placeholder:text-slate-500 dark:placeholder:text-ice-white/40 text-base sm:text-sm font-sans focus:outline-none focus:ring-2 focus:ring-brand-light focus:border-transparent transition-colors min-h-[48px]"
+          className="w-full px-4 py-3 rounded-xl bg-white dark:bg-[var(--surface-well)] shadow-2xs dark:shadow-none border border-[var(--border-strong)] text-ice-white placeholder:text-slate-600 dark:placeholder:text-ice-white/40 text-base sm:text-sm font-sans focus:outline-none focus:ring-2 focus:ring-brand-light focus:border-transparent transition-colors min-h-[48px]"
         />
       </div>
 
@@ -214,7 +214,7 @@ export function CourseDescriptionEditor({
               onChange={(e) => onDescriptionChange(e.target.value)}
               placeholder={t("admin.formations.champDescriptionPlaceholder")}
               rows={8}
-              className="w-full px-4 py-3 bg-transparent text-ice-white placeholder:text-slate-500 dark:placeholder:text-ice-white/40 text-base sm:text-sm font-sans leading-relaxed focus:outline-none min-h-[190px] resize-y"
+              className="w-full px-4 py-3 bg-transparent text-ice-white placeholder:text-slate-600 dark:placeholder:text-ice-white/40 text-base sm:text-sm font-sans leading-relaxed focus:outline-none min-h-[190px] resize-y"
             />
           </div>
         ) : (
@@ -222,7 +222,7 @@ export function CourseDescriptionEditor({
             {description.trim() ? (
               <CourseDescription description={description} />
             ) : (
-              <p className="text-sm text-slate-500 dark:text-ice-white/50 font-sans italic">
+              <p className="text-sm text-slate-600 dark:text-ice-white/50 font-sans italic">
                 {t("admin.formations.champDescriptionPlaceholder")}
               </p>
             )}
@@ -235,7 +235,7 @@ export function CourseDescriptionEditor({
             className={`font-mono text-[11px] tabular-nums shrink-0 ${
               descLen > 5000
                 ? "text-red-600 dark:text-red-400 font-semibold"
-                : "text-slate-500 dark:text-ice-white/45"
+                : "text-slate-600 dark:text-ice-white/45"
             }`}
           >
             {descLen}/5000

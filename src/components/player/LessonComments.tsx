@@ -337,7 +337,7 @@ export function LessonComments({
           }}
           placeholder={t("lecteur.commentairePlaceholder")}
           disabled={submitting}
-          className="w-full rounded-xl px-4 py-3 text-sm sm:text-[15px] leading-relaxed bg-white dark:bg-[var(--surface-well)] text-slate-900 dark:text-ice-white placeholder:text-slate-400 dark:placeholder:text-ice-white/40 border border-[var(--border-strong)] dark:border-[var(--border-subtle)] focus:outline-none focus:ring-2 focus:ring-brand-light transition-shadow resize-y min-h-[92px] disabled:opacity-60"
+          className="w-full rounded-xl px-4 py-3 text-base sm:text-[15px] leading-relaxed bg-white dark:bg-[var(--surface-well)] text-slate-900 dark:text-ice-white placeholder:text-slate-600 dark:placeholder:text-ice-white/40 border border-[var(--border-strong)] dark:border-[var(--border-subtle)] focus:outline-none focus:ring-2 focus:ring-brand-light transition-shadow resize-y min-h-[92px] disabled:opacity-60"
         />
 
         {submitError && (
@@ -353,8 +353,8 @@ export function LessonComments({
           <span
             className={`font-mono text-xs tabular-nums ${
               remainingChars < 100
-                ? "text-amber-600 dark:text-amber-400"
-                : "text-slate-500 dark:text-ice-white/50"
+                ? "text-amber-800 dark:text-amber-400 font-semibold"
+                : "text-slate-700 dark:text-ice-white/50"
             }`}
           >
             {draft.length} / {MAX_COMMENT_LENGTH}
@@ -448,7 +448,7 @@ export function LessonComments({
                         )}
                       </div>
                       {dateLabel && (
-                        <span className="font-mono text-[11px] text-slate-500 dark:text-ice-white/50 block">
+                        <span className="font-mono text-[11px] text-slate-700 dark:text-ice-white/50 block">
                           {dateLabel}
                         </span>
                       )}
@@ -488,7 +488,7 @@ export function LessonComments({
                             setConfirmDeleteId(comment.id);
                           }}
                           aria-label={`${t("lecteur.commentaireSupprimer")} — ${comment.authorName}`}
-                          className="min-h-[36px] px-2.5 py-1.5 rounded-lg text-slate-500 dark:text-ice-white/55 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors inline-flex items-center gap-1.5 text-xs font-sans font-medium whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                          className="min-h-[36px] px-2.5 py-1.5 rounded-lg text-slate-700 dark:text-ice-white/55 hover:text-red-700 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors inline-flex items-center gap-1.5 text-xs font-sans font-medium whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
                         >
                           <Trash2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                           <span className="hidden sm:inline">
@@ -500,7 +500,7 @@ export function LessonComments({
                   )}
                 </div>
 
-                <p className="font-sans text-sm sm:text-[15px] text-slate-800 dark:text-ice-white/85 whitespace-pre-wrap break-words leading-relaxed pl-12">
+                <p className="font-sans text-sm sm:text-[15px] text-slate-800 dark:text-ice-white/85 whitespace-pre-wrap break-words leading-relaxed sm:pl-12">
                   {comment.content}
                 </p>
               </li>

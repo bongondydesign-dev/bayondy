@@ -85,7 +85,7 @@ export function CourseCardPreview({
                 {excerpt}
               </p>
             ) : (
-              <p className="font-sans text-sm text-slate-500 dark:text-ice-white/45 line-clamp-2 italic">
+              <p className="font-sans text-sm text-slate-600 dark:text-ice-white/45 line-clamp-2 italic">
                 {t("admin.formations.champCourteDescriptionPlaceholder")}
               </p>
             )}
@@ -131,7 +131,7 @@ export function CourseCardPreview({
               size="sm"
               lang={lang}
             />
-            <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-b from-[#FF5E24] to-brand text-[var(--brand-fg)] text-xs font-semibold whitespace-nowrap shrink-0">
+            <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF5E24] dark:to-brand text-[var(--brand-fg)] text-xs font-semibold whitespace-nowrap shrink-0">
               <span>{t("catalogue.gadeFormasyon")}</span>
               <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             </span>

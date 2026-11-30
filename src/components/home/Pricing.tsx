@@ -22,7 +22,7 @@ export function Pricing({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
   ];
 
   return (
-    <section className="w-full py-24 sm:py-32 bg-[var(--surface-band)] relative transition-colors duration-200">
+    <section className="w-full py-16 sm:py-28 bg-[var(--surface-band)] relative transition-colors duration-200">
       <div className="section-hairline absolute top-0 inset-x-0 h-px" aria-hidden="true" />
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         <Reveal>
@@ -50,7 +50,7 @@ export function Pricing({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
               {/* Colonne gauche */}
               <div className="lg:col-span-7 text-left space-y-6">
                 <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--home-orange-light)]">
-                  <CreditCard className="w-3.5 h-3.5 text-[var(--home-orange-vivid)]" aria-hidden="true" />
+                  <CreditCard className="w-3.5 h-3.5 text-[var(--home-orange-light)] dark:text-[var(--home-orange-vivid)]" aria-hidden="true" />
                   <span>{t("bento.badgeCreole", lang)}</span>
                   <span aria-hidden="true">·</span>
                   <span>{t("tarifs.badge", lang)}</span>
@@ -61,7 +61,7 @@ export function Pricing({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
                     {t("tarifs.titre", lang)}
                   </h3>
 
-                  <p className="mt-4 text-sm sm:text-base text-slate-700 dark:text-ice-white/70 leading-relaxed font-sans max-w-xl">
+                  <p className="mt-4 text-sm sm:text-base text-slate-700 dark:text-ice-white/75 leading-relaxed font-sans max-w-xl">
                     {t("tarifs.description", lang)}
                   </p>
                 </div>
@@ -73,10 +73,10 @@ export function Pricing({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
                       key={label}
                       className="flex items-center gap-2 text-xs sm:text-sm font-medium text-ice-white"
                     >
-                      <span className="w-5 h-5 rounded-full bg-[var(--surface-active)] dark:bg-[var(--home-orange)]/15 border border-[var(--home-orange-vivid)]/40 text-[var(--home-orange-vivid)] inline-flex items-center justify-center shrink-0">
+                      <span className="w-5 h-5 rounded-full bg-[var(--surface-active)] dark:bg-[var(--home-orange)]/15 border border-[var(--home-orange-light)]/40 dark:border-[var(--home-orange-vivid)]/40 text-[var(--home-orange-light)] dark:text-[var(--home-orange-vivid)] inline-flex items-center justify-center shrink-0">
                         <Check className="w-3 h-3" strokeWidth={2.6} aria-hidden="true" />
                       </span>
-                      <span className="truncate">{label}</span>
+                      <span className="min-w-0 leading-snug">{label}</span>
                     </li>
                   ))}
                 </ul>
@@ -110,11 +110,11 @@ export function Pricing({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
               {/* Colonne droite : Panneau structuré des moyens de paiement */}
               <div className="lg:col-span-5 rounded-2xl bg-[var(--surface-well)] border border-[var(--border-subtle)] p-5 sm:p-6 space-y-4">
                 <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
-                  <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-slate-700 dark:text-zinc-400">
+                  <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-slate-700 dark:text-zinc-300">
                     {t("tarifs.moyensTitre", lang)}
                   </p>
                   <ShieldCheck
-                    className="w-4 h-4 text-[var(--home-orange-vivid)] shrink-0"
+                    className="w-4 h-4 text-[var(--home-orange-light)] dark:text-[var(--home-orange-vivid)] shrink-0"
                     strokeWidth={2}
                     aria-hidden="true"
                   />
@@ -122,7 +122,7 @@ export function Pricing({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
 
                 <div className="space-y-3">
                   {/* MonCash — Opérationnel */}
-                  <div className="p-3.5 rounded-xl bg-white dark:bg-[#141720] border border-[var(--home-orange-vivid)]/55 shadow-[0_2px_8px_-2px_rgba(15,23,42,0.08)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] space-y-2.5">
+                  <div className="p-3.5 rounded-xl bg-white dark:bg-[#141720] border border-[var(--home-orange-light)]/45 dark:border-[var(--home-orange-vivid)]/55 shadow-[0_2px_8px_-2px_rgba(15,23,42,0.08)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] space-y-2.5">
                     <div className="flex items-center justify-between gap-3">
                       <MonCashMark
                         size="sm"
@@ -139,7 +139,7 @@ export function Pricing({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
                       <span className="font-display font-semibold text-sm text-ice-white">
                         MonCash
                       </span>
-                      <span className="font-sans text-slate-700 dark:text-zinc-400">
+                      <span className="font-sans text-slate-700 dark:text-zinc-300 text-right">
                         {t("fonctionnalites.acces.titre", lang)}
                       </span>
                     </div>
@@ -148,28 +148,33 @@ export function Pricing({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
                   {/* NatCash — À venir */}
                   <div className="p-3.5 rounded-xl bg-white dark:bg-[#11141C] border border-[var(--border-strong)] dark:border-[var(--border-subtle)] shadow-[0_2px_8px_-2px_rgba(15,23,42,0.08)] dark:shadow-none flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className="w-9 h-9 rounded-lg bg-[var(--surface-well)] dark:bg-[#161A24] border border-[var(--border-subtle)] text-slate-600 dark:text-zinc-400 flex items-center justify-center shrink-0">
+                      <span className="w-9 h-9 rounded-lg bg-[var(--surface-well)] dark:bg-[#161A24] border border-[var(--border-subtle)] text-slate-700 dark:text-zinc-400 flex items-center justify-center shrink-0">
                         <Clock className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
                       </span>
                       <div className="min-w-0">
                         <p className="font-display font-semibold text-sm text-ice-white">
                           NatCash
                         </p>
-                        <p className="font-sans text-xs text-slate-600 dark:text-zinc-500 truncate">
+                        <p className="font-sans text-xs text-slate-700 dark:text-zinc-400 truncate">
                           {t("bento.badgePaiement", lang)}
                         </p>
                       </div>
                     </div>
 
-                    <span className="font-mono text-[11px] font-medium text-slate-600 dark:text-zinc-400 shrink-0">
+                    <span className="font-mono text-[11px] font-medium text-slate-700 dark:text-zinc-400 shrink-0">
                       {t("tarifs.statutAvenir", lang)}
                     </span>
                   </div>
                 </div>
 
-                <p className="pt-1 font-sans text-xs text-slate-700 dark:text-zinc-400 leading-relaxed">
-                  {t("fonctionnalites.paiement.description", lang)}
-                </p>
+                <div className="pt-2 border-t border-[var(--border-subtle)] space-y-1.5">
+                  <p className="font-sans text-xs font-medium text-slate-800 dark:text-ice-white/85">
+                    {t("paiement.uniquePaiement", lang)}
+                  </p>
+                  <p className="font-sans text-xs text-slate-700 dark:text-zinc-300 leading-relaxed">
+                    {t("paiement.garantieSecurite", lang)}
+                  </p>
+                </div>
               </div>
             </div>
           </div>

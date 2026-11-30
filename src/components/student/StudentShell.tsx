@@ -182,7 +182,7 @@ export function StudentShell({
           className="inline-flex items-center gap-2.5 font-display font-bold text-base sm:text-lg tracking-tight text-ice-white hover:text-brand-light transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light rounded-lg py-1 min-w-0"
         >
           <span
-            className="w-7 h-7 rounded-lg bg-gradient-to-b from-[#FF652E] to-brand text-[var(--brand-fg)] inline-flex items-center justify-center font-display font-bold text-sm shadow-sm shadow-[var(--brand-glow)] shrink-0"
+            className="w-7 h-7 rounded-lg bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF652E] dark:to-brand text-[var(--brand-fg)] inline-flex items-center justify-center font-display font-bold text-sm shadow-sm shadow-[var(--brand-glow)] shrink-0"
             aria-hidden="true"
           >
             B
@@ -354,7 +354,7 @@ export function StudentShell({
           </div>
         </header>
 
-        <main className="flex-1 w-full min-w-0 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <main className="flex-1 w-full min-w-0 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 sm:py-8">
           {children}
         </main>
       </div>

@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { ShieldCheck } from "lucide-react";
+import { Lock, ShieldCheck, Smartphone, Zap } from "lucide-react";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 import {
   MONCASH_BUTTON_GRADIENT,
@@ -62,7 +62,24 @@ export function MonCashPayButton({
   const formattedAmount = formatMonCashAmountHTG(amountHTG);
 
   return (
-    <div className={`space-y-3 ${className}`.trim()}>
+    <div
+      className={`rounded-2xl bg-[var(--surface-well)]/85 dark:bg-white/[0.03] border border-[var(--border-subtle)] p-4 space-y-3.5 ${className}`.trim()}
+    >
+      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--border-subtle)]">
+        <span className="inline-flex items-center gap-1.5 min-w-0 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-800 dark:text-ice-white/85">
+          <ShieldCheck
+            className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 shrink-0"
+            aria-hidden="true"
+          />
+          <span className="truncate">{t("paiement.methodeLocaleBadge")}</span>
+        </span>
+        {formattedAmount && (
+          <span className="px-2.5 py-0.5 rounded-md bg-white dark:bg-[#141720] border border-[var(--border-subtle)] font-mono text-xs font-bold text-ice-white tabular-nums whitespace-nowrap shrink-0">
+            {formattedAmount}
+          </span>
+        )}
+      </div>
+
       <button
         type="button"
         onClick={onClick}
@@ -100,21 +117,27 @@ export function MonCashPayButton({
         )}
       </button>
 
-      <div className="flex items-center justify-between gap-2 px-0.5 text-xs text-slate-600 dark:text-zinc-400">
-        <span className="inline-flex items-center gap-1.5 min-w-0 font-sans">
-          <ShieldCheck
-            className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0"
-            aria-hidden="true"
-          />
-          <span className="truncate">
-            {t("paiement.payerMonCash")} · {t("bento.badgeAcces")}
-          </span>
-        </span>
-        {formattedAmount && (
-          <span className="font-mono text-[11px] font-semibold text-ice-white tabular-nums whitespace-nowrap shrink-0">
-            {formattedAmount}
-          </span>
-        )}
+      <div className="space-y-2 pt-0.5">
+        <p className="font-sans text-xs font-medium text-slate-800 dark:text-ice-white/80 leading-snug">
+          {t("paiement.uniquePaiement")}
+        </p>
+        <p className="font-sans text-xs text-slate-700 dark:text-zinc-300 leading-relaxed">
+          {t("paiement.redirectionDetail")}
+        </p>
+        <ul className="pt-2 border-t border-[var(--border-faint)] space-y-1.5 text-xs text-slate-700 dark:text-zinc-300">
+          <li className="flex items-start gap-2">
+            <Zap className="w-3.5 h-3.5 text-brand-light shrink-0 mt-0.5" aria-hidden="true" />
+            <span>{t("paiement.garantieAcces")}</span>
+          </li>
+          <li className="flex items-start gap-2">
+            <Smartphone className="w-3.5 h-3.5 text-brand-light shrink-0 mt-0.5" aria-hidden="true" />
+            <span>{t("paiement.garantieMobile")}</span>
+          </li>
+          <li className="flex items-start gap-2">
+            <Lock className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+            <span>{t("paiement.garantieSecurite")}</span>
+          </li>
+        </ul>
       </div>
     </div>
   );

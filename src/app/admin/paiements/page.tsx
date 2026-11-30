@@ -212,7 +212,7 @@ export default function AdminPaiementsPage() {
             <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-slate-600 dark:text-ice-white/55 block">
               {t("admin.paiements.payes")}
             </span>
-            <span className="font-display font-bold text-xl sm:text-2xl text-emerald-600 dark:text-emerald-400 tabular-nums mt-1 block">
+            <span className="font-display font-bold text-xl sm:text-2xl text-emerald-700 dark:text-emerald-400 tabular-nums mt-1 block">
               {summary.paidCount}
             </span>
           </div>
@@ -220,7 +220,7 @@ export default function AdminPaiementsPage() {
             <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-slate-600 dark:text-ice-white/55 block">
               {t("admin.paiements.enAttente")}
             </span>
-            <span className="font-display font-bold text-xl sm:text-2xl text-amber-600 dark:text-amber-300 tabular-nums mt-1 block">
+            <span className="font-display font-bold text-xl sm:text-2xl text-amber-800 dark:text-amber-300 tabular-nums mt-1 block">
               {summary.pendingCount}
             </span>
           </div>
@@ -232,7 +232,7 @@ export default function AdminPaiementsPage() {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="relative flex-1 max-w-md">
             <Search
-              className="w-4 h-4 text-slate-500 dark:text-ice-white/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              className="w-4 h-4 text-slate-600 dark:text-ice-white/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden="true"
             />
             <input
@@ -241,7 +241,7 @@ export default function AdminPaiementsPage() {
               onChange={(e) => setSearch(e.target.value)}
               placeholder={t("admin.paiements.rechercher")}
               aria-label={t("admin.paiements.rechercher")}
-              className="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-xl bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] shadow-2xs dark:shadow-none text-ice-white placeholder:text-slate-500 dark:placeholder:text-ice-white/40 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-light"
+              className="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-xl bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] shadow-2xs dark:shadow-none text-ice-white placeholder:text-slate-600 dark:placeholder:text-ice-white/40 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-light"
             />
           </div>
 
@@ -294,7 +294,7 @@ export default function AdminPaiementsPage() {
           </div>
         ) : filteredPayments.length === 0 ? (
           <div className="p-10 text-center rounded-2xl surface-glass border border-[var(--border-subtle)] space-y-3">
-            <CreditCard className="w-11 h-11 text-slate-400 dark:text-ice-white/25 mx-auto" strokeWidth={1.5} aria-hidden="true" />
+            <CreditCard className="w-11 h-11 text-slate-600 dark:text-ice-white/25 mx-auto" strokeWidth={1.5} aria-hidden="true" />
             <p className="font-sans text-slate-600 dark:text-ice-white/60 text-sm">
               {t("admin.paiements.vide")}
             </p>

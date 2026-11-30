@@ -53,7 +53,7 @@ interface CourseCurriculumBuilderProps {
 function fieldInputClass(error?: boolean) {
   return `w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[var(--surface-well)] shadow-2xs dark:shadow-none border ${
     error ? "border-red-500 dark:border-red-400" : "border-[var(--border-strong)]"
-  } text-ice-white placeholder:text-slate-500 dark:placeholder:text-ice-white/40 text-base sm:text-sm font-sans focus:outline-none focus:ring-2 focus:ring-brand-light focus:border-transparent transition-colors min-h-[46px]`;
+  } text-ice-white placeholder:text-slate-600 dark:placeholder:text-ice-white/40 text-base sm:text-sm font-sans focus:outline-none focus:ring-2 focus:ring-brand-light focus:border-transparent transition-colors min-h-[46px]`;
 }
 
 function LessonFormPanel({
@@ -281,7 +281,7 @@ function LessonFormPanel({
           </label>
           <div className="relative">
             <Link2
-              className="w-4 h-4 text-slate-500 dark:text-ice-white/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              className="w-4 h-4 text-slate-600 dark:text-ice-white/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden="true"
             />
             <input
@@ -799,55 +799,57 @@ export function CourseCurriculumBuilder({
                               onCancel={() => setEditingLessonId(null)}
                             />
                           ) : (
-                            <div className="flex items-center gap-3 p-3.5 rounded-xl bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] transition-colors">
-                              <div className="flex items-center gap-1 shrink-0">
-                                <button
-                                  type="button"
-                                  onClick={() => moveLessonInModule(lesson.id, "up")}
-                                  disabled={lessonIdx === 0 || movingLessonId === lesson.id}
-                                  aria-label={t("admin.lecons.monter")}
-                                  className="w-9 h-9 rounded-lg bg-[var(--surface-well)] border border-[var(--border-subtle)] flex items-center justify-center text-slate-700 dark:text-ice-white/65 hover:text-ice-white disabled:opacity-25 disabled:cursor-not-allowed cursor-pointer transition-colors"
-                                >
-                                  <ChevronUp className="w-4 h-4" aria-hidden="true" />
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => moveLessonInModule(lesson.id, "down")}
-                                  disabled={
-                                    lessonIdx === group.lessons.length - 1 ||
-                                    movingLessonId === lesson.id
-                                  }
-                                  aria-label={t("admin.lecons.descendre")}
-                                  className="w-9 h-9 rounded-lg bg-[var(--surface-well)] border border-[var(--border-subtle)] flex items-center justify-center text-slate-700 dark:text-ice-white/65 hover:text-ice-white disabled:opacity-25 disabled:cursor-not-allowed cursor-pointer transition-colors"
-                                >
-                                  <ChevronDown className="w-4 h-4" aria-hidden="true" />
-                                </button>
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] transition-colors">
+                              <div className="flex items-center gap-3 flex-1 min-w-0">
+                                <div className="flex items-center gap-1 shrink-0">
+                                  <button
+                                    type="button"
+                                    onClick={() => moveLessonInModule(lesson.id, "up")}
+                                    disabled={lessonIdx === 0 || movingLessonId === lesson.id}
+                                    aria-label={t("admin.lecons.monter")}
+                                    className="w-9 h-9 rounded-lg bg-[var(--surface-well)] border border-[var(--border-subtle)] flex items-center justify-center text-slate-700 dark:text-ice-white/65 hover:text-ice-white disabled:opacity-25 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                                  >
+                                    <ChevronUp className="w-4 h-4" aria-hidden="true" />
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => moveLessonInModule(lesson.id, "down")}
+                                    disabled={
+                                      lessonIdx === group.lessons.length - 1 ||
+                                      movingLessonId === lesson.id
+                                    }
+                                    aria-label={t("admin.lecons.descendre")}
+                                    className="w-9 h-9 rounded-lg bg-[var(--surface-well)] border border-[var(--border-subtle)] flex items-center justify-center text-slate-700 dark:text-ice-white/65 hover:text-ice-white disabled:opacity-25 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                                  >
+                                    <ChevronDown className="w-4 h-4" aria-hidden="true" />
+                                  </button>
+                                </div>
+
+                                <div className="flex-1 min-w-0">
+                                  <div className="flex items-center gap-2 min-w-0">
+                                    <span className="font-mono text-xs text-brand-light shrink-0 tabular-nums">
+                                      {String(lessonIdx + 1).padStart(2, "0")}
+                                    </span>
+                                    <span className="font-sans font-medium text-ice-white text-sm truncate">
+                                      {lesson.title}
+                                    </span>
+                                  </div>
+                                  <div className="font-mono text-xs text-slate-600 dark:text-ice-white/55 mt-0.5 flex items-center gap-2 flex-wrap tabular-nums">
+                                    <span>{lesson.durationMinutes} min</span>
+                                    {playback.provider && (
+                                      <>
+                                        <span aria-hidden="true">·</span>
+                                        <span className="inline-flex items-center gap-1 text-slate-800 dark:text-ice-white/75">
+                                          <Video className="w-3 h-3" aria-hidden="true" />
+                                          {playback.provider === "tiktok" ? "TikTok" : "YouTube"}
+                                        </span>
+                                      </>
+                                    )}
+                                  </div>
+                                </div>
                               </div>
 
-                              <div className="flex-1 min-w-0">
-                                <div className="flex items-center gap-2 min-w-0">
-                                  <span className="font-mono text-xs text-brand-light shrink-0 tabular-nums">
-                                    {String(lessonIdx + 1).padStart(2, "0")}
-                                  </span>
-                                  <span className="font-sans font-medium text-ice-white text-sm truncate">
-                                    {lesson.title}
-                                  </span>
-                                </div>
-                                <div className="font-mono text-xs text-slate-600 dark:text-ice-white/55 mt-0.5 flex items-center gap-2 flex-wrap tabular-nums">
-                                  <span>{lesson.durationMinutes} min</span>
-                                  {playback.provider && (
-                                    <>
-                                      <span aria-hidden="true">·</span>
-                                      <span className="inline-flex items-center gap-1 text-slate-800 dark:text-ice-white/75">
-                                        <Video className="w-3 h-3" aria-hidden="true" />
-                                        {playback.provider === "tiktok" ? "TikTok" : "YouTube"}
-                                      </span>
-                                    </>
-                                  )}
-                                </div>
-                              </div>
-
-                              <div className="flex items-center gap-2 shrink-0">
+                              <div className="flex items-center justify-end gap-2 shrink-0 pt-1 sm:pt-0 border-t sm:border-t-0 border-[var(--border-faint)]">
                                 <button
                                   type="button"
                                   onClick={() => {
@@ -856,7 +858,7 @@ export function CourseCurriculumBuilder({
                                     setGlobalFormMode(null);
                                   }}
                                   aria-label={`${t("admin.lecon.modifier")} ${lesson.title}`}
-                                  className="min-h-[38px] px-3 py-1.5 rounded-lg bg-[var(--surface-well)] border border-[var(--border-subtle)] text-slate-800 dark:text-ice-white/80 hover:text-ice-white hover:border-brand/40 font-sans font-medium text-xs cursor-pointer transition-colors"
+                                  className="min-h-[40px] px-3.5 py-1.5 rounded-lg bg-[var(--surface-well)] border border-[var(--border-subtle)] text-slate-800 dark:text-ice-white/80 hover:text-ice-white hover:border-brand/40 font-sans font-medium text-xs cursor-pointer transition-colors"
                                 >
                                   {t("admin.modifier")}
                                 </button>
@@ -865,7 +867,7 @@ export function CourseCurriculumBuilder({
                                   onClick={() => archiveLesson(lesson.id)}
                                   disabled={archivingLessonId === lesson.id}
                                   aria-label={`${t("admin.lecon.archiver")} ${lesson.title}`}
-                                  className="min-h-[38px] px-3 py-1.5 rounded-lg bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 text-red-700 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-500/20 font-sans text-xs disabled:opacity-50 cursor-pointer transition-colors"
+                                  className="min-h-[40px] px-3.5 py-1.5 rounded-lg bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 text-red-700 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-500/20 font-sans text-xs disabled:opacity-50 cursor-pointer transition-colors"
                                 >
                                   {archivingLessonId === lesson.id ? "…" : t("admin.archiver")}
                                 </button>

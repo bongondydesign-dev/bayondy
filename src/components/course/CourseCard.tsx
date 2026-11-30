@@ -69,13 +69,13 @@ export function CourseCard({ course, layout = "grid" }: CourseCardProps) {
       </Link>
 
       <div
-        className={`flex-1 min-w-0 p-5 sm:p-6 flex flex-col justify-between gap-5 ${
+        className={`flex-1 min-w-0 p-4 sm:p-6 flex flex-col justify-between gap-4 sm:gap-5 ${
           isList ? "lg:flex-row lg:items-center lg:gap-8" : ""
         }`}
       >
         <div className="min-w-0 flex-1 space-y-2.5">
           {kickerParts.length > 0 && (
-            <p className="font-mono text-[11px] uppercase tracking-wider text-slate-600 dark:text-ice-white/60 flex flex-wrap items-center gap-x-2 gap-y-1 font-medium">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-slate-700 dark:text-ice-white/65 flex flex-wrap items-center gap-x-2 gap-y-1 font-medium">
               {kickerParts.map((part, idx) => (
                 <React.Fragment key={`${part}-${idx}`}>
                   {idx > 0 && <span aria-hidden="true">·</span>}
@@ -107,7 +107,7 @@ export function CourseCard({ course, layout = "grid" }: CourseCardProps) {
           )}
 
           {(modulesCount > 0 || hasLessonsCount || durationText) && (
-            <div className="pt-1 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 font-mono text-xs text-slate-600 dark:text-ice-white/65 tabular-nums">
+            <div className="pt-1 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 font-mono text-xs text-slate-700 dark:text-ice-white/65 tabular-nums">
               {modulesCount > 0 && (
                 <span className="inline-flex items-center gap-1.5">
                   <BookOpen className="w-3.5 h-3.5 text-brand-light shrink-0" aria-hidden="true" />
@@ -156,7 +156,7 @@ export function CourseCard({ course, layout = "grid" }: CourseCardProps) {
 
           <Link
             href={courseHref}
-            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-gradient-to-b from-[#FF5E24] to-brand hover:brightness-105 text-[var(--brand-fg)] text-xs sm:text-sm font-semibold transition-all duration-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_6px_18px_-4px_var(--brand-glow)] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF5E24] dark:to-brand hover:brightness-105 text-white text-xs sm:text-sm font-semibold transition-all duration-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_6px_18px_-4px_var(--brand-glow)] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
             aria-label={`${t("catalogue.gadeFormasyon")} — ${course.title}`}
           >
             <span>{t("catalogue.gadeFormasyon")}</span>

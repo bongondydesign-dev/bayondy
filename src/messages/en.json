@@ -30,7 +30,17 @@
     "payerMonCash": "Pay with MonCash",
     "redirection": "Redirecting to MonCash...",
     "erreurCreation": "Unable to initialize MonCash payment. Please try again.",
-    "reussi": "Payment successful"
+    "reussi": "Payment successful",
+    "titreSection": "Secure MonCash Checkout",
+    "methodeLocaleBadge": "MonCash · Haiti",
+    "montantLabel": "Total due",
+    "uniquePaiement": "One-time payment · No subscription",
+    "redirectionDetail": "Official redirect to MonCash portal to confirm securely with your PIN.",
+    "garantieAcces": "Access unlocked automatically on confirmation",
+    "garantieMobile": "Works seamlessly with your MonCash mobile wallet",
+    "garantieSecurite": "PIN entered exclusively on official MonCash",
+    "inviteConnexionTitre": "Sign in to complete checkout",
+    "inviteConnexionDesc": "Your account keeps lifetime access to the course secured after MonCash payment."
   },
   "lecon": {
     "terminee": "Lesson completed"
@@ -365,7 +375,20 @@
     "langueDuCours": "Course language",
     "atoutLangue": "100% in",
     "atoutMobile": "Access on any mobile phone",
-    "atoutRythme": "Follow the lessons at your own pace"
+    "atoutRythme": "Follow the lessons at your own pace",
+    "promesse1Titre": "100% in Haitian Creole",
+    "promesse1Desc": "Every concept is clearly explained step by step in your native language.",
+    "promesse2Titre": "Mobile-first player",
+    "promesse2Desc": "Lightweight video streaming with automatic progress sync on any smartphone.",
+    "promesse3Titre": "Local MonCash checkout",
+    "promesse3Desc": "Pay locally in HTG and unlock full course access automatically.",
+    "apercuTitre": "Included with every course",
+    "apercuPoint1": "HD videos organized into modules",
+    "apercuPoint2": "Automatic lesson progress tracking",
+    "apercuPoint3": "Instant access after MonCash checkout",
+    "specsBadge": "Course overview",
+    "dureeLabel": "Total duration",
+    "structureLabel": "Curriculum"
   },
   "erreur404": {
     "badge": "404 Error",

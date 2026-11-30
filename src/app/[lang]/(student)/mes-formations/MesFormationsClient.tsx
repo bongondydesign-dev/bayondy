@@ -356,7 +356,7 @@ export function MesFormationsClient() {
           {/* Bento KPI Row: Coral Anchor Card + 3 Crisp Metric Cards */}
           <section className="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
             {/* Hero KPI Tile: Global Progress */}
-            <div className="md:col-span-5 rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4 text-white bg-gradient-to-br from-[#FF6A36] via-[#F04E18] to-[#D63E0C] shadow-[0_12px_28px_-10px_rgba(240,78,24,0.45)]">
+            <div className="md:col-span-5 rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4 text-white bg-gradient-to-br from-[#D93805] via-[#B52800] to-[#941F00] dark:from-[#FF6A36] dark:via-[#F04E18] dark:to-[#D63E0C] shadow-[0_12px_28px_-10px_rgba(201,48,4,0.45)]">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/85 block">
@@ -400,7 +400,7 @@ export function MesFormationsClient() {
                   <span className="font-display font-bold text-3xl text-ice-white tabular-nums block leading-none">
                     {stats.totalCourses}
                   </span>
-                  <span className="mt-2 font-mono text-xs text-slate-500 dark:text-ice-white/55 tabular-nums block">
+                  <span className="mt-2 font-mono text-xs text-slate-700 dark:text-ice-white/55 tabular-nums block">
                     {stats.completedCoursesCount}{" "}
                     {t("mesFormations.filtreTerminees").toLowerCase()}
                   </span>
@@ -409,7 +409,7 @@ export function MesFormationsClient() {
 
               <div className="rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] p-5 flex flex-col justify-between gap-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-sans font-medium text-xs sm:text-sm text-slate-600 dark:text-ice-white/75">
+                  <span className="font-sans font-medium text-xs sm:text-sm text-slate-700 dark:text-ice-white/75">
                     {t("mesFormations.kpiLecons")}
                   </span>
                   <span className="w-9 h-9 rounded-full bg-[var(--surface-well)] border border-[var(--border-subtle)] text-slate-700 dark:text-ice-white/75 flex items-center justify-center shrink-0">
@@ -421,11 +421,11 @@ export function MesFormationsClient() {
                     <span className="font-display font-bold text-3xl text-ice-white tabular-nums leading-none">
                       {stats.totalCompletedLessons}
                     </span>
-                    <span className="font-mono text-sm text-slate-500 dark:text-ice-white/55 tabular-nums">
+                    <span className="font-mono text-sm text-slate-700 dark:text-ice-white/55 tabular-nums">
                       / {stats.totalCourseLessons}
                     </span>
                   </div>
-                  <span className="mt-2 font-mono text-xs text-slate-500 dark:text-ice-white/55 block truncate">
+                  <span className="mt-2 font-mono text-xs text-slate-700 dark:text-ice-white/55 block truncate">
                     {t("mesFormations.leconsCompletees")}
                   </span>
                 </div>
@@ -433,10 +433,10 @@ export function MesFormationsClient() {
 
               <div className="rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] p-5 flex flex-col justify-between gap-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-sans font-medium text-xs sm:text-sm text-slate-600 dark:text-ice-white/75">
+                  <span className="font-sans font-medium text-xs sm:text-sm text-slate-700 dark:text-ice-white/75">
                     {t("mesFormations.filtreTerminees")}
                   </span>
-                  <span className="w-9 h-9 rounded-full bg-[var(--surface-well)] border border-[var(--border-faint)] text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                  <span className="w-9 h-9 rounded-full bg-[var(--surface-well)] border border-[var(--border-faint)] text-emerald-700 dark:text-emerald-400 flex items-center justify-center shrink-0">
                     <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
                   </span>
                 </div>
@@ -444,7 +444,7 @@ export function MesFormationsClient() {
                   <span className="font-display font-bold text-3xl text-ice-white tabular-nums block leading-none">
                     {stats.completedCoursesCount}
                   </span>
-                  <span className="mt-2 font-mono text-xs text-slate-500 dark:text-ice-white/55 tabular-nums block">
+                  <span className="mt-2 font-mono text-xs text-slate-700 dark:text-ice-white/55 tabular-nums block">
                     {stats.totalCourses - stats.completedCoursesCount}{" "}
                     {t("mesFormations.filtreEnCours").toLowerCase()}
                   </span>
@@ -527,7 +527,7 @@ export function MesFormationsClient() {
 
                     <div className="relative w-full sm:w-64">
                       <Search
-                        className="w-4 h-4 text-slate-500 dark:text-ice-white/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                        className="w-4 h-4 text-slate-600 dark:text-ice-white/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                         aria-hidden="true"
                       />
                       <input
@@ -536,7 +536,7 @@ export function MesFormationsClient() {
                         onChange={(e) => setSearchQuery(e.target.value)}
                         placeholder={t("mesFormations.rechercher")}
                         aria-label={t("mesFormations.rechercher")}
-                        className="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-full bg-white dark:bg-deep-navy border border-[var(--border-strong)] dark:border-[var(--border-subtle)] shadow-2xs dark:shadow-none text-ice-white placeholder:text-slate-500 dark:placeholder:text-ice-white/45 font-sans text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-light"
+                        className="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-full bg-white dark:bg-deep-navy border border-[var(--border-strong)] dark:border-[var(--border-subtle)] shadow-2xs dark:shadow-none text-ice-white placeholder:text-slate-600 dark:placeholder:text-ice-white/45 font-sans text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-light"
                       />
                     </div>
                   </div>
@@ -810,7 +810,7 @@ export function MesFormationsClient() {
                     <span className="truncate">{t("mesFormations.navProfil")}</span>
                   </span>
                   <ArrowRight
-                    className="w-4 h-4 text-slate-500 dark:text-ice-white/45 shrink-0"
+                    className="w-4 h-4 text-slate-700 dark:text-ice-white/45 shrink-0"
                     aria-hidden="true"
                   />
                 </Link>
@@ -828,7 +828,7 @@ export function MesFormationsClient() {
                     </span>
                   </span>
                   <ArrowRight
-                    className="w-4 h-4 text-slate-500 dark:text-ice-white/45 shrink-0"
+                    className="w-4 h-4 text-slate-700 dark:text-ice-white/45 shrink-0"
                     aria-hidden="true"
                   />
                 </Link>

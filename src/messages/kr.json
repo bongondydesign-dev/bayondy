@@ -30,7 +30,17 @@
     "payerMonCash": "Peye ak MonCash",
     "redirection": "Redireksyon nan MonCash...",
     "erreurCreation": "Nou pa t kapab lanse peman MonCash la. Tanpri reye.",
-    "reussi": "Peman an pase"
+    "reussi": "Peman an pase",
+    "titreSection": "Peman sekirize ak MonCash",
+    "methodeLocaleBadge": "MonCash · Ayiti",
+    "montantLabel": "Total pou peye",
+    "uniquePaiement": "Yon sèl peman · Pa gen abònman",
+    "redirectionDetail": "W ap ale sou paj ofisyèl MonCash la pou w konfime ak kòd PIN ou.",
+    "garantieAcces": "Aksè a debloke otomatikman kou peman an pase",
+    "garantieMobile": "Mache dirèkteman ak telefòn MonCash ou",
+    "garantieSecurite": "Kòd PIN ou antre sèlman sou MonCash",
+    "inviteConnexionTitre": "Konekte pou w finalize",
+    "inviteConnexionDesc": "Kont ou an pwoteje aksè fòmasyon an pou tout tan apre w fin peye ak MonCash."
   },
   "lecon": {
     "terminee": "Leson fini"
@@ -365,7 +375,20 @@
     "langueDuCours": "Lang kou a",
     "atoutLangue": "100% an",
     "atoutMobile": "Aksè sou nenpòt telefòn",
-    "atoutRythme": "Swiv leson yo nan ritm pa w"
+    "atoutRythme": "Swiv leson yo nan ritm pa w",
+    "promesse1Titre": "100% an kreyòl ayisyen",
+    "promesse1Desc": "Chak konsèp eksplike klèman nan lang ou, etap pa etap, san baryè.",
+    "promesse2Titre": "Optimize pou telefòn",
+    "promesse2Desc": "Lektè rapid ak pwogrè ki anrejistre otomatikman pou w aprann tout kote.",
+    "promesse3Titre": "Peman lokal MonCash",
+    "promesse3Desc": "Peye an goud (HTG) epi jwenn aksè w imedyatman kou konfimasyon an fèt.",
+    "apercuTitre": "Sa chak fòmasyon genyen ladan l",
+    "apercuPoint1": "Videyo HD ki òganize pa modil",
+    "apercuPoint2": "Swivi pwogrè otomatik",
+    "apercuPoint3": "Aksè tousuit apre peman MonCash",
+    "specsBadge": "Detay fòmasyon an",
+    "dureeLabel": "Dire total",
+    "structureLabel": "Pwogram"
   },
   "erreur404": {
     "badge": "Erè 404",

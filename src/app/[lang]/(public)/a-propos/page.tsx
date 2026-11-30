@@ -187,15 +187,15 @@ export default async function AProposPage({ params }: PageProps) {
                     <span className="block">{t("apropos.titreNom", lang)}</span>
                     <span className="block">
                       {t("apropos.titreRolePrefix", lang)}
-                      <span className="font-serif italic font-normal bg-gradient-to-r from-[#EB4A15] to-[#B83207] dark:from-[#FF8C61] dark:to-[#FF5B22] bg-clip-text text-transparent pr-1.5">
+                      <span className="font-serif italic font-normal bg-gradient-to-r from-[#C93004] to-[#8F1E00] dark:from-[#FF8C61] dark:to-[#FF5B22] bg-clip-text text-transparent pr-1.5">
                         {t("apropos.titreRoleAccent", lang)}
                       </span>
                     </span>
                   </h1>
 
-                  <div className="animate-hero-2 space-y-3 max-w-2xl font-sans text-base sm:text-lg text-slate-600 dark:text-ice-white/75 leading-relaxed">
+                  <div className="animate-hero-2 space-y-3 max-w-2xl font-sans text-base sm:text-lg text-slate-700 dark:text-ice-white/75 leading-relaxed">
                     <p>{t("apropos.bio", lang)}</p>
-                    <p className="text-sm sm:text-base text-slate-600 dark:text-ice-white/65">
+                    <p className="text-sm sm:text-base text-slate-700 dark:text-ice-white/65">
                       {t("apropos.bioSecondaire", lang)}
                     </p>
                   </div>
@@ -205,7 +205,7 @@ export default async function AProposPage({ params }: PageProps) {
                 <div className="animate-hero-3 flex flex-wrap items-center gap-3.5 pt-2">
                   <Link
                     href={localizePath("/formations", lang)}
-                    className="group inline-flex items-center justify-center gap-2.5 min-h-[44px] px-6 py-2.5 rounded-full bg-gradient-to-b from-[#FF652E] to-[var(--home-orange)] hover:brightness-105 text-[var(--home-orange-fg)] font-sans font-semibold text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_8px_22px_-6px_var(--home-orange-glow)] hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)]"
+                    className="group inline-flex items-center justify-center gap-2.5 min-h-[44px] px-6 py-2.5 rounded-full bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF652E] dark:to-[var(--home-orange)] hover:brightness-105 text-[var(--home-orange-fg)] font-sans font-semibold text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_8px_22px_-6px_var(--home-orange-glow)] hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)]"
                   >
                     <span>{t("apropos.ctaFormations", lang)}</span>
                     <ArrowRight
@@ -472,7 +472,7 @@ export default async function AProposPage({ params }: PageProps) {
         </section>
 
         {/* 4. Profils en ligne */}
-        <section className="w-full py-20 sm:py-24 bg-[var(--surface-band)] relative transition-colors duration-200">
+        <section className="w-full pt-16 pb-24 sm:py-24 bg-[var(--surface-band)] relative transition-colors duration-200">
           <div
             className="section-hairline absolute top-0 inset-x-0 h-px"
             aria-hidden="true"
@@ -608,19 +608,19 @@ export default async function AProposPage({ params }: PageProps) {
                         <span>{t("apropos.profilWhatsappNum", lang)}</span>
                       </span>
                       <ArrowUpRight
-                        className="w-4 h-4 text-slate-600 dark:text-ice-white/50 group-hover:text-emerald-600 dark:group-hover:text-emerald-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                        className="w-4 h-4 text-slate-700 dark:text-ice-white/50 group-hover:text-emerald-700 dark:group-hover:text-emerald-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
                         aria-hidden="true"
                       />
                     </div>
                     <h3 className="font-display font-semibold text-lg text-ice-white mb-1.5">
                       {t("apropos.profilWhatsappTitre", lang)}
                     </h3>
-                    <p className="text-sm text-slate-600 dark:text-ice-white/70 font-sans leading-relaxed">
+                    <p className="text-sm text-slate-700 dark:text-ice-white/70 font-sans leading-relaxed">
                       {t("apropos.profilWhatsappDesc", lang)}
                     </p>
                   </div>
 
-                  <span className="font-mono text-xs font-medium text-emerald-600 dark:text-emerald-400 inline-flex items-center gap-1.5">
+                  <span className="font-mono text-xs font-medium text-emerald-700 dark:text-emerald-400 inline-flex items-center gap-1.5">
                     <span>{t("apropos.profilWhatsappAction", lang)}</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </span>

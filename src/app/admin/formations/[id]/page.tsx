@@ -65,7 +65,7 @@ function FieldGroup({
 }
 
 function inputClass() {
-  return "w-full px-4 py-3 rounded-xl bg-white dark:bg-[var(--surface-well)] shadow-2xs dark:shadow-none border border-[var(--border-strong)] text-ice-white placeholder:text-slate-500 dark:placeholder:text-ice-white/40 text-base sm:text-sm font-sans focus:outline-none focus:ring-2 focus:ring-brand-light focus:border-transparent transition-colors min-h-[48px]";
+  return "w-full px-4 py-3 rounded-xl bg-white dark:bg-[var(--surface-well)] shadow-2xs dark:shadow-none border border-[var(--border-strong)] text-ice-white placeholder:text-slate-600 dark:placeholder:text-ice-white/40 text-base sm:text-sm font-sans focus:outline-none focus:ring-2 focus:ring-brand-light focus:border-transparent transition-colors min-h-[48px]";
 }
 
 function SectionPanel({
@@ -373,7 +373,7 @@ function AdminFormationDetailContent() {
                     ? t("admin.statut.publie")
                     : t("admin.statut.brouillon")}
                 </span>
-                <span aria-hidden="true" className="text-slate-400 dark:text-ice-white/30">
+                <span aria-hidden="true" className="text-slate-600 dark:text-ice-white/30">
                   ·
                 </span>
                 <span className="text-slate-600 dark:text-ice-white/55">/{course.slug}</span>
@@ -441,7 +441,7 @@ function AdminFormationDetailContent() {
       {/* Onglets de travail pour une formation existante */}
       {!isNew && (
         <div
-          className="inline-flex items-center p-1 rounded-full bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] shadow-2xs dark:shadow-none"
+          className="inline-flex flex-wrap items-center gap-1 p-1 rounded-2xl sm:rounded-full bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] shadow-2xs dark:shadow-none"
           role="tablist"
           aria-label={course?.title || t("admin.formations.titre")}
         >

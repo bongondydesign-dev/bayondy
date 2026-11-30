@@ -15,12 +15,12 @@ export function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) 
   ];
 
   return (
-    <section className="w-full py-24 sm:py-32 bg-transparent relative transition-colors duration-200">
+    <section className="w-full py-16 sm:py-28 bg-transparent relative transition-colors duration-200">
       <div className="section-hairline absolute top-0 inset-x-0 h-px" aria-hidden="true" />
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <Reveal>
-          <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--home-orange-light)] mb-4">
+          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[var(--home-orange-light)] mb-3 sm:mb-4">
               {t("une.badge", lang)}
             </p>
             <h2 className="font-display font-bold text-3xl sm:text-5xl text-ice-white tracking-tight leading-[1.08] text-balance">
@@ -29,18 +29,18 @@ export function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) 
           </div>
 
           {/* Carte divisée 2 colonnes */}
-          <div className="group rounded-2xl surface-glass border border-[var(--border-subtle)] hover:border-[var(--home-orange)]/40 transition-all duration-300 p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch relative overflow-hidden">
+          <div className="group rounded-2xl surface-glass border border-[var(--border-subtle)] hover:border-[var(--home-orange)]/40 transition-all duration-300 p-5 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-8 items-stretch relative overflow-hidden">
             {/* Colonne gauche : texte, bénéfices et CTA */}
             <div className="lg:col-span-6 flex flex-col justify-between gap-6">
               <div>
                 <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--home-orange-light)] mb-3">
-                  <BookOpen className="w-3.5 h-3.5 text-[var(--home-orange-vivid)]" aria-hidden="true" />
+                  <BookOpen className="w-3.5 h-3.5 text-[var(--home-orange-light)] dark:text-[var(--home-orange-vivid)]" aria-hidden="true" />
                   <span>{t("catalogue.coursEnLangue.ht", lang)}</span>
                 </span>
                 <h3 className="font-display font-semibold text-2xl sm:text-3xl text-ice-white leading-snug mb-3 text-balance">
                   {t("hero.apercu.titre", lang)}
                 </h3>
-                <p className="text-sm sm:text-base text-slate-700 dark:text-ice-white/70 leading-relaxed font-sans">
+                <p className="text-sm sm:text-base text-slate-800 dark:text-ice-white/75 leading-relaxed font-sans">
                   {t("une.description", lang)}
                 </p>
               </div>
@@ -53,7 +53,7 @@ export function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) 
                       className="flex items-center gap-2.5 text-sm text-slate-800 dark:text-ice-white/85 font-sans font-medium"
                     >
                       <Check
-                        className="w-4 h-4 text-[var(--home-orange-vivid)] shrink-0"
+                        className="w-4 h-4 text-[var(--home-orange-light)] dark:text-[var(--home-orange-vivid)] shrink-0"
                         strokeWidth={2.5}
                         aria-hidden="true"
                       />

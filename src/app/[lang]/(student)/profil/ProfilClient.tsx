@@ -344,7 +344,7 @@ export function ProfilClient() {
                   </dd>
                 </div>
                 <Calendar
-                  className="w-5 h-5 text-slate-500 dark:text-ice-white/45 shrink-0"
+                  className="w-5 h-5 text-slate-600 dark:text-ice-white/45 shrink-0"
                   aria-hidden="true"
                 />
               </div>
@@ -359,7 +359,7 @@ export function ProfilClient() {
                   </dd>
                 </div>
                 <Clock
-                  className="w-5 h-5 text-slate-500 dark:text-ice-white/45 shrink-0"
+                  className="w-5 h-5 text-slate-600 dark:text-ice-white/45 shrink-0"
                   aria-hidden="true"
                 />
               </div>
@@ -502,7 +502,7 @@ export function ProfilClient() {
                         if (nameFeedback) setNameFeedback(null);
                       }}
                       placeholder={t("auth.nomPlaceholder")}
-                      className="w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-white dark:bg-[var(--surface-well)] border border-[var(--border-strong)] shadow-2xs dark:shadow-none text-ice-white placeholder:text-slate-500 dark:placeholder:text-ice-white/40 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-light"
+                      className="w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-white dark:bg-[var(--surface-well)] border border-[var(--border-strong)] shadow-2xs dark:shadow-none text-ice-white placeholder:text-slate-600 dark:placeholder:text-ice-white/40 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-light"
                     />
                   </div>
 
@@ -536,7 +536,7 @@ export function ProfilClient() {
                           {emailCopied ? (
                             <>
                               <Check
-                                className="w-3.5 h-3.5 text-emerald-500 shrink-0"
+                                className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 shrink-0"
                                 aria-hidden="true"
                               />
                               <span>{t("profil.emailCopie")}</span>
@@ -708,7 +708,7 @@ export function ProfilClient() {
                       <span className="truncate">{t("profil.mesFormations")}</span>
                     </span>
                     <ArrowRight
-                      className="w-4 h-4 text-slate-500 dark:text-ice-white/45 shrink-0"
+                      className="w-4 h-4 text-slate-700 dark:text-ice-white/45 shrink-0"
                       aria-hidden="true"
                     />
                   </Link>

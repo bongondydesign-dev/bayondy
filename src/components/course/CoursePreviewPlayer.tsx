@@ -31,13 +31,13 @@ export function CoursePreviewPlayer({
         showBrandCaption
       />
 
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-xl surface-glass border border-[var(--border-subtle)]">
-        <span className="font-sans text-xs sm:text-sm text-slate-700 dark:text-ice-white/75 truncate">
+      <div className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl surface-glass border border-[var(--border-subtle)]">
+        <span className="font-sans text-xs sm:text-sm font-medium text-slate-800 dark:text-ice-white/80 truncate min-w-0">
           {courseTitle}
         </span>
         <a
           href="#programme"
-          className="min-h-[38px] px-3.5 py-1.5 rounded-lg bg-white dark:bg-[var(--surface-well)] hover:bg-[var(--surface-well)] dark:hover:bg-[var(--surface-subtle)] border border-[var(--border-subtle)] text-xs font-sans font-medium text-brand-light inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
+          className="min-h-[44px] px-3.5 py-2 rounded-lg bg-white dark:bg-[var(--surface-well)] hover:bg-[var(--surface-well)] dark:hover:bg-[var(--surface-subtle)] border border-[var(--border-subtle)] text-xs font-sans font-semibold text-brand-light inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
         >
           <span>{t("catalogue.programme")}</span>
           <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />

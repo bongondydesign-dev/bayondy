@@ -9,7 +9,7 @@ import { FeaturesBentoGrid } from "@/components/home/FeaturesBentoGrid";
 
 export function Features({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
   return (
-    <section className="w-full py-24 sm:py-32 bg-transparent relative transition-colors duration-200">
+    <section className="w-full py-16 sm:py-28 bg-transparent relative transition-colors duration-200">
       <div
         className="section-hairline absolute top-0 inset-x-0 h-px"
         aria-hidden="true"
@@ -18,9 +18,9 @@ export function Features({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <Reveal>
           {/* En-tête asymétrique */}
-          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12 sm:mb-16">
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 sm:gap-6 mb-10 sm:mb-16">
             <div className="max-w-2xl">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[var(--home-orange-light)] mb-4">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[var(--home-orange-light)] mb-3 sm:mb-4">
                 {t("bento.badge", lang)}
               </p>
               <h2 className="font-display font-bold text-3xl sm:text-5xl text-ice-white tracking-tight leading-[1.08] text-balance">
@@ -29,7 +29,7 @@ export function Features({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
             </div>
 
             <div className="max-w-md space-y-3">
-              <p className="text-sm sm:text-base text-slate-700 dark:text-ice-white/70 font-sans leading-relaxed text-balance">
+              <p className="text-sm sm:text-base text-slate-800 dark:text-ice-white/75 font-sans leading-relaxed text-balance">
                 {t("bento.sousTitreSection", lang)}
               </p>
               <Link

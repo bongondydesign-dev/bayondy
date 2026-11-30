@@ -50,7 +50,7 @@ export function PriceTag({
       )}
       {formattedUSD && (
         <span
-          className={`font-mono text-slate-600 dark:text-zinc-400 ${
+          className={`font-mono text-slate-700 dark:text-zinc-400 ${
             size === "lg" ? "text-xs sm:text-sm" : "text-xs"
           }`}
         >

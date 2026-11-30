@@ -183,7 +183,7 @@ export function LanguageSwitcher({
         <Globe className="w-3.5 h-3.5 text-brand-light shrink-0" strokeWidth={2} aria-hidden="true" />
         <span>{activeCode}</span>
         <ChevronDown
-          className={`w-3.5 h-3.5 text-slate-500 dark:text-ice-white/60 transition-transform duration-150 ${
+          className={`w-3.5 h-3.5 text-slate-700 dark:text-ice-white/60 transition-transform duration-150 ${
             open ? "rotate-180" : ""
           }`}
           aria-hidden="true"

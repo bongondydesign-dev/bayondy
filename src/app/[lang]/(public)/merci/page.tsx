@@ -45,7 +45,7 @@ export default function MerciPage() {
     <div className="min-h-screen flex flex-col bg-transparent text-ice-white selection:bg-brand/30 selection:text-brand-light overflow-x-clip">
       <Navbar />
 
-      <main className="flex-1 flex items-center justify-center px-4 sm:px-6 py-16 sm:py-24">
+      <main className="flex-1 flex items-center justify-center px-4 sm:px-6 pt-10 pb-24 sm:py-24">
         <Suspense fallback={<MerciSkeleton />}>
           <MerciStatus />
         </Suspense>

@@ -33,7 +33,7 @@ function AccessDenied() {
           className="inline-flex items-center gap-2.5 font-display font-bold text-lg tracking-tight text-ice-white hover:text-brand-light transition-colors rounded-lg py-1"
         >
           <span
-            className="w-7 h-7 rounded-lg bg-gradient-to-b from-[#FF652E] to-brand text-[var(--brand-fg)] inline-flex items-center justify-center font-display font-bold text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]"
+            className="w-7 h-7 rounded-lg bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF652E] dark:to-brand text-[var(--brand-fg)] inline-flex items-center justify-center font-display font-bold text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]"
             aria-hidden="true"
           >
             B
@@ -63,7 +63,7 @@ function AccessDenied() {
           </div>
           <Link
             href={localize("/")}
-            className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 rounded-full bg-gradient-to-b from-[#FF652E] to-brand text-[var(--brand-fg)] hover:brightness-105 font-sans font-semibold text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_8px_22px_-6px_var(--brand-glow)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+            className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 rounded-full bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF652E] dark:to-brand text-[var(--brand-fg)] hover:brightness-105 font-sans font-semibold text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_8px_22px_-6px_var(--brand-glow)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
           >
             {t("erreur404.retourAccueil")}
           </Link>
@@ -231,7 +231,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           className="inline-flex items-center gap-2 font-display font-bold text-base tracking-tight text-ice-white hover:text-brand-light transition-colors rounded-lg py-1 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
         >
           <span
-            className="w-7 h-7 rounded-lg bg-gradient-to-b from-[#FF652E] to-brand text-[var(--brand-fg)] inline-flex items-center justify-center font-display font-bold text-sm shadow-sm shadow-[var(--brand-glow)] shrink-0"
+            className="w-7 h-7 rounded-lg bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF652E] dark:to-brand text-[var(--brand-fg)] inline-flex items-center justify-center font-display font-bold text-sm shadow-sm shadow-[var(--brand-glow)] shrink-0"
             aria-hidden="true"
           >
             B

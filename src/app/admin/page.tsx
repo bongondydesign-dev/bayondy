@@ -310,7 +310,7 @@ export default function AdminDashboard() {
             {/* Hero KPI Tile (Coral-Orange Gradient Anchor) */}
             <Link
               href="/admin/eleves"
-              className="group rounded-2xl p-5 flex flex-col justify-between gap-4 text-white bg-gradient-to-br from-[#FF6A36] via-[#F04E18] to-[#D63E0C] shadow-[0_12px_28px_-10px_rgba(240,78,24,0.45)] hover:-translate-y-0.5 transition-transform duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+              className="group rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 text-white bg-gradient-to-br from-[#D93805] via-[#B52800] to-[#941F00] dark:from-[#FF6A36] dark:via-[#F04E18] dark:to-[#D63E0C] shadow-[0_12px_28px_-10px_rgba(217,56,5,0.45)] hover:-translate-y-0.5 transition-transform duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
             >
               <div className="flex items-start justify-between gap-2">
                 <span className="font-sans font-medium text-xs sm:text-sm text-white/90 leading-snug">
@@ -380,13 +380,13 @@ export default function AdminDashboard() {
             {/* Tile 4: Confirmed Payments */}
             <Link
               href="/admin/paiements"
-              className="group rounded-2xl surface-glass border border-[var(--border-subtle)] hover:border-brand/50 p-5 flex flex-col justify-between gap-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+              className="group rounded-2xl surface-glass border border-[var(--border-subtle)] hover:border-brand/50 p-4 sm:p-5 flex flex-col justify-between gap-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
             >
               <div className="flex items-start justify-between gap-2">
                 <span className="font-sans font-medium text-xs sm:text-sm text-slate-600 dark:text-ice-white/75 leading-snug">
                   {t("admin.tableau.pemanKonfime")}
                 </span>
-                <span className="w-9 h-9 rounded-full bg-white dark:bg-[var(--surface-well)] border border-[var(--border-strong)] dark:border-[var(--border-faint)] shadow-2xs dark:shadow-none text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                <span className="w-9 h-9 rounded-full bg-white dark:bg-[var(--surface-well)] border border-[var(--border-strong)] dark:border-[var(--border-faint)] shadow-2xs dark:shadow-none text-emerald-700 dark:text-emerald-400 flex items-center justify-center shrink-0">
                   <CreditCard className="w-4 h-4" aria-hidden="true" />
                 </span>
               </div>
@@ -462,7 +462,7 @@ export default function AdminDashboard() {
                       <div className="w-full max-w-[34px] h-28 flex flex-col justify-end gap-1 rounded-lg bg-[var(--surface-well)] border border-[var(--border-faint)] p-1 overflow-hidden">
                         {bucket.paidCount > 0 && (
                           <div
-                            className="w-full rounded-md bg-gradient-to-t from-[#E54813] to-[#FF7442] transition-all duration-300"
+                            className="w-full rounded-md bg-gradient-to-t from-[#D93805] to-[#FF6A36] dark:from-[#E54813] dark:to-[#FF7442] transition-all duration-300"
                             style={{ height: `${adjustedPaidPct}%` }}
                           />
                         )}
@@ -497,7 +497,7 @@ export default function AdminDashboard() {
             <div className="flex items-center gap-3 w-full sm:w-auto">
               <div className="relative flex-1 sm:w-56">
                 <Search
-                  className="w-3.5 h-3.5 text-slate-500 dark:text-ice-white/45 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                  className="w-3.5 h-3.5 text-slate-600 dark:text-ice-white/45 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                   aria-hidden="true"
                 />
                 <input
@@ -506,7 +506,7 @@ export default function AdminDashboard() {
                   onChange={(e) => setRecentSearch(e.target.value)}
                   placeholder={t("admin.paiements.rechercher")}
                   aria-label={t("admin.paiements.rechercher")}
-                  className="w-full min-h-[44px] pl-8 pr-3 py-1.5 rounded-full bg-white dark:bg-[var(--surface-well)] border border-[var(--border-strong)] dark:border-[var(--border-subtle)] shadow-2xs dark:shadow-none text-ice-white placeholder:text-slate-500 dark:placeholder:text-ice-white/45 font-sans text-base sm:text-xs focus:outline-none focus:ring-2 focus:ring-brand-light"
+                  className="w-full min-h-[44px] pl-8 pr-3 py-1.5 rounded-full bg-white dark:bg-[var(--surface-well)] border border-[var(--border-strong)] dark:border-[var(--border-subtle)] shadow-2xs dark:shadow-none text-ice-white placeholder:text-slate-600 dark:placeholder:text-ice-white/45 font-sans text-base sm:text-xs focus:outline-none focus:ring-2 focus:ring-brand-light"
                 />
               </div>
 
@@ -656,7 +656,7 @@ export default function AdminDashboard() {
                     {t("admin.tableau.actionNouvelleFormation")}
                   </span>
                 </span>
-                <ChevronRight className="w-4 h-4 text-slate-500 dark:text-ice-white/45 group-hover:text-brand-light shrink-0" aria-hidden="true" />
+                <ChevronRight className="w-4 h-4 text-slate-600 dark:text-ice-white/45 group-hover:text-brand-light shrink-0" aria-hidden="true" />
               </Link>
 
               <Link
@@ -671,7 +671,7 @@ export default function AdminDashboard() {
                     {t("admin.tableau.actionGererEleves")}
                   </span>
                 </span>
-                <ChevronRight className="w-4 h-4 text-slate-500 dark:text-ice-white/45 group-hover:text-brand-light shrink-0" aria-hidden="true" />
+                <ChevronRight className="w-4 h-4 text-slate-600 dark:text-ice-white/45 group-hover:text-brand-light shrink-0" aria-hidden="true" />
               </Link>
 
               <Link
@@ -686,7 +686,7 @@ export default function AdminDashboard() {
                     {t("admin.tableau.actionVoirPaiements")}
                   </span>
                 </span>
-                <ChevronRight className="w-4 h-4 text-slate-500 dark:text-ice-white/45 group-hover:text-brand-light shrink-0" aria-hidden="true" />
+                <ChevronRight className="w-4 h-4 text-slate-600 dark:text-ice-white/45 group-hover:text-brand-light shrink-0" aria-hidden="true" />
               </Link>
             </div>
           </section>

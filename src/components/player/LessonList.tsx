@@ -78,7 +78,7 @@ export function LessonList({
         {lessons.length > 4 && (
           <div className="relative">
             <Search
-              className="w-4 h-4 text-slate-400 dark:text-ice-white/40 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+              className="w-4 h-4 text-slate-600 dark:text-ice-white/40 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden="true"
             />
             <input
@@ -87,14 +87,14 @@ export function LessonList({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t("lecteur.rechercherLecon")}
               aria-label={t("lecteur.rechercherLecon")}
-              className="w-full min-h-[40px] pl-9 pr-8 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-[var(--surface-well)] text-slate-900 dark:text-ice-white placeholder:text-slate-400 dark:placeholder:text-ice-white/40 border border-[var(--border-strong)] dark:border-[var(--border-subtle)] focus:outline-none focus:ring-2 focus:ring-brand-light"
+              className="w-full min-h-[40px] pl-9 pr-8 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-[var(--surface-well)] text-slate-900 dark:text-ice-white placeholder:text-slate-600 dark:placeholder:text-ice-white/40 border border-[var(--border-strong)] dark:border-[var(--border-subtle)] focus:outline-none focus:ring-2 focus:ring-brand-light"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
                 aria-label={t("lecteur.commentaireAnnuler")}
-                className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-md text-slate-400 hover:text-ice-white cursor-pointer"
+                className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-md text-slate-600 hover:text-ice-white cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
@@ -104,7 +104,7 @@ export function LessonList({
       </div>
 
       {modules.length === 0 ? (
-        <p className="font-sans text-xs sm:text-sm text-slate-500 dark:text-ice-white/55 text-center py-6">
+        <p className="font-sans text-xs sm:text-sm text-slate-700 dark:text-ice-white/55 text-center py-6">
           {t("lecteur.aucuneLeconTrouvee")}
         </p>
       ) : (
@@ -117,14 +117,14 @@ export function LessonList({
                   <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-brand-light shrink-0">
                     {t("catalogue.moduleLabel")} {modIdx + 1}
                   </span>
-                  <span className="text-slate-500 dark:text-ice-white/30" aria-hidden="true">
+                  <span className="text-slate-600 dark:text-ice-white/30" aria-hidden="true">
                     ·
                   </span>
-                  <h4 className="font-sans font-medium text-xs sm:text-sm text-slate-700 dark:text-ice-white/80 truncate">
+                  <h4 className="font-sans font-medium text-xs sm:text-sm text-slate-800 dark:text-ice-white/80 truncate">
                     {mod.title}
                   </h4>
                 </div>
-                <span className="font-mono text-[11px] tabular-nums text-slate-500 dark:text-ice-white/50 shrink-0">
+                <span className="font-mono text-[11px] tabular-nums text-slate-700 dark:text-ice-white/50 shrink-0">
                   {mod.completedCount}/{mod.lessons.length}
                 </span>
               </div>

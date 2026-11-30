@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, BookOpen, Check, Clock, PlayCircle, ShieldCheck } from "lucide-react";
+import { ArrowLeft, BookOpen, Check, Clock, Globe, Layers, PlayCircle, ShieldCheck } from "lucide-react";
 import type { PublicCourse } from "@/types/firestore";
 import { useRequireAuth } from "@/lib/auth/useRequireAuth";
 import { StudentShell } from "@/components/student/StudentShell";
@@ -117,20 +117,20 @@ export function StudentCourseDetailClient({
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-            {/* Colonne principale : En-tête + Aperçu vidéo + Description + Programme */}
-            <div className="lg:col-span-8 min-w-0 space-y-6 sm:space-y-7">
+            {/* Bloc 1 (haut gauche) : En-tête + Couverture */}
+            <div className="lg:col-span-8 lg:col-start-1 min-w-0 space-y-6 sm:space-y-7">
               <div className="space-y-3 min-w-0">
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 font-mono text-xs uppercase tracking-wider text-slate-600 dark:text-ice-white/70 tabular-nums">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 font-mono text-xs uppercase tracking-wider text-slate-700 dark:text-ice-white/75 tabular-nums">
                   <span className="text-brand-light font-semibold">
                     {t(levelKey)}
                   </span>
-                  <span aria-hidden="true">·</span>
+                  <span className="text-slate-500 dark:text-ice-white/35" aria-hidden="true">·</span>
                   <span className="text-ice-white font-semibold normal-case tracking-normal">
                     {t(courseLanguageKey)}
                   </span>
                   {durationText && (
                     <>
-                      <span aria-hidden="true">·</span>
+                      <span className="text-slate-500 dark:text-ice-white/35" aria-hidden="true">·</span>
                       <span className="inline-flex items-center gap-1.5 normal-case tracking-normal">
                         <Clock
                           className="w-3.5 h-3.5 text-brand-light"
@@ -142,7 +142,7 @@ export function StudentCourseDetailClient({
                   )}
                   {Array.isArray(course.syllabus) && course.syllabus.length > 0 && (
                     <>
-                      <span aria-hidden="true">·</span>
+                      <span className="text-slate-500 dark:text-ice-white/35" aria-hidden="true">·</span>
                       <span className="inline-flex items-center gap-1.5 normal-case tracking-normal">
                         <BookOpen
                           className="w-3.5 h-3.5 text-brand-light"
@@ -159,7 +159,7 @@ export function StudentCourseDetailClient({
                   )}
                   {course.lessonsCount > 0 && (
                     <>
-                      <span aria-hidden="true">·</span>
+                      <span className="text-slate-500 dark:text-ice-white/35" aria-hidden="true">·</span>
                       <span className="inline-flex items-center gap-1.5 normal-case tracking-normal">
                         <PlayCircle
                           className="w-3.5 h-3.5 text-brand-light"
@@ -181,7 +181,7 @@ export function StudentCourseDetailClient({
                 </h1>
 
                 {course.shortDescription && (
-                  <p className="font-sans text-base sm:text-lg text-slate-700 dark:text-ice-white/75 leading-relaxed">
+                  <p className="font-sans text-base sm:text-lg text-slate-700 dark:text-ice-white/80 leading-relaxed">
                     {course.shortDescription}
                   </p>
                 )}
@@ -191,30 +191,17 @@ export function StudentCourseDetailClient({
                 courseTitle={course.title}
                 coverUrl={course.coverUrl}
               />
-
-              {course.description && (
-                <section className="p-5 sm:p-6 rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] space-y-4">
-                  <h2 className="font-display font-semibold text-xl text-ice-white">
-                    {t("catalogue.aPropos")}
-                  </h2>
-                  <CourseDescription description={course.description} />
-                </section>
-              )}
-
-              <section id="programme" className="scroll-mt-24">
-                <Syllabus syllabus={course.syllabus} lang={lang} />
-              </section>
             </div>
 
-            {/* Colonne achat directe MonCash dans l'espace client */}
-            <aside className="lg:col-span-4 min-w-0 lg:sticky lg:top-24">
-              <div className="rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] p-5 sm:p-6 space-y-6">
-                <div className="space-y-3 pb-5 border-b border-[var(--border-subtle)]">
+            {/* Bloc 2 (sur mobile juste sous la couverture, sur desktop sidebar sticky droite) */}
+            <aside className="lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:row-span-3 min-w-0 lg:sticky lg:top-24">
+              <div className="rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] p-5 sm:p-6 space-y-5 sm:space-y-6">
+                <div className="space-y-2.5 pb-4 sm:pb-5 border-b border-[var(--border-subtle)]">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] font-medium text-slate-600 dark:text-zinc-400 uppercase tracking-[0.14em]">
+                    <span className="font-mono text-[11px] font-semibold text-slate-700 dark:text-zinc-300 uppercase tracking-[0.14em]">
                       {t("catalogue.prixLabel")}
                     </span>
-                    <span className="font-sans text-xs font-medium text-emerald-700 dark:text-emerald-400">
+                    <span className="font-sans text-xs font-semibold text-emerald-700 dark:text-emerald-400">
                       {t("fonctionnalites.acces.titre")}
                     </span>
                   </div>
@@ -236,16 +223,8 @@ export function StudentCourseDetailClient({
                   redirectBasePath="/catalogue"
                 />
 
-                <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-ice-white/65">
-                  <ShieldCheck
-                    className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0"
-                    aria-hidden="true"
-                  />
-                  <span>{t("catalogueClient.paiementDirectInfo")}</span>
-                </div>
-
-                <ul className="pt-5 border-t border-[var(--border-subtle)] space-y-3">
-                  <li className="flex items-center gap-3 text-sm text-slate-700 dark:text-ice-white/85">
+                <ul className="pt-4 border-t border-[var(--border-subtle)] space-y-2.5">
+                  <li className="flex items-center gap-3 text-sm text-slate-800 dark:text-ice-white/85">
                     <span className="w-5 h-5 rounded-full bg-brand/12 border border-brand/25 text-brand-light flex items-center justify-center shrink-0">
                       <Check
                         className="w-3 h-3"
@@ -257,7 +236,7 @@ export function StudentCourseDetailClient({
                       {t("catalogue.langueDuCours")} : {t(languageKey)}
                     </span>
                   </li>
-                  <li className="flex items-center gap-3 text-sm text-slate-700 dark:text-ice-white/85">
+                  <li className="flex items-center gap-3 text-sm text-slate-800 dark:text-ice-white/85">
                     <span className="w-5 h-5 rounded-full bg-brand/12 border border-brand/25 text-brand-light flex items-center justify-center shrink-0">
                       <Check
                         className="w-3 h-3"
@@ -267,7 +246,7 @@ export function StudentCourseDetailClient({
                     </span>
                     <span>{t("catalogue.atoutMobile")}</span>
                   </li>
-                  <li className="flex items-center gap-3 text-sm text-slate-700 dark:text-ice-white/85">
+                  <li className="flex items-center gap-3 text-sm text-slate-800 dark:text-ice-white/85">
                     <span className="w-5 h-5 rounded-full bg-brand/12 border border-brand/25 text-brand-light flex items-center justify-center shrink-0">
                       <Check
                         className="w-3 h-3"
@@ -278,8 +257,94 @@ export function StudentCourseDetailClient({
                     <span>{t("catalogue.atoutRythme")}</span>
                   </li>
                 </ul>
+
+                <div className="pt-3.5 border-t border-[var(--border-faint)] flex items-center gap-2 text-xs text-slate-700 dark:text-zinc-300">
+                  <ShieldCheck
+                    className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>{t("catalogueClient.paiementDirectInfo")}</span>
+                </div>
               </div>
             </aside>
+
+            {/* Bloc 3 (bas gauche) : Grille specs 4 cases + Description + Syllabus */}
+            <div className="lg:col-span-8 lg:col-start-1 min-w-0 space-y-6 sm:space-y-7">
+              <section
+                aria-label={t("catalogue.specsBadge")}
+                className="rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] p-4 sm:p-5"
+              >
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-light mb-3.5">
+                  {t("catalogue.specsBadge")}
+                </p>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                  <div className="rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] p-3 space-y-1">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-700 dark:text-ice-white/60">
+                      <Layers className="w-3.5 h-3.5 text-brand-light shrink-0" aria-hidden="true" />
+                      <span>{t("catalogue.niveau")}</span>
+                    </span>
+                    <p className="font-display font-semibold text-sm text-ice-white">
+                      {t(levelKey)}
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] p-3 space-y-1">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-700 dark:text-ice-white/60">
+                      <Globe className="w-3.5 h-3.5 text-brand-light shrink-0" aria-hidden="true" />
+                      <span>{t("catalogue.langue")}</span>
+                    </span>
+                    <p className="font-display font-semibold text-sm text-ice-white">
+                      {t(languageKey)}
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] p-3 space-y-1">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-700 dark:text-ice-white/60">
+                      <Clock className="w-3.5 h-3.5 text-brand-light shrink-0" aria-hidden="true" />
+                      <span>{t("catalogue.dureeLabel")}</span>
+                    </span>
+                    <p className="font-display font-semibold text-sm text-ice-white tabular-nums">
+                      {durationText || "—"}
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] p-3 space-y-1">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-700 dark:text-ice-white/60">
+                      <BookOpen className="w-3.5 h-3.5 text-brand-light shrink-0" aria-hidden="true" />
+                      <span>{t("catalogue.structureLabel")}</span>
+                    </span>
+                    <p className="font-display font-semibold text-sm text-ice-white tabular-nums">
+                      {course.lessonsCount > 0
+                        ? `${course.lessonsCount} ${
+                            course.lessonsCount > 1
+                              ? t("catalogue.lecons")
+                              : t("catalogue.leconSingulier")
+                          }`
+                        : Array.isArray(course.syllabus) && course.syllabus.length > 0
+                          ? `${course.syllabus.length} ${
+                              course.syllabus.length > 1
+                                ? t("catalogue.modules")
+                                : t("catalogue.moduleSingulier")
+                            }`
+                          : "—"}
+                    </p>
+                  </div>
+                </div>
+              </section>
+
+              {course.description && (
+                <section className="p-5 sm:p-6 rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] space-y-4">
+                  <h2 className="font-display font-semibold text-xl text-ice-white">
+                    {t("catalogue.aPropos")}
+                  </h2>
+                  <CourseDescription description={course.description} />
+                </section>
+              )}
+
+              <section id="programme" className="scroll-mt-24">
+                <Syllabus syllabus={course.syllabus} lang={lang} />
+              </section>
+            </div>
           </div>
         </div>
       )}

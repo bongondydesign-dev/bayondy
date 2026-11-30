@@ -382,7 +382,7 @@ export function PlayerView({ slug }: PlayerViewProps) {
                   <ChevronLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>{t("lecteur.retourMesFormations")}</span>
                 </Link>
-                <span className="text-slate-500 dark:text-ice-white/30 shrink-0" aria-hidden="true">
+                <span className="text-slate-600 dark:text-ice-white/30 shrink-0" aria-hidden="true">
                   /
                 </span>
                 <span className="text-ice-white font-medium truncate">
@@ -443,19 +443,19 @@ export function PlayerView({ slug }: PlayerViewProps) {
                           <span>{currentLesson.moduleTitle}</span>
                         )}
                         {currentLesson.moduleTitle && (
-                          <span className="text-slate-500 dark:text-ice-white/30" aria-hidden="true">
+                          <span className="text-slate-600 dark:text-ice-white/30" aria-hidden="true">
                             ·
                           </span>
                         )}
-                        <span className="tabular-nums text-slate-600 dark:text-ice-white/65">
+                        <span className="tabular-nums text-slate-700 dark:text-ice-white/65">
                           {currentLessonIndex + 1} / {lessons.length}
                         </span>
                         {currentLessonDuration && (
                           <>
-                            <span className="text-slate-500 dark:text-ice-white/30" aria-hidden="true">
+                            <span className="text-slate-600 dark:text-ice-white/30" aria-hidden="true">
                               ·
                             </span>
-                            <span className="normal-case tabular-nums text-slate-600 dark:text-ice-white/65">
+                            <span className="normal-case tabular-nums text-slate-700 dark:text-ice-white/65">
                               {currentLessonDuration}
                             </span>
                           </>
@@ -480,7 +480,7 @@ export function PlayerView({ slug }: PlayerViewProps) {
                           onClick={handleMarkCompleted}
                           disabled={savingProgress}
                           aria-disabled={savingProgress}
-                          className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-full bg-gradient-to-b from-[#FF7847] to-[#FF5B22] hover:from-[#FF8559] hover:to-[#E54813] disabled:opacity-50 text-white font-sans font-semibold text-sm sm:text-base flex items-center justify-center gap-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_24px_var(--brand-glow-soft)] transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light select-none cursor-pointer disabled:cursor-not-allowed whitespace-nowrap"
+                          className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-full bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF7847] dark:to-[#FF5B22] hover:brightness-105 disabled:opacity-50 text-white font-sans font-semibold text-sm sm:text-base flex items-center justify-center gap-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_24px_var(--brand-glow-soft)] transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light select-none cursor-pointer disabled:cursor-not-allowed whitespace-nowrap"
                         >
                           {savingProgress ? (
                             <>

@@ -43,13 +43,13 @@
   --canvas-vignette: rgba(240, 244, 251, 0.30);
   --portal-shadow: drop-shadow(0 8px 18px rgba(255, 77, 18, 0.24));
 
-  --brand: #DC3804;
-  --brand-vivid: #FF5214;
+  --brand: #C93004;
+  --brand-vivid: #C93004;
   --brand-fg: #FFFFFF;
-  --brand-light: #C82F02;
-  --brand-dark: #BA2C02;
-  --brand-glow: rgba(255, 82, 20, 0.30);
-  --brand-glow-soft: rgba(255, 82, 20, 0.11);
+  --brand-light: #A82400;
+  --brand-dark: #941F00;
+  --brand-glow: rgba(201, 48, 4, 0.28);
+  --brand-glow-soft: rgba(201, 48, 4, 0.11);
   --ice-white: #090B10;
 
   --home-orange: var(--brand);

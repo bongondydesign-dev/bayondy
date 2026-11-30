@@ -416,16 +416,16 @@ export function MerciStatus() {
       accentGlow: "rgba(255, 91, 34, 0.08)",
     },
     authRequired: {
-      iconBox: "bg-amber-500/12 border-amber-500/25 text-amber-600 dark:text-amber-400",
+      iconBox: "bg-amber-500/12 border-amber-600/30 text-amber-800 dark:text-amber-400",
       statusText: t("merci.statutLabel.authRequired"),
-      statusColor: "text-amber-700 dark:text-amber-400",
+      statusColor: "text-amber-800 dark:text-amber-400",
       title: t("merci.titre"),
       subtitle: t("merci.connexionRequise"),
       note: t("merci.noteWebhook"),
       accentGlow: "rgba(245, 158, 11, 0.07)",
     },
     paid: {
-      iconBox: "bg-emerald-500/12 border-emerald-500/25 text-emerald-600 dark:text-emerald-400",
+      iconBox: "bg-emerald-500/12 border-emerald-600/30 text-emerald-700 dark:text-emerald-400",
       statusText: t("merci.statutLabel.paid"),
       statusColor: "text-emerald-700 dark:text-emerald-400",
       title: t("merci.titreConfirme"),
@@ -434,16 +434,16 @@ export function MerciStatus() {
       accentGlow: "rgba(16, 185, 129, 0.09)",
     },
     pending: {
-      iconBox: "bg-amber-500/12 border-amber-500/25 text-amber-600 dark:text-amber-400",
+      iconBox: "bg-amber-500/12 border-amber-600/30 text-amber-800 dark:text-amber-400",
       statusText: t("merci.statutLabel.pending"),
-      statusColor: "text-amber-700 dark:text-amber-400",
+      statusColor: "text-amber-800 dark:text-amber-400",
       title: t("merci.titre"),
       subtitle: t("merci.sousTitre"),
       note: verificationError || t("merci.noteDelai"),
       accentGlow: "rgba(245, 158, 11, 0.07)",
     },
     failed: {
-      iconBox: "bg-red-500/12 border-red-500/25 text-red-600 dark:text-red-400",
+      iconBox: "bg-red-500/12 border-red-600/30 text-red-700 dark:text-red-400",
       statusText: t("merci.statutLabel.failed"),
       statusColor: "text-red-700 dark:text-red-400",
       title: t("merci.titreEchoue"),
@@ -546,7 +546,7 @@ export function MerciStatus() {
                 <Check className="w-3.5 h-3.5" strokeWidth={2.5} />
               </span>
               <div className="min-w-0">
-                <span className="block font-mono text-[10px] text-slate-600 dark:text-ice-white/50 tabular-nums font-medium">
+                <span className="block font-mono text-[10px] text-slate-700 dark:text-ice-white/50 tabular-nums font-medium">
                   01
                 </span>
                 <span className="block font-sans text-xs font-medium text-ice-white leading-snug">
@@ -565,7 +565,7 @@ export function MerciStatus() {
                       ? "bg-red-500/15 border-red-600/30 text-red-700 dark:text-red-400"
                       : uiMode === "loading" || uiMode === "verifying"
                         ? "bg-brand/15 border-brand/35 text-brand-light"
-                        : "bg-amber-500/15 border-amber-600/30 text-amber-700 dark:text-amber-400"
+                        : "bg-amber-500/15 border-amber-600/30 text-amber-800 dark:text-amber-400"
                 }`}
                 aria-hidden="true"
               >
@@ -580,7 +580,7 @@ export function MerciStatus() {
                 )}
               </span>
               <div className="min-w-0">
-                <span className="block font-mono text-[10px] text-slate-600 dark:text-ice-white/50 tabular-nums font-medium">
+                <span className="block font-mono text-[10px] text-slate-700 dark:text-ice-white/50 tabular-nums font-medium">
                   02
                 </span>
                 <span className="block font-sans text-xs font-medium text-ice-white leading-snug">
@@ -595,7 +595,7 @@ export function MerciStatus() {
                 className={`w-7 h-7 rounded-lg border flex items-center justify-center shrink-0 ${
                   uiMode === "paid"
                     ? "bg-emerald-500/15 border-emerald-600/30 text-emerald-700 dark:text-emerald-400"
-                    : "bg-white dark:bg-[var(--surface-elevated)] border-[var(--border-subtle)] text-slate-600 dark:text-ice-white/40"
+                    : "bg-white dark:bg-[var(--surface-elevated)] border-[var(--border-subtle)] text-slate-700 dark:text-ice-white/40"
                 }`}
                 aria-hidden="true"
               >
@@ -606,7 +606,7 @@ export function MerciStatus() {
                 )}
               </span>
               <div className="min-w-0">
-                <span className="block font-mono text-[10px] text-slate-600 dark:text-ice-white/50 tabular-nums font-medium">
+                <span className="block font-mono text-[10px] text-slate-700 dark:text-ice-white/50 tabular-nums font-medium">
                   03
                 </span>
                 <span
@@ -739,14 +739,14 @@ export function MerciStatus() {
               {t("merci.resiTitre")}
             </span>
           </div>
-          <span className="font-mono text-xs font-medium text-slate-600 dark:text-ice-white/55 shrink-0">
+          <span className="font-mono text-xs font-medium text-slate-700 dark:text-ice-white/60 shrink-0">
             {SITE_NAME}
           </span>
         </div>
 
         {/* Résumé formation & montant */}
         <div className="px-6 py-6 border-b border-[var(--border-subtle)] space-y-2">
-          <p className="font-sans text-xs font-medium text-slate-600 dark:text-ice-white/55">
+          <p className="font-sans text-xs font-medium text-slate-700 dark:text-ice-white/60">
             {t("admin.paiements.colCours")}
           </p>
           <p className="font-display font-semibold text-lg text-ice-white leading-snug line-clamp-2">
@@ -762,7 +762,7 @@ export function MerciStatus() {
         {/* Tableau de détails (lignes hairline) */}
         <dl className="px-6 py-2 divide-y divide-[var(--border-subtle)] flex-1 text-sm">
           <div className="py-3.5 flex items-center justify-between gap-4">
-            <dt className="font-sans text-slate-600 dark:text-ice-white/60 shrink-0">
+            <dt className="font-sans text-slate-700 dark:text-ice-white/60 shrink-0">
               {t("merci.estatiLabel")}
             </dt>
             <dd
@@ -774,7 +774,7 @@ export function MerciStatus() {
           </div>
 
           <div className="py-3.5 flex items-center justify-between gap-4">
-            <dt className="font-sans text-slate-600 dark:text-ice-white/60 shrink-0">
+            <dt className="font-sans text-slate-700 dark:text-ice-white/60 shrink-0">
               {t("merci.metodLabel")}
             </dt>
             <dd className="font-mono text-xs sm:text-sm font-medium text-ice-white">
@@ -783,11 +783,11 @@ export function MerciStatus() {
           </div>
 
           <div className="py-3.5 flex items-center justify-between gap-3">
-            <dt className="font-sans text-slate-600 dark:text-ice-white/60 shrink-0">
+            <dt className="font-sans text-slate-700 dark:text-ice-white/60 shrink-0">
               {t("merci.referenceLabel")}
             </dt>
             <dd className="flex items-center gap-2 min-w-0">
-              <span className="font-mono text-xs font-medium text-slate-800 dark:text-ice-white/85 truncate max-w-[170px] tabular-nums">
+              <span className="font-mono text-xs font-medium text-slate-800 dark:text-ice-white/85 truncate max-w-[140px] sm:max-w-[170px] tabular-nums">
                 {resolvedOrderId || "—"}
               </span>
               {resolvedOrderId && (
@@ -800,7 +800,7 @@ export function MerciStatus() {
                   {copiedRef ? (
                     <>
                       <Check
-                        className="w-3 h-3 text-emerald-600 dark:text-emerald-400"
+                        className="w-3 h-3 text-emerald-700 dark:text-emerald-400"
                         aria-hidden="true"
                       />
                       <span>{t("merci.referansKopye")}</span>
@@ -817,7 +817,7 @@ export function MerciStatus() {
           </div>
 
           <div className="py-3.5 flex items-center justify-between gap-4">
-            <dt className="font-sans text-slate-600 dark:text-ice-white/60 shrink-0">
+            <dt className="font-sans text-slate-700 dark:text-ice-white/60 shrink-0">
               {t("merci.datLabel")}
             </dt>
             <dd className="font-mono text-xs sm:text-sm text-slate-800 dark:text-ice-white/80 tabular-nums">
@@ -830,7 +830,7 @@ export function MerciStatus() {
         <div className="px-6 py-4 bg-[var(--surface-well)] border-t border-[var(--border-subtle)] flex items-center justify-between gap-3 text-xs text-slate-700 dark:text-ice-white/60">
           <span className="inline-flex items-center gap-2 min-w-0">
             <ShieldCheck
-              className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0"
+              className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0"
               aria-hidden="true"
             />
             <span className="truncate">{t("merci.sekiriteNote")}</span>

@@ -26,7 +26,7 @@ export function FinalCta({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
   ];
 
   return (
-    <section className="w-full py-20 sm:py-28 bg-transparent relative transition-colors duration-200">
+    <section className="w-full py-16 sm:py-24 bg-transparent relative transition-colors duration-200">
       <div
         className="section-hairline absolute top-0 inset-x-0 h-px"
         aria-hidden="true"
@@ -34,7 +34,7 @@ export function FinalCta({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl surface-contrast border border-white/10 px-6 py-14 sm:px-12 sm:py-20 text-center">
+          <div className="relative overflow-hidden rounded-3xl surface-contrast border border-white/10 px-5 py-12 sm:px-12 sm:py-20 text-center">
             {/* Lueur radiale orange ancrée en haut du portail */}
             <div
               className="absolute inset-x-0 top-0 h-80 pointer-events-none opacity-85"

@@ -75,7 +75,7 @@ export function AuthForm({ mode, redirectTo }: AuthFormProps) {
   };
 
   const inputClasses =
-    "w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-white dark:bg-[#090B10] border border-[var(--border-strong)] shadow-2xs dark:shadow-none text-ice-white text-base sm:text-sm placeholder:text-slate-500 dark:placeholder:text-zinc-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light focus-visible:border-transparent transition-all";
+    "w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-white dark:bg-[#090B10] border border-[var(--border-strong)] shadow-2xs dark:shadow-none text-ice-white text-base sm:text-sm placeholder:text-slate-600 dark:placeholder:text-zinc-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light focus-visible:border-transparent transition-all";
 
   return (
     <div className="animate-hero-1 w-full max-w-md mx-auto rounded-2xl surface-glass border border-[var(--border-subtle)] p-6 sm:p-8">
@@ -126,7 +126,7 @@ export function AuthForm({ mode, redirectTo }: AuthFormProps) {
       {/* Séparateur */}
       <div className="my-6 flex items-center gap-3">
         <div className="h-px bg-[var(--border-subtle)] flex-1" />
-        <span className="font-mono text-xs font-medium uppercase tracking-wider text-slate-600 dark:text-ice-white/55">
+        <span className="font-mono text-xs font-medium uppercase tracking-wider text-slate-700 dark:text-ice-white/55">
           {t("auth.ou")}
         </span>
         <div className="h-px bg-[var(--border-subtle)] flex-1" />
@@ -230,7 +230,7 @@ export function AuthForm({ mode, redirectTo }: AuthFormProps) {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full min-h-[46px] px-6 py-3 rounded-full bg-gradient-to-b from-[#FF5E24] to-brand text-[var(--brand-fg)] font-semibold text-sm sm:text-base mt-2 hover:brightness-105 active:scale-[0.99] transition-all disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_8px_22px_-6px_var(--brand-glow)] cursor-pointer"
+          className="w-full min-h-[46px] px-6 py-3 rounded-full bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF5E24] dark:to-brand text-[var(--brand-fg)] font-semibold text-sm sm:text-base mt-2 hover:brightness-105 active:scale-[0.99] transition-all disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_8px_22px_-6px_var(--brand-glow)] cursor-pointer"
         >
           {submitting
             ? t("auth.chargement")

@@ -126,7 +126,7 @@ export default function AdminFormationsPage() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div className="relative flex-1 max-w-md">
             <Search
-              className="w-4 h-4 text-slate-500 dark:text-ice-white/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              className="w-4 h-4 text-slate-600 dark:text-ice-white/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden="true"
             />
             <input
@@ -135,12 +135,12 @@ export default function AdminFormationsPage() {
               onChange={(e) => setSearch(e.target.value)}
               placeholder={t("admin.formations.rechercher")}
               aria-label={t("admin.formations.rechercher")}
-              className="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-xl bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] shadow-2xs dark:shadow-none text-ice-white placeholder:text-slate-500 dark:placeholder:text-ice-white/40 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-light"
+              className="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-xl bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] shadow-2xs dark:shadow-none text-ice-white placeholder:text-slate-600 dark:placeholder:text-ice-white/40 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-light"
             />
           </div>
 
           <div
-            className="inline-flex items-center gap-1 p-1 rounded-full bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] shadow-2xs dark:shadow-none self-start md:self-auto"
+            className="inline-flex flex-wrap items-center gap-1 p-1 rounded-2xl sm:rounded-full bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] shadow-2xs dark:shadow-none self-start md:self-auto"
             role="group"
             aria-label={t("admin.formations.titre")}
           >
@@ -213,7 +213,7 @@ export default function AdminFormationsPage() {
             return (
               <div
                 key={c.id}
-                className="flex items-center justify-between gap-3 sm:gap-4 p-4 sm:p-5 hover:bg-[var(--surface-subtle)] transition-colors min-h-[76px]"
+                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 p-4 sm:p-5 hover:bg-[var(--surface-subtle)] transition-colors min-h-[76px]"
               >
                 <Link
                   href={`/admin/formations/${c.id}`}
@@ -293,7 +293,7 @@ export default function AdminFormationsPage() {
                   </div>
                 </Link>
 
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="flex items-center justify-end gap-2 shrink-0">
                   <button
                     type="button"
                     onClick={() => {

@@ -53,7 +53,7 @@ export function Syllabus({
           <h2 className="font-display font-semibold text-xl sm:text-2xl text-ice-white">
             {t("catalogue.programme", lang)}
           </h2>
-          <p className="font-mono text-xs text-slate-600 dark:text-ice-white/60 tabular-nums">
+          <p className="font-mono text-xs text-slate-700 dark:text-ice-white/60 tabular-nums">
             {syllabus.length}{" "}
             {syllabus.length > 1
               ? t("catalogue.modules", lang)
@@ -70,7 +70,7 @@ export function Syllabus({
           <button
             type="button"
             onClick={toggleAll}
-            className="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-white dark:bg-[var(--surface-well)] border border-[var(--border-strong)] dark:border-[var(--border-subtle)] text-xs font-sans font-medium text-slate-700 dark:text-ice-white/75 hover:text-brand-light hover:border-brand/40 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+            className="min-h-[44px] px-3.5 py-1.5 rounded-xl bg-white dark:bg-[var(--surface-well)] border border-[var(--border-strong)] dark:border-[var(--border-subtle)] text-xs font-sans font-medium text-slate-800 dark:text-ice-white/75 hover:text-brand-light hover:border-brand/40 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
           >
             {allOpen
               ? t("catalogue.toutReplier", lang)
@@ -106,7 +106,7 @@ export function Syllabus({
                     <span className="font-sans font-semibold text-base text-ice-white block truncate">
                       {mod.title}
                     </span>
-                    <span className="font-mono text-[11px] text-slate-600 dark:text-ice-white/55 sm:hidden tabular-nums">
+                    <span className="font-mono text-[11px] text-slate-700 dark:text-ice-white/55 sm:hidden tabular-nums">
                       {lessonCount}{" "}
                       {lessonCount > 1
                         ? t("catalogue.lecons", lang)
@@ -116,14 +116,14 @@ export function Syllabus({
                 </div>
 
                 <div className="flex items-center gap-3 flex-shrink-0">
-                  <span className="font-mono text-xs text-slate-600 dark:text-ice-white/60 hidden sm:inline tabular-nums">
+                  <span className="font-mono text-xs text-slate-700 dark:text-ice-white/60 hidden sm:inline tabular-nums">
                     {lessonCount}{" "}
                     {lessonCount > 1
                       ? t("catalogue.lecons", lang)
                       : t("catalogue.leconSingulier", lang)}
                   </span>
                   <ChevronDown
-                    className={`w-5 h-5 text-slate-600 dark:text-ice-white/60 transition-transform duration-200 ${
+                    className={`w-5 h-5 text-slate-700 dark:text-ice-white/60 transition-transform duration-200 ${
                       isOpen ? "rotate-180 text-brand-light" : ""
                     }`}
                     strokeWidth={2}
@@ -148,7 +148,7 @@ export function Syllabus({
                           className="py-3 flex items-center justify-between gap-3 text-sm text-slate-800 dark:text-ice-white/80"
                         >
                           <div className="flex items-center gap-3 min-w-0 flex-1">
-                            <span className="flex-shrink-0 w-6 h-6 rounded-md bg-white dark:bg-[var(--surface-subtle)] border border-[var(--border-subtle)] flex items-center justify-center text-slate-600 dark:text-ice-white/65 font-mono text-[11px] font-medium tabular-nums">
+                            <span className="flex-shrink-0 w-6 h-6 rounded-md bg-white dark:bg-[var(--surface-subtle)] border border-[var(--border-subtle)] flex items-center justify-center text-slate-700 dark:text-ice-white/65 font-mono text-[11px] font-medium tabular-nums">
                               {String(lessonIdx + 1).padStart(2, "0")}
                             </span>
                             <span className="font-sans leading-snug break-words">

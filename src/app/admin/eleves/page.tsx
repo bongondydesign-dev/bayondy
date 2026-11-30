@@ -187,7 +187,7 @@ export default function AdminElevesPage() {
                 value={accessEmail}
                 onChange={(e) => setAccessEmail(e.target.value)}
                 placeholder={t("admin.eleves.placeholderEmail")}
-                className="w-full px-4 py-3 rounded-xl bg-white dark:bg-[var(--surface-well)] shadow-2xs dark:shadow-none border border-[var(--border-strong)] text-ice-white placeholder:text-slate-500 dark:placeholder:text-ice-white/40 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-light min-h-[48px]"
+                className="w-full px-4 py-3 rounded-xl bg-white dark:bg-[var(--surface-well)] shadow-2xs dark:shadow-none border border-[var(--border-strong)] text-ice-white placeholder:text-slate-600 dark:placeholder:text-ice-white/40 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-light min-h-[48px]"
               />
             </div>
             <div className="space-y-1.5">
@@ -263,7 +263,7 @@ export default function AdminElevesPage() {
             <div className="flex flex-col sm:flex-row sm:items-center gap-3">
               <div className="relative">
                 <Search
-                  className="w-4 h-4 text-slate-500 dark:text-ice-white/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                  className="w-4 h-4 text-slate-600 dark:text-ice-white/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                   aria-hidden="true"
                 />
                 <input
@@ -272,12 +272,12 @@ export default function AdminElevesPage() {
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder={t("admin.eleves.rechercher")}
                   aria-label={t("admin.eleves.rechercher")}
-                  className="w-full sm:w-64 min-h-[44px] pl-10 pr-4 py-2 rounded-xl bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] shadow-2xs dark:shadow-none text-ice-white placeholder:text-slate-500 dark:placeholder:text-ice-white/40 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-light"
+                  className="w-full sm:w-64 min-h-[44px] pl-10 pr-4 py-2 rounded-xl bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] shadow-2xs dark:shadow-none text-ice-white placeholder:text-slate-600 dark:placeholder:text-ice-white/40 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-light"
                 />
               </div>
 
               <div
-                className="inline-flex items-center gap-1 p-1 rounded-full bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] shadow-2xs dark:shadow-none self-start sm:self-auto"
+                className="inline-flex flex-wrap items-center gap-1 p-1 rounded-2xl sm:rounded-full bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] shadow-2xs dark:shadow-none self-start sm:self-auto"
                 role="group"
                 aria-label={t("admin.eleves.liste")}
               >

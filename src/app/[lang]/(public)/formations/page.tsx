@@ -1,7 +1,16 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowDown, ChevronRight } from "lucide-react";
+import {
+  ArrowDown,
+  BarChart3,
+  CheckCircle2,
+  ChevronRight,
+  Languages,
+  PlayCircle,
+  ShieldCheck,
+  Smartphone,
+} from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CourseFilters } from "@/components/course/CourseFilters";
@@ -119,9 +128,9 @@ async function CatalogContent({ lang }: { lang: AppLang }) {
         }}
       />
       {/* 1. En-tête du catalogue avec lueur pleine largeur BAYONDY */}
-      <section className="relative w-full pt-12 pb-10 sm:pt-16 sm:pb-12 overflow-hidden bg-transparent transition-colors duration-200">
+      <section className="relative w-full pt-10 pb-8 sm:pt-16 sm:pb-12 overflow-hidden bg-transparent transition-colors duration-200">
         <div
-          className="absolute inset-x-0 top-0 h-[440px] pointer-events-none opacity-50 dark:opacity-100"
+          className="absolute inset-x-0 top-0 h-[440px] pointer-events-none opacity-45 dark:opacity-100"
           style={{
             background:
               "radial-gradient(ellipse 65% 55% at 50% 0%, var(--brand-glow) 0%, var(--brand-glow-soft) 48%, transparent 78%)",
@@ -129,22 +138,22 @@ async function CatalogContent({ lang }: { lang: AppLang }) {
           aria-hidden="true"
         />
 
-        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
-          <p className="animate-hero-1 font-mono text-xs uppercase tracking-[0.18em] text-brand-light">
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 space-y-5 sm:space-y-6">
+          <p className="animate-hero-1 font-mono text-xs uppercase tracking-[0.18em] text-brand-light font-semibold">
             {t("catalogue.badge", lang)}
           </p>
 
-          <h1 className="animate-hero-2 font-display font-bold text-3xl sm:text-5xl lg:text-6xl tracking-[-0.025em] text-ice-white leading-[1.06] max-w-3xl text-balance">
+          <h1 className="animate-hero-2 font-display font-bold text-[2.1rem] sm:text-5xl lg:text-6xl tracking-[-0.025em] text-ice-white leading-[1.06] max-w-3xl text-balance">
             <span className="block">{t("catalogue.titreLigne1", lang)}</span>
             <span className="block">
               {t("catalogue.titreLigne2Prefix", lang)}
-              <span className="font-serif italic font-normal bg-gradient-to-r from-[#EB4A15] to-[#B83207] dark:from-[#FF8C61] dark:to-[#FF5B22] bg-clip-text text-transparent pr-1.5">
+              <span className="font-serif italic font-normal bg-gradient-to-r from-[#C93004] via-[#B52800] to-[#8F1E00] dark:from-[#FF8C61] dark:to-[#FF5B22] bg-clip-text text-transparent pr-1.5">
                 {t("catalogue.titreLigne2Accent", lang)}
               </span>
             </span>
           </h1>
 
-          <p className="animate-hero-2 font-sans text-base sm:text-lg text-slate-600 dark:text-ice-white/70 leading-relaxed max-w-2xl text-balance">
+          <p className="animate-hero-2 font-sans text-base sm:text-lg text-slate-800 dark:text-ice-white/75 leading-relaxed max-w-2xl text-balance">
             {t("catalogue.sousTitre", lang)}
           </p>
 
@@ -186,7 +195,7 @@ async function CatalogContent({ lang }: { lang: AppLang }) {
 
                 {totalCourses > 0 && totalModules > 0 && (
                   <span
-                    className="text-slate-500 dark:text-ice-white/30"
+                    className="text-slate-600 dark:text-ice-white/30"
                     aria-hidden="true"
                   >
                     ·
@@ -208,7 +217,7 @@ async function CatalogContent({ lang }: { lang: AppLang }) {
 
                 {(totalCourses > 0 || totalModules > 0) && totalLessons > 0 && (
                   <span
-                    className="text-slate-500 dark:text-ice-white/30"
+                    className="text-slate-600 dark:text-ice-white/30"
                     aria-hidden="true"
                   >
                     ·
@@ -233,19 +242,107 @@ async function CatalogContent({ lang }: { lang: AppLang }) {
         </div>
       </section>
 
-      {/* 2. Corps du catalogue + bandeau d'aide */}
-      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 pb-16 sm:pb-24 space-y-14">
-        {courses.length === 0 ? (
-          <section className="flex flex-col items-center justify-center text-center p-8 sm:p-14 rounded-2xl surface-glass border border-[var(--border-subtle)]">
-            <div className="w-16 h-16 rounded-2xl bg-[var(--surface-well)] border border-[var(--border-subtle)] flex items-center justify-center mb-6">
-              <PortalSymbol accent="brand" size={38} className="opacity-95" />
+      {/* 2. Corps du catalogue + piliers qualité + bandeau d'aide */}
+      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 pb-24 sm:pb-24 space-y-10 sm:space-y-12">
+        {/* Bandeau 3 piliers Bayondy Akademi */}
+        <section
+          aria-label={t("catalogue.apercuTitre", lang)}
+          className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5"
+        >
+          {[
+            {
+              num: "01",
+              title: t("catalogue.promesse1Titre", lang),
+              desc: t("catalogue.promesse1Desc", lang),
+              Icon: Languages,
+            },
+            {
+              num: "02",
+              title: t("catalogue.promesse2Titre", lang),
+              desc: t("catalogue.promesse2Desc", lang),
+              Icon: Smartphone,
+            },
+            {
+              num: "03",
+              title: t("catalogue.promesse3Titre", lang),
+              desc: t("catalogue.promesse3Desc", lang),
+              Icon: ShieldCheck,
+            },
+          ].map(({ num, title, desc, Icon }) => (
+            <div
+              key={num}
+              className="rounded-2xl surface-glass border border-[var(--border-subtle)] p-5 sm:p-6 space-y-3"
+            >
+              <div className="flex items-center justify-between gap-3 pb-3 border-b border-[var(--border-faint)]">
+                <span className="font-mono text-xs font-semibold text-brand-light tabular-nums">
+                  {num}
+                </span>
+                <span className="w-8 h-8 rounded-lg bg-[var(--surface-well)] border border-[var(--border-subtle)] text-brand-light flex items-center justify-center shrink-0">
+                  <Icon className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+                </span>
+              </div>
+              <h2 className="font-display font-semibold text-base sm:text-lg text-ice-white leading-snug">
+                {title}
+              </h2>
+              <p className="font-sans text-xs sm:text-sm text-slate-700 dark:text-ice-white/70 leading-relaxed">
+                {desc}
+              </p>
             </div>
-            <h2 className="font-display font-semibold text-xl sm:text-2xl text-ice-white mb-2">
-              {t("catalogue.vide", lang)}
-            </h2>
-            <p className="font-sans text-sm sm:text-base text-slate-600 dark:text-ice-white/70 max-w-md mx-auto leading-relaxed">
-              {t("catalogue.videDescription", lang)}
-            </p>
+          ))}
+        </section>
+
+        {courses.length === 0 ? (
+          <section className="rounded-2xl surface-glass border border-[var(--border-subtle)] p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-5 text-left">
+              <div className="w-14 h-14 rounded-2xl bg-[var(--surface-well)] border border-[var(--border-subtle)] flex items-center justify-center">
+                <PortalSymbol accent="brand" size={34} className="opacity-95" />
+              </div>
+              <div className="space-y-2.5">
+                <h2 className="font-display font-bold text-xl sm:text-2xl text-ice-white tracking-tight">
+                  {t("catalogue.vide", lang)}
+                </h2>
+                <p className="font-sans text-sm sm:text-base text-slate-700 dark:text-ice-white/75 max-w-xl leading-relaxed">
+                  {t("catalogue.videDescription", lang)}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <Button href={localizePath("/inscription", lang)} variant="principal">
+                  {t("final.cta", lang)}
+                </Button>
+                <Button href={faqHref} variant="carbon">
+                  {t("catalogue.aideBouton", lang)}
+                </Button>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 rounded-2xl bg-[var(--surface-well)] border border-[var(--border-subtle)] p-5 sm:p-6 space-y-4">
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-brand-light pb-3 border-b border-[var(--border-subtle)]">
+                {t("catalogue.apercuTitre", lang)}
+              </p>
+              <ul className="space-y-3 text-sm text-slate-800 dark:text-ice-white/85">
+                <li className="flex items-start gap-3">
+                  <PlayCircle
+                    className="w-4 h-4 text-brand-light shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
+                  <span>{t("catalogue.apercuPoint1", lang)}</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <BarChart3
+                    className="w-4 h-4 text-brand-light shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
+                  <span>{t("catalogue.apercuPoint2", lang)}</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <CheckCircle2
+                    className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
+                  <span>{t("catalogue.apercuPoint3", lang)}</span>
+                </li>
+              </ul>
+            </div>
           </section>
         ) : (
           <CourseFilters courses={courses} />
@@ -257,8 +354,8 @@ async function CatalogContent({ lang }: { lang: AppLang }) {
             <h2 className="font-display font-bold text-xl sm:text-2xl text-ice-white tracking-tight">
               {t("catalogue.aideTitre", lang)}
             </h2>
-            <p className="font-sans text-sm sm:text-base text-slate-600 dark:text-ice-white/70">
-              {t("aide.contactBientot", lang)}
+            <p className="font-sans text-sm sm:text-base text-slate-700 dark:text-ice-white/75">
+              {t("aide.sousTitre", lang)}
             </p>
           </div>
 

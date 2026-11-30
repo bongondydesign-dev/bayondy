@@ -328,7 +328,7 @@ export function StudentCatalogueClient({
               <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 flex-1 xl:justify-end min-w-0">
                 <div className="relative w-full sm:flex-1 sm:min-w-[180px] sm:max-w-xs">
                   <Search
-                    className="w-4 h-4 text-slate-500 dark:text-ice-white/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                    className="w-4 h-4 text-slate-600 dark:text-ice-white/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                     aria-hidden="true"
                   />
                   <input
@@ -337,7 +337,7 @@ export function StudentCatalogueClient({
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder={t("mesFormations.rechercher")}
                     aria-label={t("mesFormations.rechercher")}
-                    className="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-xl bg-white dark:bg-[var(--surface-well)] border border-[var(--border-strong)] dark:border-[var(--border-subtle)] text-ice-white placeholder:text-slate-500 dark:placeholder:text-ice-white/45 font-sans text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-light"
+                    className="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-xl bg-white dark:bg-[var(--surface-well)] border border-[var(--border-strong)] dark:border-[var(--border-subtle)] text-ice-white placeholder:text-slate-600 dark:placeholder:text-ice-white/45 font-sans text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-light"
                   />
                 </div>
 
@@ -684,7 +684,7 @@ export function StudentCatalogueClient({
                         ) : (
                           <Link
                             href={detailHref}
-                            className="w-full min-w-0 min-h-[46px] px-4 sm:px-5 py-2.5 rounded-full bg-gradient-to-b from-[#FF652E] to-brand hover:brightness-105 text-[var(--brand-fg)] font-sans font-semibold text-sm flex items-center justify-center gap-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_6px_18px_-4px_var(--brand-glow)] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+                            className="w-full min-w-0 min-h-[46px] px-4 sm:px-5 py-2.5 rounded-full bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF652E] dark:to-brand hover:brightness-105 text-[var(--brand-fg)] font-sans font-semibold text-sm flex items-center justify-center gap-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_6px_18px_-4px_var(--brand-glow)] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
                           >
                             <ShoppingBag
                               className="w-4 h-4 shrink-0"

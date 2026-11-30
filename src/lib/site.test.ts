@@ -96,3 +96,34 @@ test("SEO metadata strings meet length and naming requirements in all locales", 
     "Bayondy Akademi | Fòmasyon videyo an kreyòl ayisyen"
   );
 });
+
+test("robots.ts does not block publicly linked auth/noindex pages and omits Host directive", async () => {
+  const { default: robots } = await import("../app/robots");
+  const config = robots();
+  const rule = Array.isArray(config.rules) ? config.rules[0] : config.rules;
+  const disallow = Array.isArray(rule.disallow)
+    ? rule.disallow
+    : rule.disallow
+      ? [rule.disallow]
+      : [];
+
+  for (const blocked of [
+    "/inscription",
+    "/ht/inscription",
+    "/connexion",
+    "/ht/connexion",
+    "/mot-de-passe-oublie",
+    "/ht/mot-de-passe-oublie",
+    "/merci",
+    "/ht/merci",
+  ]) {
+    assert.ok(!disallow.includes(blocked), `robots.ts must not disallow ${blocked}`);
+  }
+
+  for (const priv of ["/admin", "/api/", "/mes-formations", "/catalogue", "/profil"]) {
+    assert.ok(disallow.includes(priv), `robots.ts should disallow ${priv}`);
+  }
+
+  assert.equal(config.host, undefined);
+});
+

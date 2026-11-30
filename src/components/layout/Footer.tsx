@@ -32,14 +32,14 @@ export function Footer() {
               className="inline-flex items-center gap-2.5 font-display font-bold text-xl tracking-tight text-ice-white hover:text-[var(--home-orange-light)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded-lg py-1"
             >
               <span
-                className="w-7 h-7 rounded-lg bg-gradient-to-b from-[#FF652E] to-[var(--home-orange)] text-[var(--home-orange-fg)] inline-flex items-center justify-center font-display font-bold text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_12px_-3px_var(--home-orange-glow)] shrink-0"
+                className="w-7 h-7 rounded-lg bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF652E] dark:to-[var(--home-orange)] text-[var(--home-orange-fg)] inline-flex items-center justify-center font-display font-bold text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_12px_-3px_var(--home-orange-glow)] shrink-0"
                 aria-hidden="true"
               >
                 B
               </span>
               <span>{t("accueil.titre")}</span>
             </Link>
-            <p className="mt-4 text-sm text-slate-700 dark:text-ice-white/70 max-w-sm font-sans leading-relaxed">
+            <p className="mt-4 text-sm text-slate-800 dark:text-ice-white/75 max-w-sm font-sans leading-relaxed">
               {t("footer.description")}
             </p>
             <div className="mt-5">
@@ -48,7 +48,7 @@ export function Footer() {
 
             {/* Réseaux sociaux et communauté */}
             <div className="mt-6">
-              <p className="font-mono text-xs font-medium uppercase tracking-wider text-slate-600 dark:text-ice-white/60 mb-3">
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-ice-white/65 mb-3">
                 {t("footer.reseauxTitre")}
               </p>
               <div className="flex flex-wrap items-center gap-2.5">
@@ -78,10 +78,10 @@ export function Footer() {
 
           {/* Colonne 2 : Liens de navigation */}
           <div>
-            <p className="font-mono text-xs font-medium uppercase tracking-wider text-slate-600 dark:text-ice-white/60 mb-4">
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-ice-white/65 mb-4">
               {t("footer.navigationTitre")}
             </p>
-            <ul className="space-y-1 text-sm text-slate-800 dark:text-ice-white/80 font-medium">
+            <ul className="space-y-1 text-sm text-slate-800 dark:text-ice-white/85 font-medium">
               <li>
                 <Link
                   href={localize("/formations")}
@@ -119,10 +119,10 @@ export function Footer() {
 
           {/* Colonne 3 : Légal */}
           <div>
-            <p className="font-mono text-xs font-medium uppercase tracking-wider text-slate-600 dark:text-ice-white/60 mb-4">
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-ice-white/65 mb-4">
               {t("footer.legalTitre")}
             </p>
-            <ul className="space-y-1 text-sm text-slate-800 dark:text-ice-white/80 font-medium">
+            <ul className="space-y-1 text-sm text-slate-800 dark:text-ice-white/85 font-medium">
               <li>
                 <Link
                   href={localize("/conditions")}
@@ -144,14 +144,14 @@ export function Footer() {
         </div>
 
         {/* Ligne de copyright */}
-        <div className="pt-6 pb-4 text-center text-xs text-slate-600 dark:text-ice-white/60 font-mono">
+        <div className="pt-6 pb-8 sm:pb-4 text-center text-xs text-slate-700 dark:text-ice-white/65 font-mono">
           © {currentYear} {t("seo.nom")}. {t("footer.droits")}
         </div>
       </div>
 
       {/* Mot Bayondy Akademi GÉANT coupé proprement en bas de page */}
       <div
-        className="w-full overflow-hidden select-none pointer-events-none flex justify-center items-end leading-none -mb-2 sm:-mb-3 md:-mb-5"
+        className="w-full overflow-hidden select-none pointer-events-none flex justify-center items-end leading-none pb-12 sm:pb-0 -mb-2 sm:-mb-3 md:-mb-5"
         aria-hidden="true"
       >
         <span className="font-display font-black text-[clamp(2.2rem,8.4vw,8.5rem)] tracking-tight text-slate-900/[0.06] dark:text-white/[0.04] uppercase whitespace-nowrap block select-none">

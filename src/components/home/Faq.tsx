@@ -11,21 +11,21 @@ export function Faq({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
   return (
     <section
       id="faq"
-      className="w-full py-24 sm:py-32 bg-transparent scroll-mt-20 relative transition-colors duration-200"
+      className="w-full py-16 sm:py-28 bg-transparent scroll-mt-20 relative transition-colors duration-200"
     >
       <div className="section-hairline absolute top-0 inset-x-0 h-px" aria-hidden="true" />
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <Reveal>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-start">
             {/* Colonne gauche */}
             <div className="lg:col-span-4 text-left">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[var(--home-orange-light)] mb-4">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[var(--home-orange-light)] mb-3 sm:mb-4">
                 {t("nav.faq", lang)}
               </p>
               <h2 className="font-display font-bold text-3xl sm:text-5xl text-ice-white tracking-tight leading-[1.08] text-balance">
                 {t("faq.titreSection", lang)}
               </h2>
-              <p className="mt-4 text-sm sm:text-base text-slate-700 dark:text-ice-white/70 font-sans leading-relaxed mb-6">
+              <p className="mt-4 text-sm sm:text-base text-slate-800 dark:text-ice-white/75 font-sans leading-relaxed mb-6">
                 {t("faq.sousTitreSection", lang)}
               </p>
               <Button
