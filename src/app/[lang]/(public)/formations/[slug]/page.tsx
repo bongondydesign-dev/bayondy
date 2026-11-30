@@ -69,6 +69,30 @@ export default async function CourseDetailPage({ params }: PageProps) {
   const courseLanguageKey = `catalogue.coursEnLangue.${course.language}`;
   const siteUrl = getSiteUrl();
   const localizedCoursePath = localizePath(`/formations/${course.slug}`, lang);
+  const homeUrl = `${siteUrl}${localizePath("/", lang)}`;
+  const catalogUrl = `${siteUrl}${localizePath("/formations", lang)}`;
+  const courseUrl = `${siteUrl}${localizedCoursePath}`;
+
+  const offers: Array<Record<string, unknown>> = [];
+  if (typeof course.priceHTG === "number" && course.priceHTG > 0) {
+    offers.push({
+      "@type": "Offer",
+      price: course.priceHTG,
+      priceCurrency: "HTG",
+      availability: "https://schema.org/InStock",
+      url: courseUrl,
+    });
+  }
+  if (typeof course.priceUSD === "number" && course.priceUSD > 0) {
+    offers.push({
+      "@type": "Offer",
+      price: course.priceUSD,
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+      url: courseUrl,
+    });
+  }
+
   const courseJsonLd = {
     "@context": "https://schema.org",
     "@type": "Course",
@@ -76,17 +100,49 @@ export default async function CourseDetailPage({ params }: PageProps) {
     description:
       course.shortDescription ||
       course.description ||
-      t("catalogue.sousTitre", lang),
+      t("catalogue.metaDescription", lang),
     inLanguage: course.language || "ht",
-    url: `${siteUrl}${localizedCoursePath}`,
+    url: courseUrl,
     provider: {
-      "@type": "Organization",
+      "@type": "EducationalOrganization",
       name: SITE_NAME,
       url: siteUrl,
     },
+    hasCourseInstance: {
+      "@type": "CourseInstance",
+      courseMode: "online",
+      inLanguage: course.language || "ht",
+    },
+    ...(offers.length === 1 ? { offers: offers[0] } : {}),
+    ...(offers.length > 1 ? { offers } : {}),
     ...(isValidCoverUrl(course.coverUrl) && course.coverUrl
       ? { image: course.coverUrl }
       : {}),
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: SITE_NAME,
+        item: homeUrl,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: t("nav.formations", lang),
+        item: catalogUrl,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: course.title,
+        item: courseUrl,
+      },
+    ],
   };
 
   return (
@@ -95,6 +151,12 @@ export default async function CourseDetailPage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(courseJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
         }}
       />
       <Navbar />

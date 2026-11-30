@@ -13,6 +13,22 @@ import type {
  * Ne fait JAMAIS de spread du document complet.
  * Ne lit JAMAIS la collection lessons ni aucun identifiant vidéo (youtubeVideoId).
  */
+function extractTimestampIso(value: unknown): string | null {
+  if (!value) return null;
+  if (typeof value === "object" && "toDate" in value && typeof (value as { toDate?: () => Date }).toDate === "function") {
+    const date = (value as { toDate: () => Date }).toDate();
+    return Number.isNaN(date.getTime()) ? null : date.toISOString();
+  }
+  if (value instanceof Date) {
+    return Number.isNaN(value.getTime()) ? null : value.toISOString();
+  }
+  if (typeof value === "string") {
+    const parsed = new Date(value);
+    return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString();
+  }
+  return null;
+}
+
 function mapDocToPublicCourse(id: string, data: Partial<CourseDoc>): PublicCourse {
   return {
     id,
@@ -37,6 +53,7 @@ function mapDocToPublicCourse(id: string, data: Partial<CourseDoc>): PublicCours
             : [],
         }))
       : [],
+    updatedAt: extractTimestampIso(data.updatedAt) ?? extractTimestampIso(data.createdAt),
   };
 }
 

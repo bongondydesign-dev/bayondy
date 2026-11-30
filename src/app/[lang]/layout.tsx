@@ -23,6 +23,7 @@ import {
   SITE_ALTERNATE_NAMES,
   SITE_ICON_PATH,
   SITE_NAME,
+  SITE_SOCIAL_LINKS,
   SITE_TITLE_TEMPLATE,
 } from "@/lib/site";
 
@@ -61,6 +62,11 @@ export async function generateMetadata({
   const routeLang = appLang === "kr" ? "ht" : "fr";
   const ogAlt = t("seo.ogAlt", appLang);
 
+  const keywords = t("seo.motsCles", appLang)
+    .split(",")
+    .map((k) => k.trim())
+    .filter(Boolean);
+
   return {
     metadataBase: new URL(siteUrl),
     applicationName: SITE_NAME,
@@ -69,6 +75,27 @@ export async function generateMetadata({
       template: SITE_TITLE_TEMPLATE,
     },
     description: defaultDescription,
+    keywords,
+    authors: [
+      {
+        name: "Bayondy Edouard",
+        url: `${siteUrl}${localizePath("/a-propos", appLang)}`,
+      },
+    ],
+    creator: "Bayondy Edouard",
+    publisher: SITE_NAME,
+    category: "education",
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
+    },
     alternates: {
       canonical: canonicalPath,
       languages: buildLanguageAlternates("/"),
@@ -124,13 +151,21 @@ export default async function RootLangLayout({
   const siteUrl = getSiteUrl();
   const organizationJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": "EducationalOrganization",
     name: SITE_NAME,
     ...(SITE_ALTERNATE_NAMES.length > 0
       ? { alternateName: SITE_ALTERNATE_NAMES }
       : {}),
     url: siteUrl,
     logo: `${siteUrl}${SITE_ICON_PATH}`,
+    description: t("seo.description", appLang),
+    inLanguage: ["fr", "ht"],
+    founder: {
+      "@type": "Person",
+      name: "Bayondy Edouard",
+      url: `${siteUrl}${localizePath("/a-propos", appLang)}`,
+    },
+    sameAs: SITE_SOCIAL_LINKS.map((item) => item.href),
   };
 
   return (

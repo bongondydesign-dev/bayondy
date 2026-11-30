@@ -26,12 +26,23 @@ export function buildLanguageAlternates(basePath: string) {
   };
 }
 
+export function normalizeMetaDescription(raw: string, maxChars = 160): string {
+  const cleaned = raw.replace(/\s+/g, " ").trim();
+  if (cleaned.length <= maxChars) return cleaned;
+  const sliced = cleaned.slice(0, maxChars - 1);
+  const lastSpace = sliced.lastIndexOf(" ");
+  const cut =
+    lastSpace > Math.floor(maxChars * 0.6) ? sliced.slice(0, lastSpace) : sliced;
+  return `${cut.trimEnd()}…`;
+}
+
 export function buildLocalizedMetadata(options: {
   lang: AppLang;
   path: string;
   title?: string;
   absoluteTitle?: string;
   description: string;
+  keywords?: string[];
   robots?: Metadata["robots"];
   ogType?: "website" | "article";
   image?: string | null;
@@ -45,6 +56,7 @@ export function buildLocalizedMetadata(options: {
     title,
     absoluteTitle,
     description,
+    keywords,
     robots,
     ogType = "website",
     image,
@@ -55,6 +67,7 @@ export function buildLocalizedMetadata(options: {
 
   const routeLang = lang === "kr" ? "ht" : "fr";
   const canonicalPath = localizePath(path, lang);
+  const normalizedDescription = normalizeMetaDescription(description);
   const fullTitle =
     absoluteTitle ??
     (title ? formatPageTitle(title) : t("seo.titreAccueil", lang));
@@ -72,17 +85,28 @@ export function buildLocalizedMetadata(options: {
     title: absoluteTitle
       ? { absolute: absoluteTitle }
       : title ?? t("seo.titreAccueil", lang),
-    description,
+    description: normalizedDescription,
+    ...(keywords && keywords.length > 0 ? { keywords } : {}),
     alternates: {
       canonical: canonicalPath,
       languages: buildLanguageAlternates(path),
     },
-    ...(robots ? { robots } : {}),
+    robots: robots ?? {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
+    },
     openGraph: {
       type: ogType,
       siteName: SITE_NAME,
       title: fullTitle,
-      description,
+      description: normalizedDescription,
       locale: appLangToOgLocale(lang),
       alternateLocale: lang === "fr" ? ["ht_HT"] : ["fr_FR"],
       url: canonicalPath,
@@ -103,7 +127,7 @@ export function buildLocalizedMetadata(options: {
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
-      description,
+      description: normalizedDescription,
       ...(resolvedTwitterImage
         ? {
             images: [

@@ -52,6 +52,11 @@ export default async function HomePage({ params }: PageProps) {
     url: websiteUrl,
     description: t("seo.description", lang),
     inLanguage: appLangToHtmlLang(lang),
+    publisher: {
+      "@type": "EducationalOrganization",
+      name: SITE_NAME,
+      url: siteUrl,
+    },
   };
 
   return (

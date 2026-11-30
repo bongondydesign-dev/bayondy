@@ -10,6 +10,8 @@ import { FaqList } from "@/components/faq/FaqList";
 import { TodoMark } from "@/components/legal/TodoMark";
 import { t } from "@/lib/i18n";
 import { buildLocalizedMetadata, resolvePageLang } from "@/lib/i18n/metadata";
+import { localizePath } from "@/lib/i18n/routing";
+import { getSiteUrl, SITE_NAME } from "@/lib/site";
 
 interface PageProps {
   params: Promise<{ lang: string }>;
@@ -25,7 +27,7 @@ export async function generateMetadata({
     lang,
     path: "/faq",
     title: t("faqPage.titre", lang),
-    description: t("faqPage.sousTitre", lang),
+    description: t("faqPage.metaDescription", lang),
   });
 }
 
@@ -47,12 +49,41 @@ export default async function FaqPage({ params }: PageProps) {
     })),
   };
 
+  const siteUrl = getSiteUrl();
+  const faqUrl = `${siteUrl}${localizePath("/faq", lang)}`;
+  const homeUrl = `${siteUrl}${localizePath("/", lang)}`;
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: SITE_NAME,
+        item: homeUrl,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: t("nav.faq", lang),
+        item: faqUrl,
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-transparent text-ice-white selection:bg-brand/30 selection:text-brand-light overflow-x-clip">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
         }}
       />
       <Navbar />

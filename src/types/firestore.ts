@@ -72,6 +72,7 @@ export interface PublicCourse {
   durationMinutes: number;
   lessonsCount: number;
   syllabus: SyllabusModule[];
+  updatedAt?: string | null;
 }
 
 export interface PublicPreviewLesson {

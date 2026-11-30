@@ -13,6 +13,7 @@ import { t } from "@/lib/i18n";
 import type { AppLang } from "@/lib/i18n/config";
 import { buildLocalizedMetadata, resolvePageLang } from "@/lib/i18n/metadata";
 import { localizePath } from "@/lib/i18n/routing";
+import { getSiteUrl, SITE_NAME } from "@/lib/site";
 
 interface PageProps {
   params: Promise<{ lang: string }>;
@@ -28,7 +29,7 @@ export async function generateMetadata({
     lang,
     path: "/formations",
     title: t("catalogue.titre", lang),
-    description: t("catalogue.sousTitre", lang),
+    description: t("catalogue.metaDescription", lang),
   });
 }
 
@@ -52,9 +53,71 @@ async function CatalogContent({ lang }: { lang: AppLang }) {
   const courses = await getPublishedCourses();
   const { totalCourses, totalLessons } = computeCatalogStats(courses);
   const faqHref = localizePath("/faq", lang);
+  const siteUrl = getSiteUrl();
+  const catalogUrl = `${siteUrl}${localizePath("/formations", lang)}`;
+  const homeUrl = `${siteUrl}${localizePath("/", lang)}`;
+
+  const catalogJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: t("catalogue.titre", lang),
+    description: t("catalogue.metaDescription", lang),
+    url: catalogUrl,
+    inLanguage: lang === "kr" ? "ht" : "fr",
+    isPartOf: {
+      "@type": "WebSite",
+      name: SITE_NAME,
+      url: siteUrl,
+    },
+    ...(courses.length > 0
+      ? {
+          mainEntity: {
+            "@type": "ItemList",
+            numberOfItems: courses.length,
+            itemListElement: courses.map((course, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              url: `${siteUrl}${localizePath(`/formations/${course.slug}`, lang)}`,
+              name: course.title,
+            })),
+          },
+        }
+      : {}),
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: SITE_NAME,
+        item: homeUrl,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: t("catalogue.titre", lang),
+        item: catalogUrl,
+      },
+    ],
+  };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(catalogJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       {/* 1. En-tête du catalogue avec lueur pleine largeur BAYONDY */}
       <section className="relative w-full pt-12 pb-10 sm:pt-16 sm:pb-12 overflow-hidden bg-transparent transition-colors duration-200">
         <div

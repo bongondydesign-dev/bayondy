@@ -41,7 +41,8 @@
     "description": "Learn modern digital and practical skills in Haitian Creole on Bayondy Akademi: mobile-friendly video courses with progress tracking and MonCash access.",
     "llmsResume": "Online video training platform in Haitian Creole, built for mobile access and local MonCash payments.",
     "ogAlt": "Bayondy Akademi | Video courses in Haitian Creole",
-    "ogFormationBadge": "Course in Creole"
+    "ogFormationBadge": "Course in Creole",
+    "motsCles": "Bayondy Akademi, Haitian Creole courses, online video training Haiti, mobile learning Creole, web development Haiti, MonCash payment"
   },
   "accueil": {
     "titre": "Bayondy Akademi",
@@ -297,6 +298,7 @@
     "titreLigne2Prefix": "taught in ",
     "titreLigne2Accent": "Creole.",
     "sousTitre": "Learn modern skills in Haitian Creole, directly on your phone.",
+    "metaDescription": "Explore all video courses in Haitian Creole on Bayondy Akademi: hands-on mobile lessons, progress tracking, and instant access with MonCash.",
     "boutonExplorer": "Browse courses",
     "statFormations": "Available courses",
     "statFormationsSingulier": "Available course",
@@ -686,7 +688,8 @@
   },
   "faqPage": {
     "titre": "Frequently Asked Questions (FAQ)",
-    "sousTitre": "All answers about how Bayondy Akademi works, our courses, and payments."
+    "sousTitre": "All answers about how Bayondy Akademi works, our courses, and payments.",
+    "metaDescription": "Get answers about Bayondy Akademi: paying with MonCash, instant access to Creole video courses, mobile learning, and student support."
   },
   "confidentialite": {
     "badge": "Legal & security",
@@ -793,6 +796,7 @@
     "titreRoleAccent": "developer.",
     "metaLieu": "Haiti · Freelance",
     "bio": "Bayondy Edouard is a freelance web developer based in Haiti specializing in building modern websites and web applications.",
+    "metaDescription": "Meet Bayondy Edouard, freelance web developer in Haiti and founder of Bayondy Akademi, an online video learning platform in Haitian Creole.",
     "bioSecondaire": "He created Bayondy Akademi to make modern digital and engineering skills accessible directly in Haitian Creole.",
     "ctaFormations": "Browse courses",
     "ctaPortfolio": "View portfolio",

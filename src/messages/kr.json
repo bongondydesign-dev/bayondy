@@ -41,7 +41,8 @@
     "description": "Aprann konpetans dijital ak pratik an kreyòl ayisyen sou Bayondy Akademi : kou videyo klè pou telefòn ou, swivi pwogrè ak aksè tousuit ak MonCash.",
     "llmsResume": "Platfòm fòmasyon videyo an kreyòl ayisyen, optimize pou telefòn mobil ak peman lokal MonCash.",
     "ogAlt": "Bayondy Akademi | Fòmasyon videyo an kreyòl ayisyen",
-    "ogFormationBadge": "Fòmasyon an kreyòl"
+    "ogFormationBadge": "Fòmasyon an kreyòl",
+    "motsCles": "Bayondy Akademi, fòmasyon an kreyòl ayisyen, kou videyo sou entènèt Ayiti, aprann sou telefòn, devlopman web Ayiti, peman MonCash"
   },
   "accueil": {
     "titre": "Bayondy Akademi",
@@ -297,6 +298,7 @@
     "titreLigne2Prefix": "fèt an ",
     "titreLigne2Accent": "kreyòl.",
     "sousTitre": "Aprann konpetans modèn nan lang kreyòl, dirèkteman sou telefòn ou.",
+    "metaDescription": "Dekouvri tout fòmasyon videyo an kreyòl ayisyen sou Bayondy Akademi : kou pratik pou telefòn ou, swivi pwogrè ak aksè rapid atravè MonCash.",
     "boutonExplorer": "Gade fòmasyon yo",
     "statFormations": "Fòmasyon disponib",
     "statFormationsSingulier": "Fòmasyon disponib",
@@ -686,7 +688,8 @@
   },
   "faqPage": {
     "titre": "Kesyon yo poze souvan (FAQ)",
-    "sousTitre": "Tout repons sou fason Bayondy Akademi fonksyone, fòmasyon yo ak peman yo."
+    "sousTitre": "Tout repons sou fason Bayondy Akademi fonksyone, fòmasyon yo ak peman yo.",
+    "metaDescription": "Tout repons sou Bayondy Akademi : peman ak MonCash, aksè otomatik nan fòmasyon videyo an kreyòl, aprantisaj sou telefòn ak sipò."
   },
   "confidentialite": {
     "badge": "Lwa ak sekirite",
@@ -793,6 +796,7 @@
     "titreRoleAccent": "endepandan.",
     "metaLieu": "Ayiti · Freelance",
     "bio": "Bayondy Edouard se yon devlopè web endepandan ki baze an Ayiti, espesyalize nan kreyasyon sit entènèt ak aplikasyon web modèn, rapid epi adapte ak reyalite itilizatè yo.",
+    "metaDescription": "Dekouvri Bayondy Edouard, devlopè web an Ayiti ak fondatè Bayondy Akademi, platfòm fòmasyon videyo modèn nan lang kreyòl ayisyen.",
     "bioSecondaire": "Li kreye platfòm Bayondy Akademi pou pèmèt plis moun aprann konpetans dijital ak teknik modèn dirèkteman nan lang kreyòl ayisyen.",
     "ctaFormations": "Gade fòmasyon yo",
     "ctaPortfolio": "Wè pòtfolyo a",

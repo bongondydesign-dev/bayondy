@@ -17,7 +17,7 @@ import { Reveal, RevealItem, RevealStagger } from "@/components/ui/Reveal";
 import { t } from "@/lib/i18n";
 import { buildLocalizedMetadata, resolvePageLang } from "@/lib/i18n/metadata";
 import { localizePath } from "@/lib/i18n/routing";
-import { SITE_NAME } from "@/lib/site";
+import { getSiteUrl, SITE_NAME } from "@/lib/site";
 
 const PORTFOLIO_URL = "https://bayondy.web.app/";
 const LINKEDIN_URL =
@@ -33,13 +33,13 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { lang: rawLang } = await params;
   const lang = resolvePageLang(rawLang);
-  const pageTitle = `${t("apropos.titreNom", lang)} — ${t("nav.apropos", lang)}`;
+  const pageTitle = `${t("apropos.titreNom", lang)} | ${t("nav.apropos", lang)}`;
 
   return buildLocalizedMetadata({
     lang,
     path: "/a-propos",
     title: pageTitle,
-    description: t("apropos.bio", lang),
+    description: t("apropos.metaDescription", lang),
   });
 }
 
@@ -90,8 +90,63 @@ export default async function AProposPage({ params }: PageProps) {
     { label: "WhatsApp", href: WHATSAPP_URL },
   ];
 
+  const siteUrl = getSiteUrl();
+  const aboutUrl = `${siteUrl}${localizePath("/a-propos", lang)}`;
+  const homeUrl = `${siteUrl}${localizePath("/", lang)}`;
+
+  const profileJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: aboutUrl,
+    inLanguage: lang === "kr" ? "ht" : "fr",
+    mainEntity: {
+      "@type": "Person",
+      name: t("apropos.titreNom", lang),
+      jobTitle: t("apropos.carteRoleValeur", lang),
+      description: t("apropos.metaDescription", lang),
+      url: aboutUrl,
+      sameAs: [PORTFOLIO_URL, LINKEDIN_URL],
+      worksFor: {
+        "@type": "EducationalOrganization",
+        name: SITE_NAME,
+        url: siteUrl,
+      },
+    },
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: SITE_NAME,
+        item: homeUrl,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: t("nav.apropos", lang),
+        item: aboutUrl,
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-transparent text-ice-white selection:bg-brand/30 selection:text-brand-light overflow-x-clip">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(profileJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <Navbar />
 
       <main className="flex-1 home-orange selection:bg-[var(--home-orange)]/30 selection:text-[var(--home-orange-light)]">

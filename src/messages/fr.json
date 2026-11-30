@@ -41,7 +41,8 @@
     "description": "Apprenez des compétences numériques et pratiques en créole haïtien sur Bayondy Akademi : cours vidéo sur mobile, suivi et accès rapide via MonCash.",
     "llmsResume": "Plateforme de formations vidéo en créole haïtien, optimisée pour le mobile et le paiement local MonCash.",
     "ogAlt": "Bayondy Akademi | Formations vidéo en créole haïtien",
-    "ogFormationBadge": "Formation en créole"
+    "ogFormationBadge": "Formation en créole",
+    "motsCles": "Bayondy Akademi, formations en créole haïtien, cours vidéo en ligne Haïti, apprentissage numérique créole, formation web Haïti, paiement MonCash"
   },
   "accueil": {
     "titre": "Bayondy Akademi",
@@ -297,6 +298,7 @@
     "titreLigne2Prefix": "sont en ",
     "titreLigne2Accent": "créole.",
     "sousTitre": "Développez des compétences modernes en créole, directement sur votre téléphone.",
+    "metaDescription": "Explorez toutes les formations vidéo en créole haïtien sur Bayondy Akademi : apprentissage pratique sur mobile, suivi de progression et paiement MonCash.",
     "boutonExplorer": "Découvrir le catalogue",
     "statFormations": "Formations disponibles",
     "statFormationsSingulier": "Formation disponible",
@@ -686,7 +688,8 @@
   },
   "faqPage": {
     "titre": "Foire aux questions (FAQ)",
-    "sousTitre": "Toutes les réponses sur le fonctionnement de Bayondy Akademi, les formations et les paiements."
+    "sousTitre": "Toutes les réponses sur le fonctionnement de Bayondy Akademi, les formations et les paiements.",
+    "metaDescription": "Toutes les réponses sur Bayondy Akademi : paiement MonCash, accès immédiat aux formations vidéo en créole, suivi sur mobile et assistance."
   },
   "confidentialite": {
     "badge": "Légal et sécurité",
@@ -793,6 +796,7 @@
     "titreRoleAccent": "freelance.",
     "metaLieu": "Haïti · Freelance",
     "bio": "Bayondy Edouard est un développeur web freelance basé en Haïti, spécialisé dans la création de sites web et d'applications web modernes, rapides et soignés.",
+    "metaDescription": "Découvrez Bayondy Edouard, développeur web freelance en Haïti et fondateur de Bayondy Akademi, plateforme de formations vidéo en créole haïtien.",
     "bioSecondaire": "Il a fondé Bayondy Akademi afin de rendre les compétences numériques modernes accessibles à tous directement en créole haïtien.",
     "ctaFormations": "Voir les formations",
     "ctaPortfolio": "Voir le portfolio",
