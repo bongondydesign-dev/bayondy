@@ -129,7 +129,7 @@ async function CatalogContent({ lang }: { lang: AppLang }) {
         }}
       />
       {/* 1. En-tête du catalogue avec lueur pleine largeur BAYONDY */}
-      <section className="relative w-full pt-8 pb-6 sm:pt-16 sm:pb-12 overflow-hidden bg-transparent transition-colors duration-200">
+      <section className="relative w-full pt-8 pb-5 sm:pt-14 sm:pb-9 overflow-hidden bg-transparent transition-colors duration-200">
         <div
           className="absolute inset-x-0 top-0 h-[440px] pointer-events-none opacity-45 dark:opacity-100"
           style={{
@@ -243,54 +243,8 @@ async function CatalogContent({ lang }: { lang: AppLang }) {
         </div>
       </section>
 
-      {/* 2. Corps du catalogue + barre de capacités compacte + bandeau d'aide */}
+      {/* 2. Corps du catalogue : formations d'abord, puis atouts et bandeau d'aide */}
       <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 pb-24 sm:pb-24 space-y-8 sm:space-y-10">
-        {/* Barre éditoriale compacte 3 atouts (dividers hairline, empreinte mobile optimisée) */}
-        <section
-          aria-label={t("catalogue.apercuTitre", lang)}
-          className="rounded-2xl surface-glass border border-[var(--border-subtle)] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[var(--border-subtle)] overflow-hidden"
-        >
-          {[
-            {
-              num: "01",
-              title: t("catalogue.promesse1Titre", lang),
-              desc: t("catalogue.promesse1Desc", lang),
-              Icon: Languages,
-            },
-            {
-              num: "02",
-              title: t("catalogue.promesse2Titre", lang),
-              desc: t("catalogue.promesse2Desc", lang),
-              Icon: Smartphone,
-            },
-            {
-              num: "03",
-              title: t("catalogue.promesse3Titre", lang),
-              desc: t("catalogue.promesse3Desc", lang),
-              Icon: ShieldCheck,
-            },
-          ].map(({ num, title, desc, Icon }) => (
-            <div key={num} className="p-4 sm:p-5 flex items-start gap-3.5 min-w-0">
-              <span className="w-9 h-9 rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] text-brand-light flex items-center justify-center shrink-0 mt-0.5">
-                <Icon className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
-              </span>
-              <div className="min-w-0 space-y-1">
-                <div className="flex items-center gap-2">
-                  <span className="font-mono text-[11px] font-bold text-brand-light tabular-nums">
-                    {num}
-                  </span>
-                  <h2 className="font-display font-semibold text-sm sm:text-base text-ice-white leading-snug">
-                    {title}
-                  </h2>
-                </div>
-                <p className="font-sans text-xs sm:text-[13px] text-slate-700 dark:text-zinc-300 leading-relaxed">
-                  {desc}
-                </p>
-              </div>
-            </div>
-          ))}
-        </section>
-
         {courses.length === 0 ? (
           <section className="rounded-2xl surface-glass border border-[var(--border-subtle)] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
             <div className="lg:col-span-7 p-6 sm:p-10 space-y-5 text-left">
@@ -353,6 +307,52 @@ async function CatalogContent({ lang }: { lang: AppLang }) {
         ) : (
           <CourseFilters courses={courses} />
         )}
+
+        {/* Barre éditoriale compacte 3 atouts (affichée sous les formations) */}
+        <section
+          aria-label={t("catalogue.apercuTitre", lang)}
+          className="rounded-2xl surface-glass border border-[var(--border-subtle)] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[var(--border-subtle)] overflow-hidden"
+        >
+          {[
+            {
+              num: "01",
+              title: t("catalogue.promesse1Titre", lang),
+              desc: t("catalogue.promesse1Desc", lang),
+              Icon: Languages,
+            },
+            {
+              num: "02",
+              title: t("catalogue.promesse2Titre", lang),
+              desc: t("catalogue.promesse2Desc", lang),
+              Icon: Smartphone,
+            },
+            {
+              num: "03",
+              title: t("catalogue.promesse3Titre", lang),
+              desc: t("catalogue.promesse3Desc", lang),
+              Icon: ShieldCheck,
+            },
+          ].map(({ num, title, desc, Icon }) => (
+            <div key={num} className="p-4 sm:p-5 flex items-start gap-3.5 min-w-0">
+              <span className="w-9 h-9 rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] text-brand-light flex items-center justify-center shrink-0 mt-0.5">
+                <Icon className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+              </span>
+              <div className="min-w-0 space-y-1">
+                <div className="flex items-center gap-2">
+                  <span className="font-mono text-[11px] font-bold text-brand-light tabular-nums">
+                    {num}
+                  </span>
+                  <h2 className="font-display font-semibold text-sm sm:text-base text-ice-white leading-snug">
+                    {title}
+                  </h2>
+                </div>
+                <p className="font-sans text-xs sm:text-[13px] text-slate-700 dark:text-zinc-300 leading-relaxed">
+                  {desc}
+                </p>
+              </div>
+            </div>
+          ))}
+        </section>
 
         {/* 3. Bandeau d'aide en bas de page */}
         <section className="rounded-2xl surface-glass border border-[var(--border-subtle)] hover:border-brand/40 transition-colors p-5 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
